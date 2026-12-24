@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils"
 
 import { version } from "../package.json"
 import registry from "../registry.json"
-import { BASE, ERP } from "./base"
+import { BASE, ERP, REPOSITORY } from "./base"
 import { filesOf, tablesOf } from "./build/items"
 import type { Heading } from "./build/markup"
 import { ComponentIndex } from "./component-index"
@@ -27,7 +27,7 @@ import { Home } from "./home"
 import { useLanguage } from "./language"
 import { Page, Section, useStable } from "./page"
 import { addCommand, useApps, usePages } from "./pages"
-import { Command, Example, FramedExample, GuideText, Pending, Props, Rich, Source, Tokens } from "./parts"
+import { Command, Example, FramedExample, GitHubMark, GuideText, Pending, Props, Rich, Source, Tokens } from "./parts"
 import { LANGUAGES } from "./text"
 
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
@@ -134,6 +134,12 @@ function TopBar({ home }: { home: boolean }) {
           />
           <LanguageMenu languages={LANGUAGES} value={language} onChange={setLanguage} label={uiLabels[language].languageMenu} />
           <ThemeCustomizer labels={themeCustomizerLabels[language]} hide={["layout", "navbar", "sidebarVariant", "sidebarMode"]} />
+          <Button variant="outline" className="max-lg:size-8 max-lg:px-0!" asChild>
+            <a href={REPOSITORY} title={t.home.source} data-testid="github">
+              <GitHubMark />
+              <span className="max-lg:sr-only">GitHub</span>
+            </a>
+          </Button>
         </div>
       </div>
     </header>

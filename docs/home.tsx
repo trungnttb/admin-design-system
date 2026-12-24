@@ -8,13 +8,13 @@ import { useAppearance } from "@/hooks/use-appearance"
 import { APPEARANCE_OPTIONS, type Appearance } from "@/lib/appearance"
 import { themeCustomizerLabels } from "@/lib/theme-customizer-labels"
 
-import { BASE, ERP } from "./base"
+import { BASE, ERP, REPOSITORY } from "./base"
 import Informed from "./content/ai/informed"
 import { COMPONENTS } from "./content/components"
 import { useLanguage } from "./language"
 import { useTitle } from "./page"
 import { addCommand, componentPath, INIT, useGroups } from "./pages"
-import { CodeBlock, Command, CopyForAi, Rich } from "./parts"
+import { CodeBlock, Command, CopyForAi, GitHubMark, Rich } from "./parts"
 import { Preview } from "./previews"
 import { SAMPLE } from "./sample"
 
@@ -186,6 +186,12 @@ export function Home() {
             <Button size="lg" variant="outline" className="px-4" asChild>
               <a href="#ai">{t.home.withAi}</a>
             </Button>
+            <Button size="lg" variant="outline" className="px-4" asChild>
+              <a href={REPOSITORY} data-testid="github-hero">
+                <GitHubMark />
+                {t.home.star}
+              </a>
+            </Button>
           </div>
         </div>
       </header>
@@ -256,6 +262,25 @@ export function Home() {
             </Row>
           ))}
         </ol>
+        <div className="grid gap-x-8 gap-y-3 border-t px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+          <h3 className="font-medium">{t.home.source}</h3>
+          <div className="grid gap-4">
+            <p className="max-w-[44rem] leading-relaxed text-muted-foreground">{t.home.sourceText}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" asChild>
+                <a href={REPOSITORY} data-testid="github-star">
+                  <GitHubMark />
+                  {t.home.star}
+                </a>
+              </Button>
+              <Button variant="ghost" asChild>
+                <a href={`${REPOSITORY}/issues`} data-testid="github-issues">
+                  {t.home.issues}
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
         <div className="grid gap-x-8 gap-y-3 border-t px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
           <h3 className="font-medium">{t.home.license}</h3>
           <div className="grid gap-4">

@@ -134,6 +134,9 @@ try {
     check("the home page shows a whole admin screen", await until(`${frame}.querySelectorAll("[data-slot=sidebar] a").length > 12 && !!${frame}.querySelector(".recharts-line path")`))
     check("and every component, with nothing to scroll sideways", await js(`new Set([...document.querySelectorAll("#content ul a[href^='/components/']:not([href$='.md'])")].map((a) => a.pathname)).size === ${ids.length} && document.documentElement.scrollWidth <= innerWidth`))
     check("the card that an AI writes with the documentation runs beside its code", await until(`document.querySelectorAll("#ai .shiki").length === 2 && !!document.querySelector("#ai [data-testid=stat-card]")`))
+    const source = JSON.parse(readFileSync(join(root, "../../package.json"), "utf8")).repository.url.replace(/^git\+|\.git$/g, "")
+    const toGitHub = await js(`["github", "github-hero", "github-star", "github-issues"].map((id) => document.querySelector("[data-testid=" + id + "]")?.href)`)
+    check("the top bar and the home page lead to GitHub", toGitHub.join() === [source, source, source, `${source}/issues`].join(), toGitHub)
     /** The look of the page and of the screen in it: attributes, and the main colour as it is really painted, on a button and on the mark of the app. */
     const looks = `[document, ${frame}].map((doc) => { const { preset, style } = doc.documentElement.dataset; const button = doc.querySelector(doc === document ? "#content [data-slot=button][data-variant=default]" : "[data-slot=sidebar] .bg-primary"); return [preset, style, doc.documentElement.classList.contains("dark"), button.ownerDocument.defaultView.getComputedStyle(button).backgroundColor].join(" ") })`
     const [before] = await js(looks)
