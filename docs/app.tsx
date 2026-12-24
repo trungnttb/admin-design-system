@@ -100,14 +100,14 @@ function TopBar({ home }: { home: boolean }) {
             </div>
           </SheetContent>
         </Sheet>
-        <Link to="/" className="flex min-w-0 items-center gap-2.5 font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--mark)">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5 font-semibold tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--mark) lg:shrink-0">
           <Logo />
           <span className="truncate max-sm:sr-only">{t.site}</span>
         </Link>
         <Link to="/docs/changelog" className="text-sm text-muted-foreground tabular-nums hover:text-foreground focus-visible:outline-2 focus-visible:outline-(--mark)">
           {version}
         </Link>
-        <nav aria-label={t.sections} className="ml-6 flex h-full gap-5 text-sm max-lg:hidden">
+        <nav aria-label={t.sections} className="ml-6 flex h-full shrink-0 gap-5 text-sm whitespace-nowrap max-lg:hidden">
           {(["guides", "components"] as const).map((name) => (
             <Link
               key={name}
@@ -134,10 +134,10 @@ function TopBar({ home }: { home: boolean }) {
           />
           <LanguageMenu languages={LANGUAGES} value={language} onChange={setLanguage} label={uiLabels[language].languageMenu} />
           <ThemeCustomizer labels={themeCustomizerLabels[language]} hide={["layout", "navbar", "sidebarVariant", "sidebarMode"]} />
-          <Button variant="outline" className="max-lg:size-8 max-lg:px-0!" asChild>
+          <Button variant="outline" className="max-xl:size-8 max-xl:px-0!" asChild>
             <a href={REPOSITORY} title={t.home.source} data-testid="github">
               <GitHubMark />
-              <span className="max-lg:sr-only">GitHub</span>
+              <span className="max-xl:sr-only">GitHub</span>
             </a>
           </Button>
         </div>

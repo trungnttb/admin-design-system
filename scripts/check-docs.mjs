@@ -137,6 +137,26 @@ try {
     const source = JSON.parse(readFileSync(join(root, "../../package.json"), "utf8")).repository.url.replace(/^git\+|\.git$/g, "")
     const toGitHub = await js(`["github", "github-hero", "github-star", "github-issues"].map((id) => document.querySelector("[data-testid=" + id + "]")?.href)`)
     check("the top bar and the home page lead to GitHub", toGitHub.join() === [source, source, source, `${source}/issues`].join(), toGitHub)
+    const crowded = []
+    for (const width of [1024, 1200, 1280]) {
+      await size(width)
+      for (const code of ["vi", "en", "ja"]) {
+        await js(`localStorage.setItem("docs.language", "${code}"); dispatchEvent(new Event("storage")); 1`)
+        await until(`document.documentElement.lang === "${code}"`)
+        await sleep(100)
+        const problems = await js(`(() => {
+          const bar = document.querySelector("header.sticky"), name = bar.querySelector("a .truncate"), lines = document.createRange()
+          const wrapped = [...bar.querySelectorAll("nav a")].filter((link) => (lines.selectNodeContents(link), lines.getClientRects().length > 1)).map((link) => link.innerText)
+          return [...wrapped, ...(name.scrollWidth > name.clientWidth ? ["name"] : []), ...(document.documentElement.scrollWidth > innerWidth ? ["sideways"] : [])]
+        })()`)
+        if (problems.length) crowded.push({ width, code, problems })
+      }
+    }
+    check("the top bar stays on one line, with its whole name", crowded.length === 0, crowded)
+    await js(`localStorage.clear(); 1`)
+    await size(1440)
+    await open("/")
+    await loaded()
     /** The look of the page and of the screen in it: attributes, and the main colour as it is really painted, on a button and on the mark of the app. */
     const looks = `[document, ${frame}].map((doc) => { const { preset, style } = doc.documentElement.dataset; const button = doc.querySelector(doc === document ? "#content [data-slot=button][data-variant=default]" : "[data-slot=sidebar] .bg-primary"); return [preset, style, doc.documentElement.classList.contains("dark"), button.ownerDocument.defaultView.getComputedStyle(button).backgroundColor].join(" ") })`
     const [before] = await js(looks)
