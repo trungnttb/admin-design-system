@@ -1,0 +1,51 @@
+name: Pages
+# Publishes the docs, the registry and the ERP. Projects install from there, so a version between two releases stays away.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/erp/package-lock.json
+      - id: version
+        run: node -p "'release=' + !require('./package.json').version.endsWith('-dev')" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npm --prefix examples/erp ci
+      - run: npm run site
+      - run: npm run site:check
+      - if: steps.version.outputs.release == 'true'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    # Pages needs a public repository, or a paid plan.
+    if: needs.build.outputs.release == 'true' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

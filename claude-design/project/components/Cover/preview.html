@@ -1,0 +1,37 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin Design System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<style>
+body{margin:0;background:var(--background)}
+.cover{position:relative;width:960px;height:288px;overflow:hidden;font-family:var(--font-sans)}
+.cover svg{position:absolute;inset:0}
+.ink{fill:var(--foreground)}.teal{fill:var(--preset-teal)}.blue{fill:var(--preset-blue)}.plum{fill:var(--preset-plum)}.amber{fill:var(--preset-amber)}
+.panel{rx:var(--radius-xl)}.row{rx:var(--radius-sm)}
+.name{position:absolute;left:32px;bottom:60px;font-size:64px;line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--foreground);white-space:nowrap}
+.tag{position:absolute;left:34px;bottom:28px;font-size:14px;line-height:20px;color:var(--muted-foreground)}
+</style>
+</head>
+<body>
+<div class="cover">
+<!-- blocks: foreground 200x120, preset-teal 320x120, preset-plum 184x76, preset-blue 184x32, preset-amber 184x120
+     arrangement: panels of a dashboard bleeding off the top edge, one tall, one split
+     pattern: table rows (dense UI, modular): rounded bars at the compact row pitch, cut out of the empty panel slots
+     scales: gaps 16 = space-4, panels radius-xl, rows radius-sm, row pitch 36 = row-compact -->
+<svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+<rect class="panel ink" x="0" y="-16" width="200" height="136"/>
+<rect class="panel teal" x="216" y="-16" width="320" height="136"/>
+<rect class="panel plum" x="552" y="-16" width="184" height="88"/>
+<rect class="panel blue" x="552" y="88" width="184" height="32"/>
+<rect class="row ink" x="752" y="8" width="72" height="12"/><rect class="row amber" x="840" y="8" width="88" height="12"/>
+<rect class="row ink" x="752" y="44" width="56" height="12"/><rect class="row amber" x="824" y="44" width="104" height="12"/>
+<rect class="row ink" x="752" y="80" width="88" height="12"/><rect class="row amber" x="856" y="80" width="72" height="12"/>
+</svg>
+<div class="name">Admin Design System</div>
+<div class="tag">One base for every admin app. Each project brings its own colour.</div>
+</div>
+</body>
+</html>

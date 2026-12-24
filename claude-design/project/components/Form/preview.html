@@ -1,0 +1,20 @@
+<!-- @dsCard group="Input" height=334 -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Form</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>body{margin:0;padding:16px;background:var(--background)}</style>
+</head>
+<body>
+<div class="ui">
+<div class="ui-form-grid">
+<div class="ui-field"><label for="v">Nhà cung cấp</label><button type="button" id="v" class="ui-control"><span style="margin-right:auto">Điện lạnh Tân Việt Hà</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg></button></div>
+<div class="ui-field" data-invalid><label for="d">Hạn duyệt</label><input id="d" class="ui-control" value="31/02/2026" aria-invalid="true" aria-describedby="de"><small id="de">Nhập ngày có thật, ví dụ 31/12/2026.</small></div>
+<div class="ui-field"><label for="p">Đơn giá (VND)</label><input id="p" class="ui-control" data-align="right" value="16.800.000"></div>
+<div class="ui-field"><label for="n">Ghi chú cho người duyệt <span>không bắt buộc</span></label><input id="n" class="ui-control"><small>Người yêu cầu cũng thấy ghi chú này.</small></div>
+</div><div class="ui-form-bar" data-invalid style="margin:24px -16px -16px"><span>Còn 1 ô cần sửa</span><button type="button" class="ui-button">Hủy</button><button type="button" class="ui-button" data-variant="primary">Gửi duyệt</button></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1131 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "admin-design-system",
+  "homepage": "https://trungnttb.github.io/admin-design-system",
+  "items": [
+    {
+      "name": "starter",
+      "type": "registry:block",
+      "title": "Starter",
+      "description": "What every admin app begins with.",
+      "registryDependencies": [
+        "./appearance.json",
+        "./app-shell.json",
+        "./page-header.json",
+        "./page-states.json",
+        "./skeletons.json",
+        "./feedback.json",
+        "./confirm-dialog.json",
+        "./data-table.json",
+        "./filters.json",
+        "./form.json",
+        "./form-dialog.json",
+        "./status-badge.json",
+        "./stat-card.json",
+        "./labels.json",
+        "./top-bar.json"
+      ],
+      "files": []
+    },
+    {
+      "name": "appearance",
+      "type": "registry:block",
+      "title": "Appearance",
+      "description": "Tokens, colour presets, light and dark, fonts, and the Theme Customizer.",
+      "dependencies": [
+        "lucide-react",
+        "@fontsource-variable/inter",
+        "@fontsource/be-vietnam-pro",
+        "@fontsource/ibm-plex-sans"
+      ],
+      "registryDependencies": [
+        "button",
+        "select",
+        "sheet",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/design-system.css",
+          "type": "registry:file",
+          "target": "~/src/design-system.css"
+        },
+        {
+          "path": "registry/test-id.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/link.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/appearance.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/theme-customizer-labels.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/use-appearance.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/appearance-provider.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/theme-customizer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/use-docked.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "css": {
+        "@import \"./design-system.css\"": {}
+      }
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:block",
+      "title": "App shell",
+      "description": "Sidebar, top bar and content area, for any router.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "avatar",
+        "breadcrumb",
+        "sidebar",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/app-shell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data table",
+      "description": "Sorting, paging, selection and an empty state. The caller owns the state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "dropdown-menu",
+        "select",
+        "button",
+        "table",
+        "skeleton",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/data-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/column-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/use-hidden-columns.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/page-numbers.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/drag-ghost.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/pointer-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "status-badge",
+      "type": "registry:component",
+      "title": "Status badge",
+      "description": "Icon and text in one of four tones.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/status-badge.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat card",
+      "description": "One number that links to the list behind it, with its recent trend.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/stat-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/sparkline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "./skeletons.json",
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:block",
+      "title": "Form",
+      "description": "Fields with label, hint and error; number, date and searchable inputs; sections and a save bar.",
+      "dependencies": [
+        "lucide-react",
+        "react-hook-form",
+        "zod",
+        "@hookform/resolvers"
+      ],
+      "registryDependencies": [
+        "textarea",
+        "select",
+        "button",
+        "calendar",
+        "command",
+        "field",
+        "input-group",
+        "popover",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/form-values.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/form-schema.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/use-unload-warning.ts",
+          "type": "registry:hook"
+        },
+        {
+          "path": "registry/form-field.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/number-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/date-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/combobox-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/form-layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/multi-combobox-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/select-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/textarea-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:component",
+      "title": "Confirm dialog",
+      "description": "Asks before a step that cannot be undone.",
+      "registryDependencies": [
+        "alert-dialog",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/confirm-dialog.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/use-return-focus.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "form-dialog",
+      "type": "registry:component",
+      "title": "Form dialog",
+      "description": "A short form in a dialog: asks before losing what was entered, stays open while saving and when saving fails.",
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "./confirm-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/form-dialog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "labels",
+      "type": "registry:lib",
+      "title": "Labels",
+      "description": "Vietnamese, English and Japanese words for every component.",
+      "files": [
+        {
+          "path": "registry/labels.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "feedback",
+      "type": "registry:block",
+      "title": "Feedback",
+      "description": "Toasts for success, info and errors, with undo.",
+      "dependencies": [
+        "lucide-react",
+        "sonner"
+      ],
+      "files": [
+        {
+          "path": "registry/app-toaster.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/notify.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:component",
+      "title": "Page header",
+      "description": "Title, one line of context, status and actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/test-id.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/link.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/page-header.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-states",
+      "type": "registry:component",
+      "title": "Page states",
+      "description": "Empty, loading and error content.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/test-id.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/page-states.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/error-page.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "skeletons",
+      "type": "registry:block",
+      "title": "Skeletons",
+      "description": "Grey shapes as high as the components, for lazy loading and for data on its way.",
+      "registryDependencies": [
+        "card",
+        "skeleton",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/test-id.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/skeletons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "charts",
+      "type": "registry:block",
+      "title": "Charts",
+      "description": "Trend, bars, share of a whole, and a card with a table view.",
+      "dependencies": [
+        "lucide-react",
+        "recharts"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "card",
+        "chart",
+        "table",
+        "./skeletons.json",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/charts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/pagination.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/page-numbers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "heatmap",
+      "type": "registry:block",
+      "title": "Heatmap",
+      "description": "Busy spots in a grid.",
+      "files": [
+        {
+          "path": "registry/heatmap.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "detail-panel",
+      "type": "registry:block",
+      "title": "Detail panel",
+      "description": "A quick look at one record beside its list.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "sheet",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/detail-panel.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/use-return-focus.ts",
+          "type": "registry:hook"
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "type": "registry:block",
+      "title": "Filters",
+      "description": "Filter row with what is active, and a date range with presets.",
+      "dependencies": [
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "command",
+        "popover",
+        "./form.json"
+      ],
+      "files": [
+        {
+          "path": "registry/filter-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/date-range-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/facet-filter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "page-tabs",
+      "type": "registry:block",
+      "title": "Page tabs",
+      "description": "Sections of a page, as links.",
+      "files": [
+        {
+          "path": "registry/page-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:block",
+      "title": "Steps",
+      "description": "Progress through a fixed order.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "activity-timeline",
+      "type": "registry:block",
+      "title": "Activity timeline",
+      "description": "What happened to a record.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/activity-timeline.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "./status-badge.json"
+      ]
+    },
+    {
+      "name": "notification-center",
+      "type": "registry:block",
+      "title": "Notification center",
+      "description": "The bell and its list.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "popover",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notification-center.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:block",
+      "title": "File upload",
+      "description": "Drop zone with progress, retry and removal.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "progress",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/file-upload.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/file-rules.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:block",
+      "title": "Tree view",
+      "description": "A hierarchy to choose from.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/tree-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/tree-model.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:block",
+      "title": "Inline edit",
+      "description": "Changes one value in place.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/inline-edit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kanban",
+      "type": "registry:block",
+      "title": "Kanban",
+      "description": "Cards that move between stages.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/kanban.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/drag-ghost.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/pointer-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "person",
+      "type": "registry:component",
+      "title": "Person",
+      "description": "An avatar with initials, a name and a detail.",
+      "registryDependencies": [
+        "avatar",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/person.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/person-name.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "item-list",
+      "type": "registry:component",
+      "title": "Item list",
+      "description": "A short list inside a card.",
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/item-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "action-tile",
+      "type": "registry:component",
+      "title": "Action tile",
+      "description": "A large button or link in a grid.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/action-tile.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-view",
+      "type": "registry:component",
+      "title": "Split view",
+      "description": "A list and the open item side by side, one at a time on a small screen.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/split-view.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:component",
+      "title": "Chat",
+      "description": "Messages, a box to write in, and following new ones.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./person.json"
+      ],
+      "files": [
+        {
+          "path": "registry/chat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "month-calendar",
+      "type": "registry:component",
+      "title": "Month calendar",
+      "description": "A month of events, or a list by day where seven columns do not fit.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/month-calendar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/calendar-model.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/form-values.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "Search from the top bar or with Ctrl+K, without tone marks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "./form.json"
+      ],
+      "files": [
+        {
+          "path": "registry/command-palette.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "type": "registry:component",
+      "title": "Sign-in pages",
+      "description": "The frame, password field and code field for pages before signing in.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "input-group",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/auth-layout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/password-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/code-input.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plans",
+      "type": "registry:component",
+      "title": "Plans",
+      "description": "Price cards and a comparison table.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/plans.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "settings",
+      "type": "registry:component",
+      "title": "Settings",
+      "description": "Rows with one setting each, that take effect at once.",
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/settings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "top-bar",
+      "type": "registry:component",
+      "title": "Top bar menus",
+      "description": "The language of the app, and the branch it is about.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "dropdown-menu",
+        "popover",
+        "./form.json"
+      ],
+      "files": [
+        {
+          "path": "registry/language-menu.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/branch-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:block",
+      "title": "Callout",
+      "description": "A notice inside the page, with an action.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/callout.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "live-status",
+      "type": "registry:block",
+      "title": "Live status",
+      "description": "When the figures on the page were taken.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/live-status.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:block",
+      "title": "Segmented control",
+      "description": "One choice out of a few, all in view.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "toggle-group",
+        "./status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/segmented-control.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:block",
+      "title": "Meter",
+      "description": "How much of an amount is used, and bars that compare.",
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/meter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/bar-width.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tag-list",
+      "type": "registry:block",
+      "title": "Tag list",
+      "description": "Several short values, the rest behind +n.",
+      "registryDependencies": [
+        "popover",
+        "./status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/tag-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "week-schedule",
+      "type": "registry:block",
+      "title": "Week schedule",
+      "description": "A week by time slot.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/week-schedule.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-card",
+      "type": "registry:block",
+      "title": "Media card",
+      "description": "A record known by its picture, and a thumbnail.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/media-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "period-stepper",
+      "type": "registry:block",
+      "title": "Period stepper",
+      "description": "One week, month or year at a time.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/period-stepper.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "choice-cards",
+      "type": "registry:block",
+      "title": "Choice cards",
+      "description": "One choice, each with an explanation.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/choice-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "image-upload",
+      "type": "registry:block",
+      "title": "Image upload",
+      "description": "One picture with a preview.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./file-upload.json",
+        "./media-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/image-upload.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "line-items",
+      "type": "registry:block",
+      "title": "Line items",
+      "description": "Lines that are filled in within a form.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/line-items.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "secret-value",
+      "type": "registry:block",
+      "title": "Secret value",
+      "description": "An amount that starts hidden.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/secret-value.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

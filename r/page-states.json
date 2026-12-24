@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-states",
+  "title": "Page states",
+  "description": "Empty, loading and error content.",
+  "dependencies": [
+    "lucide-react@^1.95.0"
+  ],
+  "registryDependencies": [
+    "button",
+    "skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/test-id.ts",
+      "content": "export interface TestIdProps {\n  /** Names it for automated tests, and its parts after it: \"orders\" gives \"orders-row-PO-1042\". Give one when a page has two of the same component. */\n  \"data-testid\"?: string\n}\n\n/** testId(\"orders\", \"row\", \"PO 1042\") is \"orders-row-PO-1042\". Parts are ids, never labels: a label changes with the language. */\nexport const testId = (root: string, ...parts: (string | number)[]) =>\n  [root, ...parts.map((part) => String(part).replace(/[^\\p{L}\\p{N}_.]+/gu, \"-\").replace(/^-+|-+$/g, \"\") || \"root\")].join(\"-\")\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "registry/page-states.tsx",
+      "content": "import { CircleX, Inbox, RotateCw, type LucideIcon } from \"lucide-react\"\nimport type { ReactNode } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Skeleton } from \"@/components/ui/skeleton\"\nimport { testId, type TestIdProps } from \"@/lib/test-id\"\nimport { cn } from \"@/lib/utils\"\n\nfunction State({ icon: Icon, title, description, children, className, test }: { icon: LucideIcon; title: string; description?: string; children?: ReactNode; className?: string; test?: string }) {\n  return (\n    <div data-testid={test} className={cn(\"mx-auto flex max-w-sm flex-col items-center gap-1 px-4 py-10 text-center whitespace-normal\", className)}>\n      <Icon aria-hidden className=\"mb-2 size-6 text-muted-foreground\" />\n      <p className=\"font-medium\">{title}</p>\n      {description && <p className=\"text-sm text-muted-foreground\">{description}</p>}\n      {children && <div className=\"mt-4 flex flex-wrap justify-center gap-2\">{children}</div>}\n    </div>\n  )\n}\n\n/** Say why there is nothing here. The children are the way out: create the first one, or clear the filters. */\nexport function EmptyState({ icon = Inbox, \"data-testid\": test = \"empty-state\", ...props }: { icon?: LucideIcon; title: string; description?: string; children?: ReactNode; className?: string } & TestIdProps) {\n  return <State icon={icon} test={test} {...props} />\n}\n\nexport interface ErrorStateProps extends TestIdProps {\n  title: string\n  /** What the user can do, not the technical message. */\n  description?: string\n  retry: { label: string; onClick: () => void }\n  className?: string\n}\n\n/** For content that could not be loaded. For an action that failed, use notify.error. */\nexport function ErrorState({ title, description, retry, className, \"data-testid\": test = \"error-state\" }: ErrorStateProps) {\n  return (\n    <div role=\"alert\" data-testid={test} className={className}>\n      <State icon={CircleX} title={title} description={description}>\n        <Button type=\"button\" variant=\"outline\" data-testid={testId(test, \"retry\")} onClick={retry.onClick}>\n          <RotateCw aria-hidden data-icon=\"inline-start\" />\n          {retry.label}\n        </Button>\n      </State>\n    </div>\n  )\n}\n\n/** Grey lines in place of a panel's text. Tables have their own loading rows. */\nexport function LoadingState({ label, lines = 3, className, \"data-testid\": test = \"loading-state\" }: { label: string; lines?: number; className?: string } & TestIdProps) {\n  return (\n    <div role=\"status\" data-testid={test} className={cn(\"grid gap-3\", className)}>\n      <span className=\"sr-only\">{label}</span>\n      {Array.from({ length: lines }, (_, index) => (\n        <Skeleton key={index} className={index === lines - 1 ? \"h-4 w-2/3\" : \"h-4\"} />\n      ))}\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    },
+    {
+      "path": "registry/error-page.tsx",
+      "content": "import { CircleX, Construction, FileQuestion, KeyRound, Lock, type LucideIcon } from \"lucide-react\"\nimport type { ReactNode } from \"react\"\nimport type { TestIdProps } from \"@/lib/test-id\"\nimport { cn } from \"@/lib/utils\"\n\nexport type ErrorPageKind = \"notFound\" | \"forbidden\" | \"failed\" | \"signedOut\" | \"maintenance\"\nconst ICONS: Record<ErrorPageKind, LucideIcon> = { notFound: FileQuestion, forbidden: Lock, failed: CircleX, signedOut: KeyRound, maintenance: Construction }\n\nexport interface ErrorPageProps extends TestIdProps {\n  kind: ErrorPageKind\n  title: string\n  /** What the user can do about it. */\n  description?: string\n  /** The ways out: back to the list, ask for access, reload. */\n  children?: ReactNode\n  className?: string\n}\n\n/** Takes the place of a whole page: no such record, no permission, signed out, under maintenance, or the page broke. Inside a page use ErrorState. */\nexport function ErrorPage({ kind, title, description, children, className, \"data-testid\": test = \"error-page\" }: ErrorPageProps) {\n  const Icon = ICONS[kind]\n  return (\n    <div data-testid={test} data-kind={kind} className={cn(\"mx-auto flex max-w-md flex-col items-center px-4 py-20 text-center\", className)}>\n      <span className=\"mb-5 grid size-12 place-items-center rounded-full bg-muted text-muted-foreground\">\n        <Icon aria-hidden className=\"size-6\" />\n      </span>\n      <h1 className=\"text-2xl font-semibold tracking-tight\">{title}</h1>\n      {description && <p className=\"mt-2 text-muted-foreground\">{description}</p>}\n      {children && <div className=\"mt-6 flex flex-wrap justify-center gap-2\">{children}</div>}\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component",
+  "css": {}
+}

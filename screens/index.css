@@ -1,0 +1,4 @@
+@import "../gallery/index.css";
+@source ".";
+/* The shadcn parts. A project has them inside its own source, where Tailwind looks by itself. */
+@source "../gallery/components";

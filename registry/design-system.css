@@ -1,0 +1,658 @@
+/* Admin Design System 0.1.0. See CHANGELOG.md in the design system.
+   Every selector needs an attribute that applyAppearance() writes on <html>, so these
+   rules win over the tokens shadcn puts in the project's own CSS, whatever the order of the two files.
+   Do not edit this copy: change the design system and install it again. Project colours go in --brand. https://trungnttb.github.io/admin-design-system */
+@import "@fontsource-variable/inter";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+
+@theme inline {
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+}
+
+:root {
+  --preset-neutral: oklch(0.205 0 0);
+  --preset-teal: oklch(0.51 0.09 215);
+  --preset-blue: oklch(0.48 0.18 263);
+  --preset-plum: oklch(0.44 0.13 345);
+  --preset-forest: oklch(0.45 0.09 160);
+  --preset-amber: oklch(0.5 0.11 60);
+  --preset-coffee: #6f4a32;
+  --preset-midnight: #2f66d8;
+}
+.dark {
+  --preset-neutral: oklch(0.922 0 0);
+  --preset-teal: oklch(0.78 0.1 215);
+  --preset-blue: oklch(0.76 0.12 263);
+  --preset-plum: oklch(0.79 0.11 345);
+  --preset-forest: oklch(0.79 0.11 160);
+  --preset-amber: oklch(0.82 0.13 75);
+  --preset-coffee: #e18845;
+  --preset-midnight: #61afef;
+}
+
+:root[data-preset] {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: var(--preset-neutral);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  /* The edge of something to fill in, 3:1 against what is on both sides of it. It follows the ground and the words of the preset. */
+  --field: color-mix(in oklab, var(--foreground) 44%, var(--card));
+  --ring: oklch(0.58 0 0);
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.66 0.015 255);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.58 0 0);
+  --success: oklch(0.47 0.11 152);
+  --success-soft: oklch(0.95 0.04 155);
+  --warning: oklch(0.47 0.1 65);
+  --warning-soft: oklch(0.95 0.05 85);
+  --danger: oklch(0.5 0.19 27);
+  --danger-soft: oklch(0.95 0.03 20);
+  --neutral: oklch(0.44 0.02 255);
+  --neutral-soft: oklch(0.95 0.006 255);
+  --series-1: #257de0;
+  --series-2: #e0591b;
+  --series-3: #00946f;
+  --series-4: #b07a00;
+  --series-5: #d6528f;
+  font-family: var(--app-font), sans-serif;
+}
+
+:root.dark[data-preset] {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: var(--preset-neutral);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.74 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --field: color-mix(in oklab, var(--foreground) 52%, var(--card));
+  --ring: oklch(0.556 0 0);
+  --chart-1: var(--primary);
+  --chart-2: oklch(0.55 0.015 255);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  --success: oklch(0.82 0.12 155);
+  --success-soft: oklch(0.31 0.05 158);
+  --warning: oklch(0.84 0.12 82);
+  --warning-soft: oklch(0.32 0.055 78);
+  --danger: oklch(0.8 0.11 22);
+  --danger-soft: oklch(0.32 0.075 24);
+  --neutral: oklch(0.82 0.015 255);
+  --neutral-soft: oklch(0.31 0.012 255);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+}
+
+/* A preset sets one hue; the tinted surfaces below follow from it. */
+:root[data-preset="brand"] { --hue: var(--brand-hue, 255); --primary: var(--brand, var(--preset-neutral)); }
+:root.dark[data-preset="brand"] { --primary: var(--brand-dark, var(--brand, var(--preset-neutral))); }
+:root[data-preset="teal"], :root.dark[data-preset="teal"] { --hue: 215; --primary: var(--preset-teal); }
+:root[data-preset="blue"], :root.dark[data-preset="blue"] { --hue: 263; --primary: var(--preset-blue); }
+:root[data-preset="plum"], :root.dark[data-preset="plum"] { --hue: 345; --primary: var(--preset-plum); }
+:root[data-preset="forest"], :root.dark[data-preset="forest"] { --hue: 160; --primary: var(--preset-forest); }
+:root[data-preset="amber"], :root.dark[data-preset="amber"] { --hue: 60; --primary: var(--preset-amber); }
+:root[data-preset="coffee"], :root.dark[data-preset="coffee"] { --hue: 55; --primary: var(--preset-coffee); }
+:root[data-preset="midnight"], :root.dark[data-preset="midnight"] { --hue: 258; --primary: var(--preset-midnight); }
+
+:root[data-preset]:not([data-preset="neutral"]) {
+  --primary-foreground: oklch(0.99 0.004 var(--hue));
+  --ring: var(--primary);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+}
+/* The macOS style keeps its own grounds, whatever the colour. */
+:root:where([data-style="default"])[data-preset]:not([data-preset="neutral"]) {
+  --accent: oklch(0.955 0.018 var(--hue));
+  --accent-foreground: oklch(0.28 0.05 var(--hue));
+  --sidebar: oklch(0.98 0.006 var(--hue));
+  --sidebar-accent: oklch(0.94 0.024 var(--hue));
+  --sidebar-accent-foreground: oklch(0.28 0.06 var(--hue));
+}
+
+:root.dark[data-preset]:not([data-preset="neutral"]) { --primary-foreground: oklch(0.2 0.03 var(--hue)); }
+:root:where([data-style="default"]).dark[data-preset]:not([data-preset="neutral"]) {
+  --background: oklch(0.155 0.008 var(--hue));
+  --card: oklch(0.205 0.01 var(--hue));
+  --popover: oklch(0.215 0.012 var(--hue));
+  --accent: oklch(0.285 0.03 var(--hue));
+  --accent-foreground: oklch(0.97 0.01 var(--hue));
+  --sidebar: oklch(0.19 0.012 var(--hue));
+  --sidebar-accent: oklch(0.29 0.035 var(--hue));
+  --sidebar-accent-foreground: oklch(0.97 0.01 var(--hue));
+}
+
+/* A button that opens something has the slot of what it opens, and keeps its data-variant. */
+/* A page ground that sets the cards apart, with stronger lines. Not for macOS, which has its own ground. */
+:root[data-style="default"][data-ground="tinted"] {
+  --background: oklch(0.966 0.006 var(--hue, 255));
+  --muted: oklch(0.932 0.009 var(--hue, 255));
+  --muted-foreground: oklch(0.46 0.014 var(--hue, 255));
+  --border: oklch(0.885 0.009 var(--hue, 255));
+  --input: oklch(0.83 0.011 var(--hue, 255));
+  --sidebar: oklch(0.99 0.003 var(--hue, 255));
+  --sidebar-border: var(--border);
+}
+:root.dark[data-style="default"][data-ground="tinted"] {
+  --background: oklch(0.155 0.01 var(--hue, 255));
+  --card: oklch(0.235 0.013 var(--hue, 255));
+  --popover: oklch(0.255 0.014 var(--hue, 255));
+  --muted: oklch(0.295 0.014 var(--hue, 255));
+  --muted-foreground: oklch(0.76 0.014 var(--hue, 255));
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 20%);
+  --sidebar: oklch(0.205 0.012 var(--hue, 255));
+}
+/* Controls stay white, on the page and in a card. */
+:root:not(.dark)[data-style="default"][data-ground="tinted"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"], [data-slot="button"][data-variant="outline"], [data-slot$="-trigger"][data-variant="outline"]):not(:disabled) { background-color: var(--card); }
+:root:not(.dark)[data-style="default"][data-ground="tinted"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:is(:hover, [aria-expanded="true"]):not(:disabled) { background-color: var(--accent); }
+
+[data-swatch="brand"] { --swatch: var(--brand); }
+.dark [data-swatch="brand"] { --swatch: var(--brand-dark, var(--brand)); }
+[data-swatch="neutral"] { --swatch: var(--preset-neutral); }
+[data-swatch="teal"] { --swatch: var(--preset-teal); }
+[data-swatch="blue"] { --swatch: var(--preset-blue); }
+[data-swatch="plum"] { --swatch: var(--preset-plum); }
+[data-swatch="forest"] { --swatch: var(--preset-forest); }
+[data-swatch="amber"] { --swatch: var(--preset-amber); }
+[data-swatch="coffee"] { --swatch: var(--preset-coffee); }
+[data-swatch="midnight"] { --swatch: var(--preset-midnight); }
+
+/* The fonts on offer have no Japanese letters. This adds the ones of the computer after them. */
+:root:lang(ja) { --japanese-font: , "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP"; }
+/* Fonts with Vietnamese glyphs. Both names are set because headings use --font-heading. */
+:root[data-font] { --font-sans: var(--app-font), sans-serif; --font-heading: var(--font-sans); }
+:root[data-font="inter"] { --app-font: "Inter Variable" var(--japanese-font,); }
+:root[data-font="be-vietnam-pro"] { --app-font: "Be Vietnam Pro" var(--japanese-font,); }
+:root[data-font="ibm-plex-sans"] { --app-font: "IBM Plex Sans" var(--japanese-font,); }
+
+:root[data-radius="none"] { --radius: 0rem; }
+:root[data-radius="sm"] { --radius: 0.375rem; }
+:root[data-radius="md"] { --radius: 0.625rem; }
+:root[data-radius="lg"] { --radius: 1rem; }
+
+/* Tailwind sizes are rem, so the root size scales text, spacing and controls together. Percent keeps the
+   size a reader has set in the browser. */
+:root[data-scale="sm"] { font-size: 93.75%; }
+:root[data-scale="lg"] { font-size: 109.375%; }
+
+:root[data-density="comfortable"] { --row-height: 3.25rem; }
+:root[data-density="compact"] { --row-height: 2.25rem; }
+
+/* shadcn's faint halo disappears on a filled button: --ring is the button's own colour there. */
+:root[data-preset] :is(:is([data-slot="button"], [data-slot$="-trigger"][data-variant]), [data-slot="toggle-group-item"], [data-slot="select-trigger"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* `disabled` drops the keyboard focus, so a button that is only off for now has aria-disabled, and looks the same. */
+[data-slot="button"][aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+
+/* An empty field has nothing but its edge to be seen by. One with the focus or an error keeps the colour of that. */
+:root[data-preset] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"], [data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="button"][role="combobox"], [data-slot="popover-trigger"][role="combobox"]):not(:focus-visible, [aria-invalid="true"], [data-state="checked"], :has([data-slot="input-group-control"]:focus-visible, [aria-invalid="true"])) { border-color: var(--field); }
+
+/* Thin scrollbars in the greys of the theme. shadcn hides those of the menu and of search results, which leaves no sign that
+   there is more: the menu's shows while the pointer or the focus is in it, the others always. */
+:root[data-preset], :root[data-preset] * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 32%, transparent) transparent; }
+:root[data-preset] [data-slot="sidebar-content"]:not(:hover, :focus-within) { scrollbar-color: transparent transparent; }
+/* Where its width can be set, the menu's scrollbar stands in the 8px beside the items, so they line up with the name above
+   and the user below, whether the menu scrolls or not. */
+@supports selector(::-webkit-scrollbar) {
+  :root[data-preset] [data-slot="sidebar"]:not([data-collapsible="icon"]) [data-slot="sidebar-content"] { scrollbar-width: auto; scrollbar-color: auto; scrollbar-gutter: stable; }
+  :root[data-preset] [data-slot="sidebar"]:not([data-collapsible="icon"]) [data-slot="sidebar-content"] [data-slot="sidebar-group"] { padding-right: 0; }
+  :root[data-preset] [data-slot="sidebar-content"]::-webkit-scrollbar { display: block; width: 8px; }
+  :root[data-preset] [data-slot="sidebar-content"]::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 4px; background: transparent content-box; }
+  :root[data-preset] [data-slot="sidebar-content"]:is(:hover, :focus-within)::-webkit-scrollbar-thumb { background-color: color-mix(in oklab, var(--foreground) 32%, transparent); }
+  :root[data-preset] [data-slot="command-list"]::-webkit-scrollbar { display: block; width: 8px; }
+  :root[data-preset] [data-slot="command-list"]::-webkit-scrollbar-thumb { border-radius: 4px; background: color-mix(in oklab, var(--foreground) 32%, transparent); }
+}
+/* Folded to icons, the menu still scrolls when the window is low. There is no room for a scrollbar beside the icons. */
+:root[data-preset] [data-slot="sidebar"][data-collapsible="icon"] [data-slot="sidebar-content"] { overflow: hidden auto; scrollbar-width: none; }
+:root[data-preset] [data-slot="sidebar"][data-collapsible="icon"] [data-slot="sidebar-content"]::-webkit-scrollbar { display: none; }
+
+/* A side panel takes its own room, so nothing under it can be focused but not seen. Same width as useDocked(). */
+@media (min-width: 64rem) {
+  body:has([data-docked="narrow"][data-state="open"]) [data-slot="sidebar-inset"] { padding-right: 24rem; }
+  body:has([data-docked="wide"][data-state="open"]) [data-slot="sidebar-inset"] { padding-right: 28rem; }
+}
+
+/* Everything still opens and closes, only without moving. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-preset] :is(*, *::before, *::after) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* For the whole of a drag, whatever is under the pointer. */
+:root[data-dragging] :is(*, *::before, *::after) { cursor: grabbing !important; user-select: none !important; }
+:root[data-dragging="blocked"] :is(*, *::before, *::after) { cursor: not-allowed !important; }
+
+/* macOS style, after macOS 27: neutral greys, a sidebar from edge to edge, round buttons, and the
+   system blue for what is selected. What floats is glass, content keeps a solid ground.
+   #1e6ef4 is Apple's blue for increased contrast: white text on the plain one, #0088ff, has only 3.5:1. */
+:root[data-style="macos"] {
+  --app-font: -apple-system, BlinkMacSystemFont, "Inter Variable" var(--japanese-font,);
+  --backdrop: linear-gradient(160deg, #f4f4f5, #e6e6ea);
+  --control-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.1);
+  --segment-on: #ffffff;
+  --foreground: #1d1d1f;
+  --card-foreground: #1d1d1f;
+  --popover-foreground: #1d1d1f;
+  --muted: #f0f0f2;
+  --muted-foreground: #65656a;
+  --secondary: #ececee;
+  --accent: #e5e5e9;
+  --accent-foreground: #1d1d1f;
+  --border: #dedee2;
+  --input: #d5d5da;
+  --sidebar: #f0f0f2;
+  --sidebar-foreground: #1d1d1f;
+  --sidebar-accent: rgb(0 0 0 / 0.08);
+  --sidebar-accent-foreground: #1d1d1f;
+  --sidebar-border: #d9d9de;
+}
+:root.dark[data-style="macos"] {
+  --backdrop: linear-gradient(160deg, #323234, #232326);
+  --control-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.14), 0 1px 2px rgb(0 0 0 / 0.3);
+  --segment-on: #636366;
+  --background: #1c1c1e;
+  --foreground: #f5f5f7;
+  --card: #242426;
+  --card-foreground: #f5f5f7;
+  --popover: #2c2c2e;
+  --popover-foreground: #f5f5f7;
+  --muted: #323235;
+  --muted-foreground: #b8b8be;
+  --secondary: #3a3a3c;
+  --accent: #434347;
+  --accent-foreground: #f5f5f7;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.18);
+  --sidebar: #29292b;
+  --sidebar-foreground: #f5f5f7;
+  --sidebar-accent: rgb(255 255 255 / 0.12);
+  --sidebar-accent-foreground: #f5f5f7;
+  --sidebar-border: rgb(255 255 255 / 0.12);
+}
+:root[data-style="macos"][data-font="be-vietnam-pro"] { --app-font: "Be Vietnam Pro" var(--japanese-font,); }
+:root[data-style="macos"][data-font="ibm-plex-sans"] { --app-font: "IBM Plex Sans" var(--japanese-font,); }
+:root[data-style="macos"][data-preset="neutral"] {
+  --primary: #1e6ef4;
+  --primary-foreground: #ffffff;
+  --ring: #1e6ef4;
+}
+:root.dark[data-style="macos"][data-preset="neutral"] { --ring: #0091ff; --chart-1: #0091ff; }
+:root[data-style="macos"] [data-swatch="neutral"] { --swatch: #1e6ef4; }
+/* As in the system, a filled control has the same strong colour with white words in light and dark. Lines and rings are lighter. */
+:root.dark[data-style="macos"]:is([data-preset="teal"], [data-preset="blue"], [data-preset="plum"], [data-preset="forest"], [data-preset="amber"]) {
+  --primary: var(--fill);
+  --primary-foreground: #ffffff;
+}
+:root.dark[data-style="macos"][data-preset="teal"] { --fill: oklch(0.54 0.095 215); --ring: var(--preset-teal); --chart-1: var(--preset-teal); }
+:root.dark[data-style="macos"][data-preset="blue"] { --fill: oklch(0.55 0.21 263); --ring: var(--preset-blue); --chart-1: var(--preset-blue); }
+:root.dark[data-style="macos"][data-preset="plum"] { --fill: oklch(0.55 0.16 345); --ring: var(--preset-plum); --chart-1: var(--preset-plum); }
+:root.dark[data-style="macos"][data-preset="forest"] { --fill: oklch(0.53 0.105 160); --ring: var(--preset-forest); --chart-1: var(--preset-forest); }
+:root.dark[data-style="macos"][data-preset="amber"] { --fill: oklch(0.55 0.115 60); --ring: var(--preset-amber); --chart-1: var(--preset-amber); }
+/* Small marks in the chosen colour need the lighter one on dark ground. */
+:root.dark[data-style="macos"] #content svg.text-primary { color: var(--ring); }
+:root[data-style="macos"][data-radius="md"] { --radius: 0.5rem; }
+:root[data-style="macos"][data-density="comfortable"] { --row-height: 2.5rem; }
+:root[data-style="macos"][data-density="compact"] { --row-height: 2rem; }
+
+:root[data-style="macos"] body { background: var(--backdrop) fixed; }
+:root[data-style="macos"] :is([data-slot="sidebar-inner"], [data-mobile="true"]) {
+  background: color-mix(in oklab, var(--sidebar) 62%, transparent);
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+:root[data-style="macos"] [data-slot="sidebar-inset"] > [data-navbar] {
+  background: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: blur(22px) saturate(1.8);
+}
+
+/* The sidebar's item: grey under the pointer, blue when it is the current page. */
+:root[data-style="macos"] :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-active="true"], [data-menu-back]) > svg:first-child { color: color-mix(in oklab, var(--sidebar-foreground) 78%, transparent); }
+:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active="true"],
+:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active="true"] ~ [data-slot="sidebar-menu-badge"] {
+  color: var(--primary-foreground);
+}
+:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active="true"] { background: var(--primary); }
+
+/* Round buttons and segments, unless someone asked for square ones. */
+:root[data-style="macos"]:is([data-radius="md"], [data-radius="lg"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant], [data-slot="select-trigger"], [data-slot="toggle-group"], [data-slot="toggle-group-item"]) { border-radius: 999px; }
+:root[data-style="macos"] :is([data-slot="toggle-group"], [data-slot="tabs-list"][data-variant="default"]) {
+  gap: 0;
+  padding: 2px;
+  border-radius: calc(var(--radius) + 1px);
+  background: var(--secondary);
+}
+:root[data-style="macos"] [data-slot="toggle-group-item"] {
+  height: 1.75rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 1px);
+  background: transparent;
+  color: var(--foreground);
+}
+:root[data-style="macos"] [data-slot="toggle-group-item"][data-state="off"]:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+:root[data-style="macos"] [data-slot="toggle-group-item"][data-state="on"] {
+  background: var(--segment-on);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), 0 0 0 0.5px rgb(0 0 0 / 0.08);
+}
+:root[data-style="macos"] [data-slot="toggle-group-item"][data-state="on"] .text-muted-foreground { color: var(--foreground); }
+
+/* A control gets darker under the pointer, and darker again while pressed. In dark mode, lighter. */
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { border-color: transparent; background: var(--card); box-shadow: var(--control-shadow); }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"]:hover, :root[data-style="macos"] [data-slot="select-trigger"]:hover { background: var(--accent); }
+:root.dark[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { background: var(--secondary); }
+:root.dark[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:hover { background: var(--accent); }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="ghost"]:hover { background: var(--accent); }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="default"]:hover { background: color-mix(in oklab, var(--primary) 86%, black); }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"], :disabled):active { filter: brightness(0.92); }
+:root.dark[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"], :disabled):active { filter: brightness(1.12); }
+
+/* Rows: every other one is grey, so the pointer's row takes the accent colour to stand out from both. */
+:root[data-style="macos"] [data-slot="table-body"] > tr { border-color: transparent; }
+:root[data-style="macos"] [data-slot="table-body"] > tr:nth-child(even) { background: color-mix(in oklab, var(--foreground) 3.5%, transparent); }
+:root[data-style="macos"] [data-slot="table-body"] > tr[data-index]:hover { background: color-mix(in oklab, var(--primary) 11%, transparent); }
+:root.dark[data-style="macos"] [data-slot="table-body"] > tr[data-index]:hover { background: color-mix(in oklab, var(--ring) 17%, transparent); }
+:root[data-style="macos"] [data-slot="table-body"] > tr[data-state="selected"] { background: color-mix(in oklab, var(--primary) 18%, transparent); }
+:root.dark[data-style="macos"] [data-slot="table-body"] > tr[data-state="selected"] { background: color-mix(in oklab, var(--ring) 26%, transparent); }
+
+/* The item of a menu under the pointer or the arrow keys is blue, as in the menus of the system. */
+:root[data-style="macos"] :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="select-item"])[data-highlighted],
+:root[data-style="macos"] [data-slot="command-item"][data-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+:root[data-style="macos"] :is([data-slot="dropdown-menu-item"], [data-slot="dropdown-menu-checkbox-item"], [data-slot="dropdown-menu-radio-item"], [data-slot="select-item"])[data-highlighted] *,
+:root[data-style="macos"] [data-slot="command-item"][data-selected="true"] :not([data-checkbox], [data-checkbox] *) { color: inherit !important; }
+
+/* Depth. As in the system, glass is for what floats over the content: the bars, menus and dialogs. Tables, cards and forms
+   keep a solid ground. The wallpaper gives the glass something to let through, in the hue of the chosen colour. */
+:root[data-style="macos"] {
+  --wallpaper:
+    radial-gradient(60rem 40rem at 0% 0%, oklch(0.86 0.075 var(--hue, 258)), transparent 70%),
+    radial-gradient(50rem 45rem at 0% 100%, oklch(0.88 0.055 var(--hue-far, calc(var(--hue, 258) + 65))), transparent 70%),
+    linear-gradient(var(--wall, #eceef4), var(--wall, #e8e8f0));
+  --glass: color-mix(in oklab, var(--popover) 76%, transparent);
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 0 0 0.5px rgb(255 255 255 / 0.5);
+  --button-edge: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  --shadow-control: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06), 0 3px 10px rgb(0 0 0 / 0.07);
+  --shadow-menu: 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.2);
+  --shadow-window: 0 0 0 0.5px rgb(0 0 0 / 0.18), 0 8px 20px rgb(0 0 0 / 0.12), 0 28px 70px rgb(0 0 0 / 0.3);
+  /* Springs sampled into linear(): 0.3s with a bounce of 0.15, and 0.35s without any. */
+  --spring: linear(0, 0.063, 0.2, 0.36, 0.514, 0.647, 0.754, 0.837, 0.898, 0.94, 0.968, 0.986, 0.997, 1.003, 1.006, 1.006, 1.006, 1.005, 1);
+  --spring-smooth: linear(0, 0.067, 0.205, 0.358, 0.499, 0.619, 0.716, 0.791, 0.848, 0.89, 0.922, 0.944, 0.961, 0.972, 0.981, 0.987, 0.991, 0.994, 1);
+}
+:root.dark[data-style="macos"] {
+  --wallpaper:
+    radial-gradient(60rem 40rem at 0% 0%, var(--wall-near, oklch(0.32 0.075 var(--hue, 258))), transparent 70%),
+    radial-gradient(50rem 45rem at 0% 100%, oklch(0.22 0.035 var(--hue-far, calc(var(--hue, 258) + 65))), transparent 70%),
+    linear-gradient(var(--wall, #202025), var(--wall, #18181c));
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 0 0 0.5px rgb(255 255 255 / 0.1);
+  --button-edge: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  --shadow-control: 0 0 0 0.5px rgb(0 0 0 / 0.5), 0 1px 2px rgb(0 0 0 / 0.25), 0 3px 10px rgb(0 0 0 / 0.25);
+  --shadow-menu: 0 0 0 0.5px rgb(0 0 0 / 0.7), 0 2px 6px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.5);
+  --shadow-window: 0 0 0 0.5px rgb(0 0 0 / 0.8), 0 8px 20px rgb(0 0 0 / 0.35), 0 28px 70px rgb(0 0 0 / 0.65);
+}
+:root[data-style="macos"] [data-slot="sidebar-wrapper"] { background: var(--wallpaper) fixed; }
+
+/* The bar's buttons float on it. */
+:root[data-style="macos"] [data-navbar] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { background: color-mix(in oklab, var(--card) 72%, transparent); box-shadow: var(--button-edge), var(--shadow-control); }
+:root.dark[data-style="macos"] [data-navbar] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { background: color-mix(in oklab, var(--secondary) 72%, transparent); }
+:root[data-style="macos"] [data-navbar] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:is(:hover, [aria-expanded="true"]) { background: var(--accent); }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="default"] { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 2px color-mix(in oklab, var(--primary) 30%, transparent); }
+
+:root[data-style="macos"]:not(.dark) [data-slot="sidebar-inner"] { --muted-foreground: var(--muted-strong, #56565b); }
+
+/* A page beside an inset sidebar is a window on the wallpaper, and the sidebar lies on the wallpaper itself. */
+:root[data-style="macos"] [data-variant="inset"] [data-slot="sidebar-inner"] { background: color-mix(in oklab, var(--sidebar) 40%, transparent); backdrop-filter: none; box-shadow: 0 0 0 0.5rem color-mix(in oklab, var(--sidebar) 40%, transparent); }
+:root[data-style="macos"] [data-variant="inset"] ~ [data-slot="sidebar-inset"] { box-shadow: var(--shadow-window); }
+:root[data-style="macos"] #content .bg-card.border { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 14px rgb(0 0 0 / 0.04); }
+
+/* Muted words are stronger on glass, where any colour can lie behind them. */
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { --muted-foreground: var(--muted-strong, #56565b); --tw-ring-shadow: 0 0 #0000; background: var(--glass); backdrop-filter: blur(28px) saturate(1.8); }
+:root.dark[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { --muted-foreground: var(--muted-strong, #d0d0d5); }
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"]) [data-slot="command"] { background: transparent; }
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"]) { border-radius: calc(var(--radius) + 4px); box-shadow: var(--glass-edge), var(--shadow-menu); }
+:root[data-style="macos"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { --glass: color-mix(in oklab, var(--popover) 84%, transparent); border-radius: calc(var(--radius) + 8px); box-shadow: var(--glass-edge), var(--shadow-window); }
+:root[data-style="macos"] :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"], [data-slot="sheet-overlay"]) { background: rgb(0 0 0 / 0.18); backdrop-filter: none; }
+:root[data-style="macos"] [data-slot="sheet-content"] { box-shadow: var(--shadow-window); }
+:root[data-style="macos"] [data-sonner-toast][data-styled="true"] { background: var(--glass); backdrop-filter: blur(28px) saturate(1.8); border-color: transparent; box-shadow: var(--glass-edge), var(--shadow-menu); }
+
+/* The button of a toast looks like any other. */
+:root[data-preset] [data-sonner-toast][data-styled="true"] [data-button] { height: 1.75rem; padding: 0 0.75rem; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); }
+:root[data-style="macos"]:is([data-radius="md"], [data-radius="lg"]) [data-sonner-toast][data-styled="true"] [data-button] { border-radius: 999px; }
+
+/* Motion: menus grow out of what opened them and dialogs come forward, on a spring. They leave faster than they come.
+   What people do all day, such as sorting, paging and typing, stays still. */
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"])[data-state="open"] { --tw-enter-scale: 0.88; animation-duration: 0.34s; animation-timing-function: var(--spring); }
+:root[data-style="macos"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-state="open"] { --tw-enter-scale: 0.92; animation-duration: 0.42s; animation-timing-function: var(--spring-smooth); }
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-state="closed"] { animation-duration: 0.14s; animation-timing-function: ease-in; }
+:root[data-style="macos"] [data-slot="sheet-content"] { transition-duration: 0.42s; transition-timing-function: var(--spring-smooth); }
+:root[data-style="macos"] [data-slot="toggle-group-item"] { transition: background-color 0.2s, box-shadow 0.2s; }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"]) { transition: background-color 0.15s, box-shadow 0.15s, scale 0.34s var(--spring), filter 0.1s; }
+:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"], [aria-haspopup], :disabled):active { scale: 0.96; }
+
+/* Whole palettes: not one colour on neutral greys, but grounds, lines and words of their own, in every style. Status colours stay. */
+:root[data-preset="coffee"][data-style][data-ground] {
+  --background: #f4ede4;
+  --foreground: #2e211a;
+  --card: #fffcf7;
+  --card-foreground: #2e211a;
+  --popover: #fffcf7;
+  --popover-foreground: #2e211a;
+  --primary-foreground: #fffaf3;
+  --secondary: #eadfd2;
+  --secondary-foreground: #2e211a;
+  --muted: #eadfd2;
+  --muted-foreground: #6a5546;
+  --muted-strong: #5a4638;
+  --accent: #e8dac9;
+  --accent-foreground: #3a281d;
+  --border: #dccdbc;
+  --input: #c9b6a1;
+  --sidebar: #ede3d7;
+  --sidebar-foreground: #2e211a;
+  --sidebar-accent: #dfcfbc;
+  --sidebar-accent-foreground: #3a281d;
+  --sidebar-border: #dccdbc;
+  --segment-on: #fffcf7;
+  --backdrop: linear-gradient(160deg, #f4ede4, #ede3d7);
+}
+:root.dark[data-preset="coffee"][data-style][data-ground] {
+  --background: #150f0c;
+  --foreground: #e7e4e2;
+  --card: #1a110b;
+  --card-foreground: #e7e4e2;
+  --popover: #271a15;
+  --popover-foreground: #e7e4e2;
+  --primary-foreground: #1c0f06;
+  --secondary: #2d201a;
+  --secondary-foreground: #e7e4e2;
+  --muted: #271a15;
+  --muted-foreground: #b3a69e;
+  --muted-strong: #cfc4bd;
+  --accent: #35261f;
+  --accent-foreground: #ffffff;
+  --border: #33271f;
+  --input: #46372e;
+  --sidebar: #1a120e;
+  --sidebar-foreground: #e7e4e2;
+  --sidebar-accent: #302219;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #33271f;
+  --segment-on: #4d392d;
+  --chart-2: #85736a;
+  --backdrop: linear-gradient(160deg, #150f0c, #1a110b);
+}
+/* One Dark Pro, the VS Code theme by Binaryify, and its light counterpart One Light. */
+:root[data-preset="midnight"][data-style][data-ground] {
+  --background: #f0f0f1;
+  --foreground: #383a42;
+  --card: #fdfdfd;
+  --card-foreground: #383a42;
+  --popover: #fdfdfd;
+  --popover-foreground: #383a42;
+  --primary-foreground: #ffffff;
+  --secondary: #e5e5e7;
+  --secondary-foreground: #383a42;
+  --muted: #e5e5e7;
+  --muted-foreground: #5c5f69;
+  --muted-strong: #4e515b;
+  --accent: #dfe3ec;
+  --accent-foreground: #2b2d35;
+  --border: #d6d7da;
+  --input: #c4c6cb;
+  --sidebar: #eaeaeb;
+  --sidebar-foreground: #26282f;
+  --sidebar-accent: #d8dce6;
+  --sidebar-accent-foreground: #2b2d35;
+  --sidebar-border: #d6d7da;
+  --segment-on: #ffffff;
+  --backdrop: linear-gradient(160deg, #f0f0f1, #eaeaeb);
+}
+:root.dark[data-preset="midnight"][data-style][data-ground] {
+  --background: #21252b;
+  --foreground: #d7dae0;
+  --card: #282c34;
+  --card-foreground: #d7dae0;
+  --popover: #2c313a;
+  --popover-foreground: #d7dae0;
+  --primary-foreground: #1b1f26;
+  --secondary: #3a3f4b;
+  --secondary-foreground: #d7dae0;
+  --muted: #353b45;
+  --muted-foreground: #abb2bf;
+  --muted-strong: #c3c8d1;
+  --accent: #3e4452;
+  --accent-foreground: #f0f0f0;
+  --border: #3e4452;
+  --input: #4b5263;
+  --sidebar: #21252b;
+  --sidebar-foreground: #d7dae0;
+  --sidebar-accent: #2c313a;
+  --sidebar-accent-foreground: #f0f0f0;
+  --sidebar-border: #3e4452;
+  --segment-on: #4f5666;
+  --backdrop: linear-gradient(160deg, #21252b, #21252b);
+}
+/* Their words are lighter than black, so an edge needs more of them. */
+:root[data-preset]:is([data-preset="coffee"], [data-preset="midnight"]):not(.dark) { --field: color-mix(in oklab, var(--foreground) 60%, var(--card)); }
+/* On the plain ground, cards have the colour of the page. */
+:root:is([data-preset="coffee"], [data-preset="midnight"])[data-style="default"][data-ground="plain"] { --background: var(--card); }
+:root.dark:is([data-preset="coffee"], [data-preset="midnight"])[data-style="default"][data-ground="plain"] { --background: var(--card); }
+:root[data-style="macos"][data-preset="coffee"] { --hue: 68; --hue-far: 50; --wall: #f0e6d9; }
+:root.dark[data-style="macos"][data-preset="coffee"] { --wall: #130d0a; --wall-near: oklch(0.22 0.035 48); --ring: var(--preset-coffee); }
+:root.dark[data-style="macos"][data-preset="midnight"] { --hue-far: 285; --wall: #1f2329; }
+
+/* The user's own switches for glass and motion. */
+:root[data-style="macos"][data-glass="off"] { --glass: var(--popover); --wallpaper: var(--sidebar); }
+:root[data-style="macos"][data-glass="off"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"], [data-sonner-toast][data-styled="true"]) { --glass: var(--popover); backdrop-filter: none; }
+:root[data-style="macos"][data-glass="off"] :is([data-slot="sidebar-inner"], [data-mobile="true"]) { background: var(--sidebar); backdrop-filter: none; }
+:root[data-style="macos"][data-glass="off"] [data-variant="inset"] [data-slot="sidebar-inner"] { background: var(--sidebar); box-shadow: 0 0 0 0.5rem var(--sidebar); }
+/* A floating sidebar is still a panel of its own: the page behind it, an edge and a shadow around it. */
+:root[data-style="macos"][data-glass="off"] [data-slot="sidebar-wrapper"]:has(> [data-variant="floating"]) { background: var(--background); }
+:root[data-style="macos"][data-glass="off"] [data-variant="floating"] [data-slot="sidebar-inner"] { box-shadow: 0 0 0 1px var(--border), var(--shadow-control); }
+:root[data-style="macos"][data-glass="off"] [data-slot="sidebar-inset"] > [data-navbar] { background: var(--background); backdrop-filter: none; }
+:root[data-style="macos"][data-motion="off"] :is(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* --muted alone can hardly be told from a white card. */
+[data-slot="skeleton"] { background: color-mix(in oklab, var(--foreground) 10%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="skeleton"] { animation: none; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-style="macos"], :root.dark[data-style="macos"] { --glass: var(--popover); --wallpaper: var(--sidebar); }
+  :root[data-style="macos"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) { --glass: var(--popover); }
+  :root[data-style="macos"] :is([data-slot="sidebar-inner"], [data-mobile="true"]) { background: var(--sidebar); }
+  :root[data-style="macos"] [data-variant="inset"] [data-slot="sidebar-inner"] { background: var(--sidebar); box-shadow: 0 0 0 0.5rem var(--sidebar); }
+  :root[data-style="macos"] [data-slot="sidebar-wrapper"]:has(> [data-variant="floating"]) { background: var(--background); }
+  :root[data-style="macos"] [data-slot="sidebar-inset"] > [data-navbar] { background: var(--background); }
+}
+
+/* Windows' contrast themes replace every colour by a few of the reader's own, and drop grounds and shadows. What only a ground
+   says elsewhere, which one is chosen and how long a bar is, needs one of those few. [data-mark] is a shape that is itself the data. */
+@media (forced-colors: active) {
+  :root[data-preset] { --chart-1: CanvasText !important; --card: Canvas !important; }
+  [data-mark] { forced-color-adjust: none; }
+  :is([role="meter"], [data-slot="progress"], [data-slot="switch"]) { border: 1px solid CanvasText; }
+  [role="meter"] > [data-mark], [data-slot="progress-indicator"] { forced-color-adjust: none; background: CanvasText !important; }
+  :root[data-preset] :is(
+    [data-slot="toggle-group-item"][data-state="on"],
+    [data-slot="switch"][data-state="checked"],
+    [data-slot="button"]:is([aria-current="page"], [aria-pressed="true"], [data-selected-single="true"], [data-range-start="true"], [data-range-middle="true"], [data-range-end="true"]),
+    [data-slot^="sidebar-menu"][data-active="true"],
+    [data-slot="page-tabs"] [aria-current="page"],
+    [data-slot="tabs-trigger"][data-state="active"],
+    [data-slot="command-item"][data-selected="true"],
+    [role="treeitem"][aria-selected="true"],
+    button[aria-current="true"],
+    [aria-current="date"],
+    [data-highlighted]
+  ) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :root[data-preset] :is([data-slot="toggle-group-item"][data-state="on"], [data-slot^="sidebar-menu"][data-active="true"], [data-slot="page-tabs"] [aria-current="page"], [data-slot="command-item"][data-selected="true"], [role="treeitem"][aria-selected="true"], button[aria-current="true"], [data-highlighted]) *:not([data-mark]) { color: inherit; }
+  [data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] { forced-color-adjust: none; background: HighlightText; }
+}

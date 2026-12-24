@@ -1,0 +1,9 @@
+node_modules
+gallery/dist
+gallery/shots
+screens/dist
+screens/shots
+docs/dist
+docs/shots
+.scratch
+/dist

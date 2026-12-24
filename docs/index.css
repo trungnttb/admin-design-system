@@ -1,0 +1,73 @@
+@import "../gallery/index.css";
+@source ".";
+@source "../screens";
+@source "../gallery/components";
+
+/* The Theme Customizer stands beside the page, as it does in AppShell. */
+@media (min-width: 64rem) {
+  body:has([data-docked="narrow"][data-state="open"]) .docs-site { padding-right: 24rem; }
+}
+
+/* The site is a sheet: square cells between thin lines, and one mark for "here", the selected cell with its handle. The
+   components keep their own corners, so what belongs to the site and what is on show are told apart at a glance. */
+.docs-chrome { --mark: var(--primary); }
+:root.dark[data-style="macos"] .docs-chrome { --mark: var(--ring); }
+.selectable { position: relative; outline: 2px solid transparent; }
+.selected { position: relative; z-index: 1; outline: 2px solid var(--mark); outline-offset: -1px; }
+:is(a.selectable:hover, .selectable:focus-visible, .selectable:has(:checked), .selectable:has(:focus-visible)) { z-index: 1; outline-color: var(--mark); }
+:is(.selectable, .selected)::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--mark);
+  box-shadow: 0 0 0 1.5px var(--background);
+  pointer-events: none;
+}
+.selectable:not(.selected)::after { opacity: 0; scale: 0.4; transition: opacity 120ms, scale 120ms; }
+:is(a.selectable:hover, .selectable:focus-visible, .selectable:has(:checked)):not(.selected)::after { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .selectable::after { transition: none !important; } }
+/* In a row of links only the one you are on is a filled choice. The one under the pointer is a thin suggestion of it. */
+nav .selectable:not(.selected):hover { outline: 1px solid var(--border); outline-offset: -1px; }
+nav .selectable:not(.selected):hover::after { opacity: 0; }
+/* The list beside a page has no room for a cell: the handle alone. */
+.here::before { content: ""; position: absolute; top: 50%; left: 0; width: 7px; height: 7px; translate: 0 -50%; background: var(--mark); opacity: 0; }
+.here[aria-current]::before { opacity: 1; }
+
+/* The drawings follow the corners chosen in the Theme Customizer. */
+.preview [data-r="box"] { rx: calc(var(--radius) * 0.55); }
+.preview [data-r="control"] { rx: calc(var(--radius) * 0.4); }
+:root[data-style="macos"]:is([data-radius="md"], [data-radius="lg"]) .preview [data-r="control"] { rx: 7px; }
+
+.shiki, .shiki span { color: var(--shiki-light); background: transparent; }
+.dark .shiki, .dark .shiki span { color: var(--shiki-dark); }
+.shiki { overflow-x: auto; padding: 1rem; font-size: 0.8125rem; line-height: 1.6; tab-size: 2; }
+.shiki:focus-visible { outline: 2px solid var(--mark); outline-offset: -2px; }
+
+/* Japanese has no spaces: without this a line may end in the middle of a word. A phrase wider than the page still breaks. */
+:lang(ja) :is(h1, h2, h3, p) { word-break: auto-phrase; overflow-wrap: anywhere; }
+
+/* Guides come from markdown, so their elements have no classes. The text comes in pieces, between the blocks of code. */
+.guide { display: grid; gap: 1.125rem; max-width: 44rem; line-height: 1.75; }
+.guide > *, .guide > .contents > * { min-width: 0; }
+.guide h2 { margin-top: 2.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); font-size: 1.375rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; scroll-margin-top: 5rem; }
+.guide > .contents:first-child > h2:first-child { margin-top: 0; }
+.guide h3 { margin-top: 0.75rem; font-size: 1.0625rem; font-weight: 600; scroll-margin-top: 5rem; }
+.guide h1 { display: none; }
+.guide :is(ul, ol) { display: grid; gap: 0.625rem; padding-left: 1.375rem; list-style: disc; }
+.guide ol { list-style: decimal; }
+.guide li::marker { color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.guide strong { font-weight: 600; }
+.guide a { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+.guide a:hover { text-decoration-color: currentColor; }
+.guide a:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+.guide [data-table] { overflow-x: auto; border: 1px solid var(--border); }
+.guide [data-table]:focus-visible { outline: 2px solid var(--mark); }
+.guide table { width: 100%; font-size: 0.875rem; line-height: 1.6; }
+.guide :is(th, td) { padding: 0.625rem 1rem; text-align: left; vertical-align: top; }
+.guide thead { background: color-mix(in oklab, var(--muted) 50%, transparent); }
+.guide th { font-weight: 500; color: var(--muted-foreground); }
+.guide tbody tr { border-top: 1px solid var(--border); }
+:is(.guide, .rules) :not(pre) > code { padding: 0.125rem 0.3125rem; background: var(--muted); color: var(--foreground); font-size: 0.875em; overflow-wrap: anywhere; }

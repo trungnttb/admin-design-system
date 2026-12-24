@@ -1,0 +1,61 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npm run typecheck
+  # Each on a computer of its own, so that two browsers at once are never more than one app needs.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [gallery, screens, docs]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check ${{ matrix.app }}
+  erp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/erp/package-lock.json
+      # The browser of the checks comes from the design system.
+      - run: npm ci
+      - run: npm --prefix examples/erp ci
+      - run: npm --prefix examples/erp test
+      - run: npm --prefix examples/erp run lint
+      - run: npm --prefix examples/erp run typecheck
+      - run: npm --prefix examples/erp run check
+      - run: npm run site
+      - run: npm run site:check

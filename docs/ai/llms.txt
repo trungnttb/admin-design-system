@@ -1,0 +1,70 @@
+# Admin Design System
+
+> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version 0.1.0. React 19, Tailwind CSS v4, shadcn/ui on Radix.
+
+Read the page of a component before using it: the props are strict. Every page is markdown with imports, rules, an example and all props.
+
+## Guides
+
+- [A complete list page: filters in the URL, bulk action with undo, quick look, all empty states](https://trungnttb.github.io/admin-design-system/docs/list-page.md)
+- [Set up a project](https://trungnttb.github.io/admin-design-system/docs/installation.md)
+- [Colours, presets and a brand colour](https://trungnttb.github.io/admin-design-system/docs/theming.md)
+- [Labels, numbers and dates in another language](https://trungnttb.github.io/admin-design-system/docs/languages.md)
+- [Names of data-testid, and what is left to do for accessibility](https://trungnttb.github.io/admin-design-system/docs/testing.md)
+- [Bring in a new version](https://trungnttb.github.io/admin-design-system/docs/updating.md)
+- [Rules and patterns](https://trungnttb.github.io/admin-design-system/docs/rules.md): what every screen follows, with wrong and right code
+
+## Components
+
+- [App shell](https://trungnttb.github.io/admin-design-system/components/app-shell.md): The frame of every admin screen: sidebar, top bar and content. Works with any router.
+- [Theme Customizer](https://trungnttb.github.io/admin-design-system/components/appearance.md): A panel where each person sets the style, colour, light or dark, font, text size and row height. Saved in the browser.
+- [Page header](https://trungnttb.github.io/admin-design-system/components/page-header.md): The top of every page: title, one line of context, a status and the actions.
+- [Page tabs](https://trungnttb.github.io/admin-design-system/components/page-tabs.md): The sections of one record, each with its own address.
+- [Top bar menus](https://trungnttb.github.io/admin-design-system/components/top-bar.md): Two menus for the top bar: the language and the branch.
+- [Command palette](https://trungnttb.github.io/admin-design-system/components/command-palette.md): Quick search for pages and records, from the top bar or with Ctrl+K (⌘K on a Mac).
+- [Data table](https://trungnttb.github.io/admin-design-system/components/data-table.md): A table for working through a list: sorting, paging, selecting rows, hiding columns, reordering.
+- [Filters](https://trungnttb.github.io/admin-design-system/components/filters.md): The filter row above a list, what is being filtered by, a date range and a filter with several choices.
+- [Status badge](https://trungnttb.github.io/admin-design-system/components/status-badge.md): The state of a record: an icon, words and one of four tones.
+- [Person](https://trungnttb.github.io/admin-design-system/components/person.md): An avatar with initials, a name and one more line.
+- [Item list](https://trungnttb.github.io/admin-design-system/components/item-list.md): A short list inside a card, such as the five latest orders.
+- [Detail panel](https://trungnttb.github.io/admin-design-system/components/detail-panel.md): A quick look at one record beside its list, without leaving the page.
+- [Kanban](https://trungnttb.github.io/admin-design-system/components/kanban.md): Cards by stage, moved by dragging or from a menu.
+- [Tree view](https://trungnttb.github.io/admin-design-system/components/tree-view.md): Choose from groups inside groups: products, accounts, departments.
+- [Split view](https://trungnttb.github.io/admin-design-system/components/split-view.md): A list at the left and the open item at the right: mail, conversations, tickets.
+- [Chat](https://trungnttb.github.io/admin-design-system/components/chat.md): Messages, a box to write in, and following the newest one.
+- [Month calendar](https://trungnttb.github.io/admin-design-system/components/month-calendar.md): A month of events. In a narrow place it becomes a list by day.
+- [Steps](https://trungnttb.github.io/admin-design-system/components/steps.md): Where a record is in a fixed process, such as an approval.
+- [Activity timeline](https://trungnttb.github.io/admin-design-system/components/activity-timeline.md): What happened to a record, oldest first.
+- [Inline edit](https://trungnttb.github.io/admin-design-system/components/inline-edit.md): Change one value where it is shown.
+- [Form](https://trungnttb.github.io/admin-design-system/components/form.md): Fields with label, hint and error; numbers, dates and searchable lists; sections and a save bar. Built on react-hook-form and zod.
+- [Form dialog](https://trungnttb.github.io/admin-design-system/components/form-dialog.md): A short form in a dialog, over the list it belongs to.
+- [File upload](https://trungnttb.github.io/admin-design-system/components/file-upload.md): Drop or choose files, with progress, retry and removal.
+- [Settings](https://trungnttb.github.io/admin-design-system/components/settings.md): One setting per row, applied at once.
+- [Stat card](https://trungnttb.github.io/admin-design-system/components/stat-card.md): One number that needs attention, linked to the list behind it.
+- [Charts](https://trungnttb.github.io/admin-design-system/components/charts.md): Lines, bars, shares, and a card that can show the numbers as a table.
+- [Heatmap](https://trungnttb.github.io/admin-design-system/components/heatmap.md): Busy and quiet spots: the stronger the colour, the higher the number.
+- [Toast](https://trungnttb.github.io/admin-design-system/components/feedback.md): A short message about what just happened, with undo if needed.
+- [Confirm dialog](https://trungnttb.github.io/admin-design-system/components/confirm-dialog.md): Asks before a step that cannot be undone.
+- [Page states](https://trungnttb.github.io/admin-design-system/components/page-states.md): When there is nothing to show: empty, failed, loading, or a whole page in error.
+- [Skeletons](https://trungnttb.github.io/admin-design-system/components/skeletons.md): Grey shapes that keep the place while data or lazy code loads. As high as the real component, so the page does not jump.
+- [Notification center](https://trungnttb.github.io/admin-design-system/components/notification-center.md): The bell in the top bar and the list of what waits for this person.
+- [Sign-in pages](https://trungnttb.github.io/admin-design-system/components/auth.md): The frame for pages before signing in, a password field and a code field.
+- [Plans](https://trungnttb.github.io/admin-design-system/components/plans.md): Price cards and a table that compares the plans.
+- [Action tile](https://trungnttb.github.io/admin-design-system/components/action-tile.md): A large button or link for what people come to a page to do.
+- [Callout](https://trungnttb.github.io/admin-design-system/components/callout.md): A notice inside the page that stays until its reason is gone.
+- [Live status](https://trungnttb.github.io/admin-design-system/components/live-status.md): Says when the figures on the page were taken, with a button to load them again.
+- [Segmented control](https://trungnttb.github.io/admin-design-system/components/segmented-control.md): One choice out of a few, all in view: a status filter, a period, or a choice per row of a table.
+- [Meter](https://trungnttb.github.io/admin-design-system/components/meter.md): A bar for how much of an amount is used, and a list of bars that compares a few things.
+- [Tag list](https://trungnttb.github.io/admin-design-system/components/tag-list.md): Several short values in one cell. What does not fit is behind “+3”.
+- [Week schedule](https://trungnttb.github.io/admin-design-system/components/week-schedule.md): A week by time slot: shifts, classes, rooms. Moved, cancelled and special entries have their own icon and word.
+- [Media card](https://trungnttb.github.io/admin-design-system/components/media-card.md): A card with a picture for products, courses and events. Thumbnail is the small picture for tables and lists.
+- [Period stepper](https://trungnttb.github.io/admin-design-system/components/period-stepper.md): Buttons to go one week, month or year back or forward, and one back to the current period.
+- [Choice cards](https://trungnttb.github.io/admin-design-system/components/choice-cards.md): One choice out of a few, each with a line that explains it.
+- [Image upload](https://trungnttb.github.io/admin-design-system/components/image-upload.md): One picture for a record, seen at once, with progress, change and remove.
+- [Line items](https://trungnttb.github.io/admin-design-system/components/line-items.md): Lines within a form that can be added and removed: the goods of an order, the shifts of a week.
+- [Secret value](https://trungnttb.github.io/admin-design-system/components/secret-value.md): An amount or a private detail that starts hidden and shows on request.
+
+## Optional
+
+- [Everything in one file](https://trungnttb.github.io/admin-design-system/llms-full.txt)
+- [Install the Claude Code skill](https://trungnttb.github.io/admin-design-system/r/ai.json): `npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/ai.json`

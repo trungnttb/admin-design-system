@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page header",
+  "description": "Title, one line of context, status and actions.",
+  "dependencies": [
+    "lucide-react@^1.95.0"
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/test-id.ts",
+      "content": "export interface TestIdProps {\n  /** Names it for automated tests, and its parts after it: \"orders\" gives \"orders-row-PO-1042\". Give one when a page has two of the same component. */\n  \"data-testid\"?: string\n}\n\n/** testId(\"orders\", \"row\", \"PO 1042\") is \"orders-row-PO-1042\". Parts are ids, never labels: a label changes with the language. */\nexport const testId = (root: string, ...parts: (string | number)[]) =>\n  [root, ...parts.map((part) => String(part).replace(/[^\\p{L}\\p{N}_.]+/gu, \"-\").replace(/^-+|-+$/g, \"\") || \"root\")].join(\"-\")\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "registry/link.ts",
+      "content": "import type { ReactElement, ReactNode } from \"react\"\n\n/** What a component hands to `renderLink`. Pass all of it on: the class, the state and the test id are among it. */\nexport interface RenderLinkProps {\n  href: string\n  children: ReactNode\n  className?: string\n  \"aria-current\"?: \"page\"\n  \"data-testid\"?: string\n  onClick?: () => void\n}\n\n/** Returns the router's own link: ({ href, ...rest }) => <Link to={href} {...rest} /> */\nexport type RenderLink = (props: RenderLinkProps) => ReactElement\n",
+      "type": "registry:lib"
+    },
+    {
+      "path": "registry/page-header.tsx",
+      "content": "import { ArrowLeft } from \"lucide-react\"\nimport type { ReactNode } from \"react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport type { RenderLink } from \"@/lib/link\"\nimport { testId, type TestIdProps } from \"@/lib/test-id\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface PageHeaderProps extends TestIdProps {\n  title: string\n  /** One line: the count, the period or the owner. */\n  description?: ReactNode\n  /** A status badge, or whatever belongs to the title. */\n  meta?: ReactNode\n  /** Before the title: a PersonAvatar or a Thumbnail of the record. */\n  leading?: ReactNode\n  /** What people look for first on a record, in one row under the title. Two to five. */\n  facts?: { /** Names the value for tests. Without it its place in the row does. */ id?: string; label: string; value: ReactNode }[]\n  /** At most one primary button. */\n  actions?: ReactNode\n  back?: { href: string; label: string; renderLink: RenderLink }\n  /** 2 or 3 where the page already has its h1, such as a record inside a page. */\n  level?: 1 | 2 | 3\n  className?: string\n}\n\n/** The top of every page, and its only h1. */\nexport function PageHeader({ title, description, meta, leading, facts, actions, back, level = 1, className, \"data-testid\": test = \"page-header\" }: PageHeaderProps) {\n  const Title = `h${level}` as const\n  return (\n    <header data-testid={test} className={cn(\"flex flex-col items-start gap-3\", className)}>\n      {back && (\n        <Button asChild variant=\"ghost\" className=\"-ml-2.5\">\n          {back.renderLink({\n            href: back.href,\n            \"data-testid\": testId(test, \"back\"),\n            children: (\n              <>\n                <ArrowLeft aria-hidden data-icon=\"inline-start\" />\n                {back.label}\n              </>\n            ),\n          })}\n        </Button>\n      )}\n      <div className=\"flex w-full flex-wrap items-start justify-between gap-x-6 gap-y-3\">\n        <div className=\"flex min-w-0 items-start gap-4\">\n          {leading}\n          <div className=\"flex min-w-0 flex-col items-start gap-1.5\">\n          <Title data-testid={testId(test, \"title\")} className=\"text-2xl font-semibold tracking-tight\">{title}</Title>\n          {description && <p className=\"text-sm text-muted-foreground\">{description}</p>}\n          {meta}\n          </div>\n        </div>\n        {actions && <div data-testid={testId(test, \"actions\")} className=\"flex flex-wrap items-center gap-2\">{actions}</div>}\n      </div>\n      {facts && (\n        <dl data-testid={testId(test, \"facts\")} className=\"flex flex-wrap gap-x-8 gap-y-2 text-sm\">\n          {facts.map((fact, index) => (\n            <div key={fact.label} className=\"grid gap-0.5\">\n              <dt className=\"text-muted-foreground\">{fact.label}</dt>\n              <dd data-testid={testId(test, \"fact\", fact.id ?? index)} className=\"font-medium tabular-nums\">{fact.value}</dd>\n            </div>\n          ))}\n        </dl>\n      )}\n    </header>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component",
+  "css": {}
+}
