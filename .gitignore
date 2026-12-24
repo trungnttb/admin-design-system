@@ -7,3 +7,4 @@ docs/dist
 docs/shots
 .scratch
 /dist
+.DS_Store

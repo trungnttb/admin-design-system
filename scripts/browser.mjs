@@ -54,7 +54,8 @@ export async function openApp(app, site) {
   const profile = mkdtempSync(join(tmpdir(), "gallery-check-"))
   // A server has no mouse, and Chrome then answers "hover: none", which switches every hover style off.
   const pointer = "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"
-  const chrome = spawn(browser, ["--headless=new", pointer, ...(process.env.SHOW_SCROLLBARS ? [] : ["--hide-scrollbars"]), "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] })
+  // The checks read Vietnamese, which the apps choose only for a browser that asks for it.
+  const chrome = spawn(browser, ["--headless=new", pointer, "--accept-lang=vi", ...(process.env.SHOW_SCROLLBARS ? [] : ["--hide-scrollbars"]), "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] })
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   const port = await new Promise((resolve) => {
     let log = ""

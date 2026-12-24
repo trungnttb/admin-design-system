@@ -6,6 +6,7 @@ import { renderMarkdown } from "../docs/build/markup.ts"
 import { readProps } from "../docs/build/props.ts"
 import { COMPONENTS } from "../docs/content/components.ts"
 import { GUIDES } from "../docs/content/guides.ts"
+import { languageFor } from "../docs/text.ts"
 
 const at = (path: string) => new URL(path, import.meta.url)
 const { items } = JSON.parse(readFileSync(at("../registry.json"), "utf8")) as { items: { name: string }[] }
@@ -46,6 +47,10 @@ test("headings keep their letters in the address, and no two are the same", asyn
   const ids = async (source: string) => (await renderMarkdown(source)).headings.map(({ id }) => id)
   assert.deepEqual(await ids("## Đặt tên\n\n## Font `ja`"), ["dat-ten", "font-ja"])
   assert.deepEqual(await ids("## ガイド\n\n## 数値と日付"), ["ガイド", "数値と日付"])
+})
+
+test("the first visit takes a language the browser asks for, or English", () => {
+  assert.deepEqual([["ja-JP", "en"], ["fr-FR", "vi-VN"], ["VI"], ["de"], []].map(languageFor), ["ja", "vi", "vi", "en", "en"])
 })
 
 test("props are read with their type, default and note", () => {

@@ -1,14 +1,14 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
 
 import { LANGUAGE_KEY as KEY } from "./sample"
-import { LANGUAGES, text, type Both, type Language } from "./text"
+import { LANGUAGES, languageFor, text, type Both, type Language } from "./text"
 
 function stored(): Language {
   try {
     const language = localStorage.getItem(KEY) ?? ""
-    return Object.hasOwn(LANGUAGES, language) ? (language as Language) : "vi"
+    return Object.hasOwn(LANGUAGES, language) ? (language as Language) : languageFor(navigator.languages)
   } catch {
-    return "vi"
+    return languageFor(navigator.languages)
   }
 }
 

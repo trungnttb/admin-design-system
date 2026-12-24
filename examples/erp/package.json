@@ -1,6 +1,7 @@
 {
   "name": "erp-admin",
   "private": true,
+  "description": "ERP Admin, the example app of the Admin Design System: purchasing, suppliers, stock and shifts on sample data.",
   "version": "0.1.0",
   "type": "module",
   "scripts": {
@@ -52,5 +53,6 @@
     "typescript": "~6.0.2",
     "typescript-eslint": "^8",
     "vite": "^8"
-  }
+  },
+  "license": "MIT"
 }

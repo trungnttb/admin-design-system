@@ -46,8 +46,8 @@ function useStored(key: string, fallback: string) {
 
 const AppContext = createContext<ReturnType<typeof useAppState> | null>(null)
 
-function useAppState(languageKey: string) {
-  const [language, setLanguage] = useStored(languageKey, "vi")
+function useAppState(languageKey: string, firstLanguage: Language) {
+  const [language, setLanguage] = useStored(languageKey, firstLanguage)
   const [branch, setBranch] = useStored("screens.branch", "all")
   const [hidden, setHidden] = useStored("screens.hiddenPages", "")
   const code = Object.hasOwn(LANGUAGES, language) ? (language as Language) : "vi"
@@ -93,8 +93,8 @@ function useAppState(languageKey: string) {
 }
 
 /** `languageKey` is where the browser keeps the language. */
-export function AppProvider({ languageKey = "screens.language", children }: { languageKey?: string; children: ReactNode }) {
-  return <AppContext value={useAppState(languageKey)}>{children}</AppContext>
+export function AppProvider({ languageKey = "screens.language", firstLanguage = "vi", children }: { languageKey?: string; /** Until somebody chooses one. */ firstLanguage?: Language; children: ReactNode }) {
+  return <AppContext value={useAppState(languageKey, firstLanguage)}>{children}</AppContext>
 }
 
 export function useApp() {

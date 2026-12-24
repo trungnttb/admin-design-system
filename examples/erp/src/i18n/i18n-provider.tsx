@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { enGB, ja, vi } from "react-day-picker/locale"
 
-import { LANGUAGES } from "@/app/languages"
+import { languageFor, LANGUAGES } from "@/app/languages"
 import { uiLabels } from "@/lib/labels"
 
 import { messages, type Locale } from "./messages"
@@ -18,9 +18,11 @@ const CALENDAR = { vi, en: enGB, ja }
 function readLocale(): Locale {
   try {
     const locale = localStorage.getItem(STORAGE_KEY) ?? ""
-    return Object.hasOwn(LANGUAGES, locale) ? (locale as Locale) : "vi"
+    return Object.hasOwn(LANGUAGES, locale)
+      ? (locale as Locale)
+      : languageFor(navigator.languages)
   } catch {
-    return "vi"
+    return languageFor(navigator.languages)
   }
 }
 

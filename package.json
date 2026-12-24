@@ -9,6 +9,18 @@
     "url": "git+https://github.com/trungnttb/admin-design-system.git"
   },
   "author": "Trung Nguyen",
+  "keywords": [
+    "shadcn-ui",
+    "shadcn-registry",
+    "react",
+    "tailwindcss",
+    "radix-ui",
+    "admin-dashboard",
+    "design-system",
+    "components",
+    "accessibility",
+    "llms-txt"
+  ],
   "license": "MIT",
   "type": "module",
   "scripts": {

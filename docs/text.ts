@@ -2,6 +2,8 @@ import type { GroupId } from "./content/components"
 
 export const LANGUAGES = { vi: "Tiếng Việt", en: "English", ja: "日本語" }
 export type Language = keyof typeof LANGUAGES
+/** The first language of the browser that there is, from tags such as "ja-JP". English for everybody else. */
+export const languageFor = (wanted: readonly string[]) => (wanted.map((tag) => tag.toLowerCase().split("-")[0]).find((code) => Object.hasOwn(LANGUAGES, code)) ?? "en") as Language
 export type Both<Value = string> = Record<Language, Value>
 
 const vi = {

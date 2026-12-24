@@ -98,6 +98,15 @@ try {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (text) => ((copied = text), Promise.resolve()) } })
       return blocks.length > 3 && blocks.every((block) => { block.parentElement.parentElement.querySelector("button").click(); return copied === block.innerText.replace(/\\n$/, "") })
     })()`))
+    const userAgent = await js("navigator.userAgent")
+    for (const [asks, code] of [["ja-JP,ja", "ja"], ["fr-FR,fr", "en"], ["vi", "vi"]]) {
+      await js(`localStorage.clear(); 1`)
+      await send("Emulation.setUserAgentOverride", { userAgent, acceptLanguage: asks })
+      await open("/preview/home/business")
+      const sample = await js("document.documentElement.lang")
+      await open("/docs/installation")
+      check(`a first visit from a browser in ${asks} is in ${code}`, sample === code && (await js("document.documentElement.lang")) === code, [sample, await js("[document.documentElement.lang, navigator.languages.join()]")])
+    }
     await js(`localStorage.setItem("docs.language", "en"); 1`)
     await open("/docs/installation")
     check("English after a reload", await js(`document.documentElement.lang === "en" && document.querySelector("h1").innerText === "Installation"`))
