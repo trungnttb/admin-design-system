@@ -98,6 +98,17 @@ try {
       Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (text) => ((copied = text), Promise.resolve()) } })
       return blocks.length > 3 && blocks.every((block) => { block.parentElement.parentElement.querySelector("button").click(); return copied === block.innerText.replace(/\\n$/, "") })
     })()`))
+    for (const code of ["vi", "en", "ja"]) {
+      await js(`localStorage.setItem("docs.language", "${code}"); 1`)
+      await open("/docs/installation")
+      const prompt = await js(`(() => {
+        let copied = ""
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (text) => ((copied = text), Promise.resolve()) } })
+        document.querySelector("[data-testid=setup-prompt-copy]").click()
+        return [copied, document.querySelector("[data-prompt] p:last-child").innerText]
+      })()`)
+      check(`the prompt for AI is copied whole in ${code}`, prompt[0].length > 400 && prompt[0].replace(/\s+/g, " ") === prompt[1].replace(/\s+/g, " ") && ["installation.md", "starter.json", "ai.json", "git status"].every((part) => prompt[0].includes(part)), prompt)
+    }
     const userAgent = await js("navigator.userAgent")
     for (const [asks, code] of [["ja-JP,ja", "ja"], ["fr-FR,fr", "en"], ["vi", "vi"]]) {
       await js(`localStorage.clear(); 1`)

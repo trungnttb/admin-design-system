@@ -12,6 +12,7 @@ Read the page of a component before using it: the props are strict. Every page i
 - [Colours, presets and a brand colour](https://trungnttb.github.io/admin-design-system/docs/theming.md)
 - [Labels, numbers and dates in another language](https://trungnttb.github.io/admin-design-system/docs/languages.md)
 - [Names of data-testid, and what is left to do for accessibility](https://trungnttb.github.io/admin-design-system/docs/testing.md)
+- [Let an AI use the pages of the running app, with steps that ask a person](https://trungnttb.github.io/admin-design-system/docs/page-agent.md)
 - [Bring in a new version](https://trungnttb.github.io/admin-design-system/docs/updating.md)
 - [Rules and patterns](https://trungnttb.github.io/admin-design-system/docs/rules.md): what every screen follows, with wrong and right code
 

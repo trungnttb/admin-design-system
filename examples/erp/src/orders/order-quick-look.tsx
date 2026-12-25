@@ -52,6 +52,7 @@ export function OrderQuickLook({ order, onClose, onReject }: Props) {
                 </Button>
                 <Button
                   data-testid="order-quick-look-approve"
+                  data-agent-confirm=""
                   onClick={() => approve([order.code])}
                 >
                   {t("orders.approve")}

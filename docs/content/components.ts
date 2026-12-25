@@ -7,7 +7,7 @@ export interface ComponentPage {
   group: GroupId
   summary: Both
   /** Files in docs/examples. A framed one is a whole page, so it is shown in a window of its own. A small one stands in the middle, the others fill the width. */
-  examples: { file: string; title: Both; framed?: boolean; small?: boolean }[]
+  examples: { file: string; title: Both; framed?: boolean; small?: boolean; /** What to press, and what then happens. */ hint?: Both }[]
   rules: Both<string[]>
 }
 
@@ -25,7 +25,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "The frame of every admin screen: sidebar, top bar and content. Works with any router.",
       ja: "すべての管理画面の枠組み。サイドバー、トップバー、コンテンツ領域で構成します。どのルーターとも組み合わせられます。",
     },
-    examples: [{ file: "app-shell", title: basic, framed: true }],
+    examples: [
+      {
+        file: "app-shell", title: basic, framed: true,
+        hint: {
+          vi: "Bấm nút ở đầu thanh trên: thanh bên thu lại còn các icon. Bấm lần nữa để mở ra.",
+          en: "Press the button at the start of the top bar: the sidebar folds to icons. Press it again to open it.",
+          ja: "トップバーの先頭のボタンを押すと、サイドバーがアイコンだけになります。もう一度押すと開きます。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Số cạnh một mục trong menu là số việc đang chờ người đăng nhập xử lý.",
@@ -56,7 +65,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "A panel where each person sets the style, colour, light or dark, font, text size and row height. Saved in the browser.",
       ja: "ユーザーごとにスタイル、色、ライト / ダーク、フォント、文字サイズ、行の高さを設定できるパネル。設定はブラウザに保存されます。",
     },
-    examples: [{ file: "theme-customizer", title: basic, small: true }],
+    examples: [
+      {
+        file: "theme-customizer", title: basic, small: true,
+        hint: {
+          vi: "Bấm nút bảng màu rồi chọn màu khác: cả trang docs này đổi màu theo.",
+          en: "Press the palette button and choose another colour: this whole site changes with it.",
+          ja: "パレットのボタンを押して別の色を選ぶと、このドキュメントサイト全体の色が変わります。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Chỉ lưu những gì người dùng đã đổi. Ai chưa đổi gì thì theo mặc định của dự án, kể cả khi mặc định đổi sau này.",
@@ -118,7 +136,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "The sections of one record, each with its own address.",
       ja: "1件のデータを複数のセクションに分けるタブ。タブごとに固有のURLがあります。",
     },
-    examples: [{ file: "page-tabs", title: basic }],
+    examples: [
+      {
+        file: "page-tabs", title: basic,
+        hint: {
+          vi: "Bấm “Mặt hàng”: đường gạch chân chuyển sang tab đó.",
+          en: "Press “Mặt hàng”: the line under the tabs moves to it.",
+          ja: "「Mặt hàng」を押すと、下線がそのタブに移ります。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Mỗi tab là một link, nên mở được ở cửa sổ mới và nút Back của trình duyệt vẫn đúng.",
@@ -143,7 +170,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "Two menus for the top bar: the language and the branch.",
       ja: "トップバーに置く2つのメニュー。言語と拠点を切り替えます。",
     },
-    examples: [{ file: "top-bar", title: basic, small: true }],
+    examples: [
+      {
+        file: "top-bar", title: basic, small: true,
+        hint: {
+          vi: "Mở menu chi nhánh và gõ “da nang”: Đà Nẵng hiện ra dù bạn gõ không dấu.",
+          en: "Open the branch menu and type “da nang”: Đà Nẵng is found without its tone marks.",
+          ja: "支店のメニューを開いて「da nang」と入力すると、声調記号なしでもĐà Nẵngが見つかります。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Tên ngôn ngữ luôn viết bằng chính ngôn ngữ đó.",
@@ -171,7 +207,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "Quick search for pages and records, from the top bar or with Ctrl+K (⌘K on a Mac).",
       ja: "ページやデータのクイック検索。トップバーまたはCtrl+K（Macでは⌘K）で開きます。",
     },
-    examples: [{ file: "command-palette", title: basic, small: true }],
+    examples: [
+      {
+        file: "command-palette", title: basic, small: true,
+        hint: {
+          vi: "Bấm ô tìm rồi gõ “thep”: đơn của Thép Minh Khoa hiện ra. Khi chưa gõ gì, đơn này không nằm trong danh sách.",
+          en: "Press the search box and type “thep”: the order of Thép Minh Khoa appears. It is not listed before you type.",
+          ja: "検索ボックスを押して「thep」と入力すると、Thép Minh Khoaの注文が表示されます。入力前の一覧には出ません。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Khi chưa gõ gì chỉ hiện các trang. Bản ghi đặt `searchOnly` để chỉ hiện khi tìm.",
@@ -200,11 +245,46 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "一覧を処理するための表。並べ替え、ページ分割、行の選択、列の表示切り替え、順序の変更ができます。",
     },
     examples: [
-      { file: "data-table", title: basic },
-      { file: "data-table-select", title: { vi: "Chọn nhiều dòng", en: "Selecting rows", ja: "行の選択" } },
-      { file: "data-table-server", title: { vi: "Server sắp xếp và phân trang", en: "Sorted and paged by the server", ja: "サーバー側で並べ替えとページ分割" } },
-      { file: "data-table-actions", title: { vi: "Menu cho từng dòng: sửa, xóa", en: "A menu for each row", ja: "行ごとのメニュー" } },
-      { file: "data-table-reorder", title: { vi: "Kéo để đổi thứ tự", en: "Drag to reorder", ja: "ドラッグで順序を変更" } },
+      {
+        file: "data-table", title: basic,
+        hint: {
+          vi: "Bấm “Số tiền” để xếp từ thấp đến cao. Bấm lần nữa thì xếp ngược lại.",
+          en: "Press “Số tiền” to sort from low to high. Press it again to turn the order around.",
+          ja: "「Số tiền」を押すと金額の小さい順に並びます。もう一度押すと逆順になります。",
+        },
+      },
+      {
+        file: "data-table-select", title: { vi: "Chọn nhiều dòng", en: "Selecting rows", ja: "行の選択" },
+        hint: {
+          vi: "Bấm “Duyệt 1 đơn”: dòng vừa duyệt sáng lên rồi mờ dần, và thông báo có nút “Hoàn tác”.",
+          en: "Press “Duyệt 1 đơn”: the approved row lights up and fades, and the message offers to undo it.",
+          ja: "「Duyệt 1 đơn」を押すと、承認した行が一度光って消え、メッセージに「Hoàn tác」（元に戻す）ボタンが出ます。",
+        },
+      },
+      {
+        file: "data-table-server", title: { vi: "Server sắp xếp và phân trang", en: "Sorted and paged by the server", ja: "サーバー側で並べ替えとページ分割" },
+        hint: {
+          vi: "Bấm “Trang sau”: trong lúc chờ server trả dữ liệu, bảng không bị co lại.",
+          en: "Go to the next page: the table keeps its height while the server answers.",
+          ja: "次のページに進んでも、サーバーの応答を待つ間、表の高さは変わりません。",
+        },
+      },
+      {
+        file: "data-table-actions", title: { vi: "Menu cho từng dòng: sửa, xóa", en: "A menu for each row", ja: "行ごとのメニュー" },
+        hint: {
+          vi: "Bấm nút ba chấm ở một dòng, chọn “Xóa”, rồi nhấn Escape: focus trở về đúng nút ba chấm đó.",
+          en: "Press the three dots of a row, choose “Xóa”, then press Escape: the focus returns to those same three dots.",
+          ja: "行の「…」ボタンから「Xóa」（削除）を選び、Escapeを押すと、フォーカスは同じボタンに戻ります。",
+        },
+      },
+      {
+        file: "data-table-reorder", title: { vi: "Kéo để đổi thứ tự", en: "Drag to reorder", ja: "ドラッグで順序を変更" },
+        hint: {
+          vi: "Kéo nút sáu chấm ở đầu dòng. Không dùng chuột thì bấm Tab tới nút đó rồi nhấn mũi tên lên hoặc xuống.",
+          en: "Drag the six dots at the start of a row. Without a mouse, press Tab until you reach them, then the up or down arrow.",
+          ja: "行の先頭にある6つの点をドラッグします。マウスを使わない場合は、Tabでその点に移動し、上下の矢印キーを押します。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -257,7 +337,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "The filter row above a list, what is being filtered by, a date range and a filter with several choices.",
       ja: "一覧の上に置く絞り込みの行。適用中の条件、日付の範囲、複数選択の絞り込みに対応します。",
     },
-    examples: [{ file: "filters", title: basic }],
+    examples: [
+      {
+        file: "filters", title: basic,
+        hint: {
+          vi: "Bấm dấu × ở “Trạng thái: Chờ duyệt” để bỏ riêng điều kiện đó. “Xóa bộ lọc” bỏ tất cả.",
+          en: "Press the × of “Trạng thái: Chờ duyệt” to take away that one condition. “Xóa bộ lọc” takes away all of them.",
+          ja: "「Trạng thái: Chờ duyệt」の×を押すと、その条件だけが外れます。「Xóa bộ lọc」はすべての条件を外します。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Thứ tự: ô tìm kiếm, rồi các bộ lọc hay dùng, cuối hàng là chọn cột và xuất file.",
@@ -346,7 +435,16 @@ export const COMPONENTS: ComponentPage[] = [
       en: "A quick look at one record beside its list, without leaving the page.",
       ja: "ページを離れずに、一覧の横で1件の内容をすぐに確認できるパネル。",
     },
-    examples: [{ file: "detail-panel", title: basic, small: true }],
+    examples: [
+      {
+        file: "detail-panel", title: basic, small: true,
+        hint: {
+          vi: "Bấm “Xem đơn PO-1042”: trên màn hình rộng, panel nằm cạnh trang và trang vẫn bấm được. Nhấn Escape để đóng.",
+          en: "Press “Xem đơn PO-1042”: on a wide screen the panel stands beside the page, which you can still use. Escape closes it.",
+          ja: "「Xem đơn PO-1042」を押すと、広い画面ではパネルがページの横に開き、ページもそのまま操作できます。Escapeで閉じます。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Từ 1024px, panel nằm cạnh danh sách và vẫn bấm được vào danh sách. Màn hình hẹp hơn thì panel phủ lên trang.",
@@ -373,7 +471,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Kanban",
     group: "lists",
     summary: { vi: "Thẻ xếp theo giai đoạn, chuyển bằng cách kéo hoặc bằng menu.", en: "Cards by stage, moved by dragging or from a menu.", ja: "段階ごとに並ぶカード。ドラッグまたはメニューで移動します。" },
-    examples: [{ file: "kanban", title: basic }],
+    examples: [
+      {
+        file: "kanban", title: basic,
+        hint: {
+          vi: "Kéo YC-201 sang “Đang hỏi giá”. Thẻ đang ở cột “Mới” thì không thả được vào cột “Đã đặt hàng”.",
+          en: "Drag YC-201 to “Đang hỏi giá”. The column “Đã đặt hàng” does not take a card that is still in “Mới”.",
+          ja: "YC-201を「Đang hỏi giá」にドラッグしてみてください。「Mới」の列にあるカードは「Đã đặt hàng」には移せません。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Từ ba đến sáu cột. Một cột có hơn khoảng 20 thẻ thì dùng Data table.",
@@ -397,7 +504,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Tree view",
     group: "lists",
     summary: { vi: "Chọn một mục trong danh mục nhiều cấp: nhóm hàng, tài khoản, phòng ban.", en: "Choose from groups inside groups: products, accounts, departments.", ja: "商品、勘定科目、部門など、グループが入れ子になった項目から選びます。" },
-    examples: [{ file: "tree-view", title: basic, small: true }],
+    examples: [
+      {
+        file: "tree-view", title: basic, small: true,
+        hint: {
+          vi: "Bấm một nhóm để chọn. Dùng bàn phím: ↑ ↓ để di chuyển, ← để đóng nhóm, → để mở nhóm.",
+          en: "Press a group to choose it. With the keyboard: up and down move, left and right close or open a group.",
+          ja: "グループを押すと選択できます。キーボードでは、上下の矢印キーで移動し、左右の矢印キーで開閉します。",
+        },
+      },
+    ],
     rules: {
       vi: ["Tối đa khoảng bốn cấp. Sâu hơn thì cho tìm kiếm.", "Phím ↑ ↓ để di chuyển, → để mở nhóm, ← để đóng nhóm, Enter để chọn. Gõ một chữ cái để nhảy tới mục bắt đầu bằng chữ đó."],
       en: ["About four levels at most. Beyond that, offer a search.", "Up and down move, right opens, left closes, Enter selects, and a letter jumps to the next item that starts with it."],
@@ -412,7 +528,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Split view",
     group: "lists",
     summary: { vi: "Danh sách bên trái, mục đang mở bên phải: mail, hội thoại, yêu cầu hỗ trợ.", en: "A list at the left and the open item at the right: mail, conversations, tickets.", ja: "左に一覧、右に開いた項目を表示します。メール、会話、問い合わせに向いています。" },
-    examples: [{ file: "split-view", title: basic, framed: true }],
+    examples: [
+      {
+        file: "split-view", title: basic, framed: true,
+        hint: {
+          vi: "Bấm tin của Nguyễn Thu Hà: nội dung đổi mà danh sách vẫn ở nguyên chỗ. Trên điện thoại, nội dung thay chỗ danh sách.",
+          en: "Press the message of Nguyễn Thu Hà: the text changes and the list stays where it is. On a phone the text takes the place of the list.",
+          ja: "Nguyễn Thu Hàのメッセージを押すと、一覧はそのままで本文だけが変わります。スマートフォンでは、一覧の代わりに本文が表示されます。",
+        },
+      },
+    ],
     rules: {
       vi: ["Hai bên cuộn độc lập với nhau.", "Màn hình hẹp chỉ hiện một bên. `open` quyết định hiện danh sách hay mục đang mở."],
       en: ["Each side scrolls on its own.", "A narrow screen shows one side. `open` says whether that is the list or the open item."],
@@ -427,7 +552,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Chat",
     group: "lists",
     summary: { vi: "Tin nhắn, ô soạn và tự cuộn tới tin mới nhất.", en: "Messages, a box to write in, and following the newest one.", ja: "メッセージの一覧、入力欄、最新メッセージへの自動スクロール。" },
-    examples: [{ file: "chat", title: basic }],
+    examples: [
+      {
+        file: "chat", title: basic,
+        hint: {
+          vi: "Gõ một câu rồi nhấn Enter để gửi. Shift+Enter thì xuống dòng.",
+          en: "Type a line and press Enter to send it. Shift+Enter starts a new line.",
+          ja: "文を入力してEnterを押すと送信します。Shift+Enterで改行します。",
+        },
+      },
+    ],
     rules: {
       vi: ["Enter để gửi, Shift+Enter để xuống dòng.", "Tin mới không kéo người đọc xuống khi họ đang xem tin cũ ở trên.", "Câu trả lời dài của trợ lý AI thì đặt `plain` để bỏ nền màu."],
       en: ["Enter sends, Shift+Enter starts a new line.", "A new message does not move someone who is reading older ones.", "Give long answers from an assistant `plain`, without a coloured ground."],
@@ -443,7 +577,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Month calendar",
     group: "lists",
     summary: { vi: "Lịch tháng có sự kiện. Chỗ hẹp thì tự chuyển thành danh sách theo ngày.", en: "A month of events. In a narrow place it becomes a list by day.", ja: "1か月の予定表。狭い場所では、日ごとの一覧に変わります。" },
-    examples: [{ file: "month-calendar", title: basic }],
+    examples: [
+      {
+        file: "month-calendar", title: basic,
+        hint: {
+          vi: "Sang tháng sau: nút “Tháng này” hiện ra để quay về tháng hiện tại.",
+          en: "Go to the next month: the button “Tháng này” appears and brings you back.",
+          ja: "次の月に進むと、今月に戻るボタン「Tháng này」が表示されます。",
+        },
+      },
+    ],
     rules: {
       vi: ["Mỗi loại sự kiện giữ một màu cố định. Chú thích màu và nút chuyển tháng do trang tự thêm, như trong ví dụ.", "Ngày có hơn ba sự kiện thì hiện hai và một link xem tất cả.", "Tuần bắt đầu từ thứ mấy là theo thông lệ ở vùng của `locale`."],
       en: ["Each kind of event keeps one colour. The page adds the legend and the buttons for another month, as in the example.", "A day with more than three events shows two and a link to all of them.", "Weeks start on the day that is usual in the region of `locale`."],
@@ -490,7 +633,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Inline edit",
     group: "record",
     summary: { vi: "Sửa một giá trị ngay tại chỗ đang hiển thị.", en: "Change one value where it is shown.", ja: "値を、表示されているその場で編集します。" },
-    examples: [{ file: "inline-edit", title: basic, small: true }],
+    examples: [
+      {
+        file: "inline-edit", title: basic, small: true,
+        hint: {
+          vi: "Bấm vào số 120, nhập “abc” rồi nhấn Enter: lỗi hiện ngay tại chỗ. Escape thì trả lại số cũ.",
+          en: "Press the 120, type “abc” and press Enter: the error appears right there. Escape brings the old number back.",
+          ja: "120を押して「abc」と入力し、Enterを押すと、その場にエラーが出ます。Escapeで元の数字に戻ります。",
+        },
+      },
+    ],
     rules: {
       vi: ["Dùng cho một giá trị ngắn, thường xuyên phải sửa. Các ô phụ thuộc lẫn nhau thì dùng Form.", "Enter để lưu, Escape để bỏ. Nhập sai thì ô vẫn mở và nói lý do."],
       en: ["For small values that are corrected often. Fields that depend on each other go in a Form.", "Enter saves, Escape cancels. A wrong value keeps the field open and says why."],
@@ -510,9 +662,30 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "ラベル、補足、エラーが付いた入力欄。数値、日付、検索できる選択欄のほか、セクションと保存バーもあります。react-hook-formとzodを使用しています。",
     },
     examples: [
-      { file: "form", title: basic },
-      { file: "form-choices", title: { vi: "Các ô chọn", en: "Choosing from a list", ja: "一覧から選ぶ" } },
-      { file: "form-textarea", title: { vi: "Ô nhiều dòng, có đếm ký tự", en: "Several lines, with a character count", ja: "文字数を表示する複数行の入力" } },
+      {
+        file: "form", title: basic,
+        hint: {
+          vi: "Bấm “Lưu mặt hàng” khi chưa nhập gì: các ô chưa nhập báo lỗi, và con trỏ nhảy vào ô đầu tiên trong số đó.",
+          en: "Press “Lưu mặt hàng” with nothing filled in: the missing fields say so, and the cursor goes to the first of them.",
+          ja: "何も入力せずに「Lưu mặt hàng」を押すと、未入力の欄にエラーが出て、カーソルが最初の欄に移ります。",
+        },
+      },
+      {
+        file: "form-choices", title: { vi: "Các ô chọn", en: "Choosing from a list", ja: "一覧から選ぶ" },
+        hint: {
+          vi: "Mở “Nhà cung cấp” rồi gõ “hoa chat”: danh sách còn Hóa chất Đông Lâm.",
+          en: "Open “Nhà cung cấp” and type “hoa chat”: Hóa chất Đông Lâm is what is left.",
+          ja: "「Nhà cung cấp」を開いて「hoa chat」と入力すると、Hóa chất Đông Lâmだけが残ります。",
+        },
+      },
+      {
+        file: "form-textarea", title: { vi: "Ô nhiều dòng, có đếm ký tự", en: "Several lines, with a character count", ja: "文字数を表示する複数行の入力" },
+        hint: {
+          vi: "Gõ thêm chữ: số ký tự ở góc ô đổi theo.",
+          en: "Type something: the character count follows.",
+          ja: "文字を入力すると、文字数の表示が変わります。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -549,7 +722,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Form dialog",
     group: "input",
     summary: { vi: "Form ngắn mở trong hộp thoại, ngay trên danh sách đang xem.", en: "A short form in a dialog, over the list it belongs to.", ja: "一覧の上に開くダイアログ内の短いフォーム。" },
-    examples: [{ file: "form-dialog", title: basic, small: true }],
+    examples: [
+      {
+        file: "form-dialog", title: basic, small: true,
+        hint: {
+          vi: "Nhập tên và mã số thuế 10 chữ số rồi bấm “Thêm nhà cung cấp”. Lần gửi đầu cố ý báo lỗi để bạn thấy dữ liệu đã nhập vẫn còn. Gửi lại là được.",
+          en: "Fill in a name and a tax code of 10 digits, then send. The first try fails on purpose, to show that nothing you typed is lost. Send again and it works.",
+          ja: "会社名と10桁の税番号を入力して送信してください。入力内容が消えないことを示すため、最初の1回はわざと失敗します。もう一度送信すると成功します。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Tối đa khoảng mười ô. Dài hơn thì làm trang riêng.",
@@ -573,7 +755,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "File upload",
     group: "input",
     summary: { vi: "Kéo thả hoặc chọn file, có tiến độ, tải lại khi lỗi và bỏ từng file.", en: "Drop or choose files, with progress, retry and removal.", ja: "ファイルをドロップまたは選択します。進捗表示、再試行、削除ができます。" },
-    examples: [{ file: "file-upload", title: basic, small: true }],
+    examples: [
+      {
+        file: "file-upload", title: basic, small: true,
+        hint: {
+          vi: "Kéo một file vào khung hoặc bấm để chọn. Đây là ví dụ nên file không được gửi đi đâu.",
+          en: "Drop a file here or press to choose one. This is an example: the file is not sent anywhere.",
+          ja: "ファイルをドラッグするか、押して選んでください。これは例なので、ファイルはどこにも送信されません。",
+        },
+      },
+    ],
     rules: {
       vi: ["Ghi loại file và dung lượng tối đa ngay trong ô, trước khi người dùng chọn.", "Mỗi file có kết quả riêng: một file lỗi không ảnh hưởng các file khác.", "Component chỉ kiểm tra sơ bộ. Server phải kiểm tra lại loại và dung lượng.", "Khi component unmount, ví dụ người dùng sang trang khác hoặc tab khác trong app, các file đang tải lên bị hủy. Muốn hiện lại các file đã tải xong, lưu id kèm tên file rồi truyền vào `initial`."],
       en: ["Say the types and the size limit before anyone picks a file.", "Each file has its own result: one that fails does not stop the others.", "This is only a first check. The server must check type and size again.", "Leaving the page, or a tab that removes the component, cancels what is being sent. To show finished files again keep their ids with their names and pass them as `initial`."],
@@ -623,8 +814,22 @@ export const COMPONENTS: ComponentPage[] = [
     group: "figures",
     summary: { vi: "Đường, cột, tỷ trọng và thẻ biểu đồ có nút xem dạng bảng.", en: "Lines, bars, shares, and a card that can show the numbers as a table.", ja: "折れ線、棒、構成比のグラフと、数値を表でも表示できるカード。" },
     examples: [
-      { file: "charts-bars", title: { vi: "Cột: so với một mốc", en: "Bars: against a target", ja: "棒グラフ：目標との比較" } },
-      { file: "charts-trend", title: { vi: "Đường: thay đổi theo thời gian", en: "Lines: change over time", ja: "折れ線グラフ：時間に伴う推移" } },
+      {
+        file: "charts-bars", title: { vi: "Cột: so với một mốc", en: "Bars: against a target", ja: "棒グラフ：目標との比較" },
+        hint: {
+          vi: "Di chuột qua một tháng để xem số. “Xem dạng bảng” đổi biểu đồ thành bảng có cùng số liệu.",
+          en: "Point at a month to read its numbers. “Xem dạng bảng” turns the chart into a table with the same figures.",
+          ja: "月にマウスを重ねると数値が表示されます。「Xem dạng bảng」を押すと、同じ数値の表に切り替わります。",
+        },
+      },
+      {
+        file: "charts-trend", title: { vi: "Đường: thay đổi theo thời gian", en: "Lines: change over time", ja: "折れ線グラフ：時間に伴う推移" },
+        hint: {
+          vi: "Di chuột qua một tháng để xem số đơn của cả hai bộ phận cùng lúc.",
+          en: "Point at a month to read both departments at once.",
+          ja: "月にマウスを重ねると、2つの部門の件数が同時に表示されます。",
+        },
+      },
       { file: "charts-share", title: { vi: "Tỷ trọng: các phần của tổng", en: "Shares: parts of a whole", ja: "構成比：全体に占める割合" } },
     ],
     rules: {
@@ -670,7 +875,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Toast",
     group: "feedback",
     summary: { vi: "Thông báo ngắn về việc vừa làm, có thể kèm nút hoàn tác.", en: "A short message about what just happened, with undo if needed.", ja: "操作の結果を伝える短いメッセージ。必要に応じて「元に戻す」も表示できます。" },
-    examples: [{ file: "toast", title: basic, small: true }],
+    examples: [
+      {
+        file: "toast", title: basic, small: true,
+        hint: {
+          vi: "Bấm “Duyệt đơn”, rồi bấm “Hoàn tác” trong thông báo vừa hiện.",
+          en: "Press “Duyệt đơn”, then “Hoàn tác” in the message that appears.",
+          ja: "「Duyệt đơn」を押し、表示されたメッセージの「Hoàn tác」（元に戻す）を押してください。",
+        },
+      },
+    ],
     rules: {
       vi: [
         "Đặt `<AppToaster>` một lần ở gốc app, rồi gọi `notify` ở bất kỳ đâu.",
@@ -694,7 +908,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Confirm dialog",
     group: "feedback",
     summary: { vi: "Hỏi lại trước một thao tác không hoàn tác được.", en: "Asks before a step that cannot be undone.", ja: "元に戻せない操作の前に確認します。" },
-    examples: [{ file: "confirm-dialog", title: basic, small: true }],
+    examples: [
+      {
+        file: "confirm-dialog", title: basic, small: true,
+        hint: {
+          vi: "Bấm “Xóa đơn nháp”: focus nằm ở nút “Giữ lại”, nên lỡ nhấn Enter cũng không xóa gì.",
+          en: "Press “Xóa đơn nháp”: the focus is on “Giữ lại”, so an accidental Enter deletes nothing.",
+          ja: "「Xóa đơn nháp」を押すと、フォーカスは「Giữ lại」（残す）にあるため、誤ってEnterを押しても削除されません。",
+        },
+      },
+    ],
     rules: {
       vi: ["Tiêu đề là câu hỏi, phần mô tả nói sẽ mất gì.", "Tên nút nói rõ việc sẽ làm: “Xóa đơn” và “Giữ lại”, không dùng “Có” và “Không”.", "Xóa dữ liệu thì đặt `tone=\"danger\"`.", "Truyền `pending` trong lúc đang xử lý: hộp thoại không đóng, bấm thêm không có tác dụng và focus vẫn ở nút. Nếu lỗi thì truyền `error`."],
       en: ["The title is the question. The text says what will be lost.", "Buttons say what they do: “Delete order” and “Keep it”, not “Yes” and “No”.", "Deleting uses `tone=\"danger\"`.", "Pass `pending` while the step runs: the dialog stays, a second press does nothing, and the focus stays on the button. When it fails pass `error`."],
@@ -743,8 +966,22 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "データの読み込み中や遅延読み込み中に、表示場所を確保するグレーの枠。実際のコンポーネントと同じ高さなので、読み込みが終わってもページがずれません。",
     },
     examples: [
-      { file: "skeletons-lazy", title: { vi: "Lazy load với Suspense", en: "Lazy loading with Suspense", ja: "Suspenseによる遅延読み込み" } },
-      { file: "skeletons-data", title: { vi: "Đang tải dữ liệu", en: "While data loads", ja: "データの読み込み中" } },
+      {
+        file: "skeletons-lazy", title: { vi: "Lazy load với Suspense", en: "Lazy loading with Suspense", ja: "Suspenseによる遅延読み込み" },
+        hint: {
+          vi: "Bấm “Xem biểu đồ”: trong lúc tải có khung xám cao bằng biểu đồ, nên khi biểu đồ hiện ra trang không bị giật.",
+          en: "Press “Xem biểu đồ”: the grey shape is as high as the chart, so nothing jumps when the chart arrives.",
+          ja: "「Xem biểu đồ」を押すと、グラフと同じ高さのスケルトンが表示されるため、グラフが出てもページはずれません。",
+        },
+      },
+      {
+        file: "skeletons-data", title: { vi: "Đang tải dữ liệu", en: "While data loads", ja: "データの読み込み中" },
+        hint: {
+          vi: "Bấm “Tải lại”: tiêu đề của hai thẻ vẫn còn, chỉ số liệu và biểu đồ chuyển sang trạng thái đang tải.",
+          en: "Press “Tải lại”: the titles of the cards stay, only the figures and the chart go back to loading.",
+          ja: "「Tải lại」を押すと、カードのタイトルは残り、数値とグラフだけが読み込み中になります。",
+        },
+      },
       { file: "skeletons-custom", title: { vi: "Tự ghép skeleton cho layout riêng", en: "A skeleton for a layout of your own", ja: "独自レイアウトのスケルトン" } },
       { file: "skeletons", title: { vi: "Các skeleton có sẵn", en: "The ready-made ones", ja: "用意されているスケルトン" } },
     ],
@@ -786,7 +1023,16 @@ export const COMPONENTS: ComponentPage[] = [
     title: "Notification center",
     group: "feedback",
     summary: { vi: "Nút chuông ở thanh trên và danh sách việc đang chờ người dùng.", en: "The bell in the top bar and the list of what waits for this person.", ja: "トップバーのベルのボタンと、ユーザーの対応を待つ項目の一覧。" },
-    examples: [{ file: "notification-center", title: basic, small: true }],
+    examples: [
+      {
+        file: "notification-center", title: basic, small: true,
+        hint: {
+          vi: "Bấm chuông rồi bấm thông báo PO-1042: số thông báo chưa đọc trên chuông biến mất.",
+          en: "Press the bell, then the notice of PO-1042: the count of unread notices goes away.",
+          ja: "ベルを押してPO-1042の通知を押すと、ベルの未読件数が消えます。",
+        },
+      },
+    ],
     rules: {
       vi: ["Chỉ dành cho việc người dùng cần xử lý, không đưa tin tức hay mẹo dùng vào đây.", "Mở danh sách không tự đánh dấu đã đọc.", "Kết quả của việc vừa làm thì dùng Toast."],
       en: ["Only for what needs this person, not for news or tips.", "Opening the list does not mark everything as read.", "The result of what someone just did is a Toast."],
@@ -917,7 +1163,14 @@ export const COMPONENTS: ComponentPage[] = [
     },
     examples: [
       { file: "segmented-control", title: basic, small: true },
-      { file: "segmented-control-table", title: { vi: "Nhập ngay trong bảng", en: "Data entry in a table", ja: "表の中でのデータ入力" } },
+      {
+        file: "segmented-control-table", title: { vi: "Nhập ngay trong bảng", en: "Data entry in a table", ja: "表の中でのデータ入力" },
+        hint: {
+          vi: "Chọn điểm danh cho Đỗ Minh Châu: dòng đó không còn tô vàng và nút “Lưu điểm danh” bấm được.",
+          en: "Choose something for Đỗ Minh Châu: the row is no longer yellow, and “Lưu điểm danh” can be pressed.",
+          ja: "Đỗ Minh Châuの出欠を選ぶと、行の黄色が消え、「Lưu điểm danh」を押せるようになります。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -984,7 +1237,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "1つのセルに短い値を複数表示します。入りきらないものは「+3」の中に入ります。",
     },
     examples: [
-      { file: "tag-list", title: basic, small: true },
+      {
+        file: "tag-list", title: basic, small: true,
+        hint: {
+          vi: "Bấm “+3” để xem ba nhóm còn lại.",
+          en: "Press “+3” to see the other three.",
+          ja: "「+3」を押すと、残りの3つが表示されます。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -1077,7 +1337,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "週、月、年を1つずつ前後に移動するボタンと、現在の期間に戻るボタン。",
     },
     examples: [
-      { file: "period-stepper", title: basic, small: true },
+      {
+        file: "period-stepper", title: basic, small: true,
+        hint: {
+          vi: "Lùi về một tháng: nút “Tháng này” hiện ra. Không chọn được tháng ở tương lai.",
+          en: "Go back a month: the button “Tháng này” appears. A month after this one cannot be chosen.",
+          ja: "1か月前に戻ると、「Tháng này」（今月）ボタンが表示されます。今月より後の月は選べません。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -1107,7 +1374,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "それぞれに説明が付いた選択肢から1つを選びます。",
     },
     examples: [
-      { file: "choice-cards", title: basic },
+      {
+        file: "choice-cards", title: basic,
+        hint: {
+          vi: "Bấm một thẻ, rồi dùng phím mũi tên để đổi lựa chọn.",
+          en: "Press a card, then use the arrow keys to change the choice.",
+          ja: "カードを押した後、矢印キーで選択を変えられます。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -1137,7 +1411,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "データに付ける1枚の画像。選ぶとすぐに表示され、進捗の確認、変更、削除ができます。",
     },
     examples: [
-      { file: "image-upload", title: basic, small: true },
+      {
+        file: "image-upload", title: basic, small: true,
+        hint: {
+          vi: "Chọn một ảnh JPG hoặc PNG: ảnh hiện ra ngay tại đây và không được gửi đi đâu.",
+          en: "Choose a JPG or PNG: it shows here and is not sent anywhere.",
+          ja: "JPGまたはPNGを選ぶと、ここに表示されます。どこにも送信されません。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -1167,7 +1448,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "フォームの中で追加・削除できる行。注文の品目や、1週間のシフトの入力に使います。",
     },
     examples: [
-      { file: "line-items", title: basic },
+      {
+        file: "line-items", title: basic,
+        hint: {
+          vi: "Đổi số lượng: thành tiền và tổng cộng tính lại ngay. Bấm “Thêm dòng” thì con trỏ vào ô đầu của dòng mới.",
+          en: "Change the quantity: the amount and the total follow. “Thêm dòng” puts the cursor in the first field of the new line.",
+          ja: "数量を変えると、金額と合計がすぐに再計算されます。「Thêm dòng」を押すと、カーソルが新しい行の最初の欄に入ります。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -1197,7 +1485,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "最初は隠しておき、必要なときに表示する金額や個人情報。",
     },
     examples: [
-      { file: "secret-value", title: basic, small: true },
+      {
+        file: "secret-value", title: basic, small: true,
+        hint: {
+          vi: "Bấm hình con mắt để xem số tiền. Mỗi lần mở trang, số tiền lại được ẩn.",
+          en: "Press the eye to read the amount. It is hidden again each time the page opens.",
+          ja: "目のアイコンを押すと金額が表示されます。ページを開くたびに、また非表示になります。",
+        },
+      },
     ],
     rules: {
       vi: [
@@ -1227,7 +1522,14 @@ export const COMPONENTS: ComponentPage[] = [
       ja: "コード、リンク、回答などをコピーするボタン。コピーすると、アイコンが2秒間チェックマークに変わります。",
     },
     examples: [
-      { file: "copy-button", title: basic, small: true },
+      {
+        file: "copy-button", title: basic, small: true,
+        hint: {
+          vi: "Bấm nút sao chép: biểu tượng đổi thành dấu tích trong hai giây.",
+          en: "Press the copy button: the icon is a tick for two seconds.",
+          ja: "コピーボタンを押すと、アイコンが2秒間チェックマークになります。",
+        },
+      },
     ],
     rules: {
       vi: [

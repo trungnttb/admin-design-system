@@ -11,6 +11,7 @@ import { BASE } from "./base"
 import type { Heading } from "./build/markup"
 import type { PropTable } from "./build/props"
 import { useLanguage } from "./language"
+import { setupPrompt } from "./pages"
 
 interface Code {
   code: string
@@ -105,6 +106,35 @@ export function Command({ children }: { children: string }) {
   )
 }
 
+/** Gives an AI everything it needs to set the design system up. */
+export function CopyPrompt({ className, ...props }: { className?: string; "data-testid": string }) {
+  const { t } = useLanguage()
+  const copy = () =>
+    navigator.clipboard.writeText(setupPrompt(t)).then(
+      () => notify.success(t.prompt.copied),
+      () => notify.error(t.prompt.failed),
+    )
+  return (
+    <Button {...props} variant="outline" className={className} onClick={() => void copy()}>
+      <Copy aria-hidden data-icon="inline-start" />
+      {t.prompt.copy}
+    </Button>
+  )
+}
+
+export function SetupPrompt() {
+  const { t } = useLanguage()
+  return (
+    <div data-prompt className="border">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b py-2 pr-2 pl-4">
+        <p className="mr-auto text-sm leading-relaxed">{t.prompt.hint}</p>
+        <CopyPrompt data-testid="setup-prompt-copy" />
+      </div>
+      <p className="bg-muted/50 px-4 py-3.5 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">{setupPrompt(t)}</p>
+    </div>
+  )
+}
+
 export function CodeBlock({ load }: { load: () => Promise<Code> }) {
   const [code, setCode] = useState<Code>()
   useEffect(() => {
@@ -141,44 +171,47 @@ export function GuideText({ html }: { html: string }) {
   })
 }
 
-export function Example({ file, title, framed, small, main }: { file: string; title: string; framed?: boolean; small?: boolean; /** The first on its page. */ main?: boolean }) {
+export function Example({ file, title, framed, small, hint, main }: { file: string; title: string; framed?: boolean; small?: boolean; /** What to press, and what then happens. */ hint?: string; /** The first on its page. */ main?: boolean }) {
   const { t } = useLanguage()
   const Live = live[`./examples/${file}.tsx`]
   return (
-    <Tabs defaultValue="preview" id={`example-${file}`} className={cn("scroll-mt-20 gap-0 border", main && "selected")}>
-      <div className="flex min-h-11 items-center gap-3 border-b bg-background pr-2 pl-4">
-        <h2 className="mr-auto min-w-0 truncate text-sm font-medium">{title}</h2>
-        {framed && (
-          <a href={`${BASE}/preview/${file}`} target="_blank" rel="noreferrer" aria-label={t.openPreview} title={t.openPreview} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}>
-            <ExternalLink aria-hidden />
-          </a>
-        )}
-        <TabsList variant="line" className="h-11! gap-3 p-0">
-          {(["preview", "code"] as const).map((view) => (
-            <TabsTrigger key={view} value={view} className="h-full rounded-none px-1 text-muted-foreground after:bottom-[-1px]! after:bg-(--mark)! dark:text-muted-foreground">
-              {t[view]}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-      </div>
-      <TabsContent value="preview">
-        {framed ? (
-          // Drawn at 150% and scaled back, so that it has the width of a desktop. A phone shows the phone's layout as it is.
-          <div className="h-[34rem] overflow-hidden bg-background">
-            <iframe src={`${BASE}/preview/${file}`} title={title} className="size-full sm:h-[150%] sm:w-[150%] sm:origin-top-left sm:scale-[0.6667]" />
-          </div>
-        ) : (
-          <div data-example={file} className={cn("grid content-center bg-muted/40 p-4 sm:p-8 [&>*]:min-w-0", main ? "min-h-64" : "min-h-44", small && "justify-items-center")}>
-            <Suspense fallback={<Pending />}>
-              <Live />
-            </Suspense>
-          </div>
-        )}
-      </TabsContent>
-      <TabsContent value="code">
-        <CodeBlock load={exampleCode[`./examples/${file}.tsx`]} />
-      </TabsContent>
-    </Tabs>
+    <div className="grid gap-3 [&>*]:min-w-0">
+      <Tabs defaultValue="preview" id={`example-${file}`} className={cn("scroll-mt-20 gap-0 border", main && "selected")}>
+        <div className="flex min-h-11 items-center gap-3 border-b bg-background pr-2 pl-4">
+          <h2 className="mr-auto min-w-0 truncate text-sm font-medium">{title}</h2>
+          {framed && (
+            <a href={`${BASE}/preview/${file}`} target="_blank" rel="noreferrer" aria-label={t.openPreview} title={t.openPreview} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}>
+              <ExternalLink aria-hidden />
+            </a>
+          )}
+          <TabsList variant="line" className="h-11! gap-3 p-0">
+            {(["preview", "code"] as const).map((view) => (
+              <TabsTrigger key={view} value={view} className="h-full rounded-none px-1 text-muted-foreground after:bottom-[-1px]! after:bg-(--mark)! dark:text-muted-foreground">
+                {t[view]}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
+        <TabsContent value="preview">
+          {framed ? (
+            // Drawn at 150% and scaled back, so that it has the width of a desktop. A phone shows the phone's layout as it is.
+            <div className="h-[34rem] overflow-hidden bg-background">
+              <iframe src={`${BASE}/preview/${file}`} title={title} className="size-full sm:h-[150%] sm:w-[150%] sm:origin-top-left sm:scale-[0.6667]" />
+            </div>
+          ) : (
+            <div data-example={file} className={cn("grid content-center bg-muted/40 p-4 sm:p-8 [&>*]:min-w-0", main ? "min-h-64" : "min-h-44", small && "justify-items-center")}>
+              <Suspense fallback={<Pending />}>
+                <Live />
+              </Suspense>
+            </div>
+          )}
+        </TabsContent>
+        <TabsContent value="code">
+          <CodeBlock load={exampleCode[`./examples/${file}.tsx`]} />
+        </TabsContent>
+      </Tabs>
+      {hint && <p data-hint className="max-w-[42rem] text-sm leading-relaxed text-pretty text-muted-foreground">{hint}</p>}
+    </div>
   )
 }
 

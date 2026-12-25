@@ -55,6 +55,15 @@ export const GUIDES: GuidePage[] = [
     summary: { vi: "Tài liệu để Claude Code và các công cụ AI khác viết giao diện đúng component, đúng props.", en: "Documentation that lets Claude Code and other AI tools use the right component with the right props.", ja: "Claude Codeなどのツールが、正しいコンポーネントとpropsを使えるようにするAI向けドキュメント。" },
   },
   {
+    slug: "page-agent",
+    title: { vi: "Cho AI thao tác trên app", en: "Let an AI use the app", ja: "AIにアプリを操作させる" },
+    summary: {
+      vi: "AI điền form, lọc bảng, bấm nút trong app của bạn qua các công cụ có sẵn. Bước quan trọng thì phải hỏi người dùng.",
+      en: "Tools with which an AI fills in forms, filters tables and presses buttons in your app, and asks a person before the steps that matter.",
+      ja: "AIがアプリのフォーム入力、表の絞り込み、ボタン操作を行うためのツールです。重要な操作の前には人に確認します。",
+    },
+  },
+  {
     slug: "updating",
     title: { vi: "Cập nhật bản mới", en: "Updating", ja: "アップデート" },
     summary: { vi: "Lấy bản mới của design system về dự án mà không mất phần đã viết riêng.", en: "Bring a new version into a project without losing the project's own code.", ja: "プロジェクト独自のコードを失わずに、新しいバージョンを取り込みます。" },

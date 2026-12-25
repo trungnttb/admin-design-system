@@ -10,8 +10,8 @@ import { languageFor } from "../docs/text.ts"
 
 const at = (path: string) => new URL(path, import.meta.url)
 const { items } = JSON.parse(readFileSync(at("../registry.json"), "utf8")) as { items: { name: string }[] }
-/** Explained in the installation and languages guides. */
-const IN_GUIDES = ["starter", "labels"]
+/** Explained in the guides on installation, languages and page-agent. */
+const IN_GUIDES = ["starter", "labels", "page-agent"]
 
 test("every item has a docs page, and every page an item", () => {
   assert.deepEqual(

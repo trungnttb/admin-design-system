@@ -410,6 +410,7 @@ export function OrdersPage() {
             </Button>
             <Button
               data-testid="orders-approve-selected"
+              data-agent-confirm=""
               onClick={() => {
                 approve(selected)
                 setChanged(selection)

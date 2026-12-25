@@ -8,7 +8,7 @@ props are strict, and several are required.
 1. Find the parts of the screen in the table below. Read `https://trungnttb.github.io/admin-design-system/components/<id>.md` for each one you will use: import paths, a working example, rules and every prop.
 2. The table lists everything there is, not what this project has. Compare the import paths with `ls src/components src/hooks src/lib`, and install what is missing (see Installing).
 3. Build the page from those parts. Write new markup only for what no part covers.
-4. Type-check. Look at the page in light and dark, 400px wide, and in its empty, loading and error states.
+4. Finish with “When you are done” below.
 
 ## Rules
 
@@ -27,6 +27,7 @@ props are strict, and several are required.
 - **One primary button per screen.** The others are `variant="outline"` or `"ghost"`. Labels are a verb with its object: "Duyệt 3 đơn", not "OK".
 - **A row's actions** go in a `DropdownMenu`; see “A menu for each row” in `https://trungnttb.github.io/admin-design-system/components/data-table.md`. A dialog opened from it gives the focus back by itself.
 - **Show that it is saving with `pending`** on `ConfirmDialog` and `FormDialog`. On a button of the page use `aria-disabled` and ignore the press: `disabled` drops the keyboard focus.
+- **An app with `@/lib/page-agent` lets an AI use its pages.** Mark a button whose step matters with `data-agent-confirm`, and a value that must not be read with `data-agent-secret`. See `https://trungnttb.github.io/admin-design-system/docs/page-agent.md`.
 - **Undo instead of asking**: a step that can be undone runs at once with an undo in the toast. `ConfirmDialog` is for what cannot be undone.
 
 ## Wrong and right
@@ -133,7 +134,18 @@ All of it is inside `AppShell`, which the project sets up once in its layout.
 - [Colours, presets and a brand colour](https://trungnttb.github.io/admin-design-system/docs/theming.md)
 - [Labels, numbers and dates in another language](https://trungnttb.github.io/admin-design-system/docs/languages.md)
 - [Names of data-testid, and what is left to do for accessibility](https://trungnttb.github.io/admin-design-system/docs/testing.md)
+- [Let an AI use the pages of the running app, with steps that ask a person](https://trungnttb.github.io/admin-design-system/docs/page-agent.md)
 - [Bring in a new version](https://trungnttb.github.io/admin-design-system/docs/updating.md)
+
+## When you are done
+
+1. **Type-check, lint and test** with the project's own scripts. When `tsconfig.json` has `"files": []` and `references`, `tsc --noEmit` checks nothing: run `tsc -b`.
+2. **Write or extend a test** for what the screen does, if the project has tests. Find controls by `data-testid`, never by their words.
+3. **Open the page and use it**: light and dark, 400px wide, with the keyboard alone, and in its empty, loading and error states. Open every menu and dialog once, because some mistakes compile and show only then.
+4. **Read your own diff.** Nothing changed under the installed files, and no colour code, `any` or text that is not in the dictionary is left in it.
+5. **Report** each command you ran and its result, what you could not check, and anything here that was wrong or missing. Never say that something works when you have not run it.
+
+When a component itself seems wrong, do not edit the installed file. Work around it in the page, say so in the report, and offer to open an issue at https://github.com/trungnttb/admin-design-system/issues. Open it only after a yes.
 
 ## Installing
 

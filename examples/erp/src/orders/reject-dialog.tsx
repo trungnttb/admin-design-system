@@ -102,7 +102,7 @@ function RejectForm({
         >
           {t("common.cancel")}
         </Button>
-        <Button data-testid="reject-submit" type="submit">
+        <Button data-testid="reject-submit" data-agent-confirm="" type="submit">
           {codes.length > 1
             ? t("orders.rejectCount", { count: codes.length })
             : t("orders.reject")}

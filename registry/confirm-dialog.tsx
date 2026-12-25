@@ -51,6 +51,7 @@ export function ConfirmDialog({ open, title, description, labels, tone = "defaul
           <AlertDialogCancel data-testid={testId(test, "cancel")} aria-disabled={pending || undefined} className="aria-disabled:cursor-not-allowed aria-disabled:opacity-50">{labels.cancel}</AlertDialogCancel>
           <AlertDialogAction
             data-testid={testId(test, "confirm")}
+            data-agent-confirm={title}
             aria-disabled={pending || undefined}
             aria-busy={pending}
             className={cn("aria-disabled:cursor-not-allowed aria-disabled:opacity-50", tone === "danger" && "bg-danger text-background hover:bg-danger/90")}

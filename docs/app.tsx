@@ -27,8 +27,11 @@ import { Home } from "./home"
 import { useLanguage } from "./language"
 import { Page, Section, useStable } from "./page"
 import { addCommand, useApps, usePages } from "./pages"
-import { Command, Example, FramedExample, GitHubMark, GuideText, Pending, Props, Rich, Source, Tokens } from "./parts"
+import { Command, Example, FramedExample, GitHubMark, GuideText, Pending, Props, Rich, SetupPrompt, Source, Tokens } from "./parts"
 import { LANGUAGES } from "./text"
+
+/** The page that is open is said by its words and the small mark in front, as in the list beside a page. */
+const menuLink = "here relative px-4 py-1.5 text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--mark)"
 
 function Navigation({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLanguage()
@@ -36,14 +39,14 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
     <nav aria-label={t.menuTitle} className="grid gap-7 text-[0.84375rem]">
       {usePages().map((group) => (
         <div key={group.label} className="grid gap-px">
-          <p className="px-2.5 pb-1.5 font-medium">{group.label}</p>
+          <p className="px-4 pb-1.5 font-medium">{group.label}</p>
           {group.pages.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
               end
               onClick={onNavigate}
-              className={({ isActive }) => cn("selectable px-2.5 py-1.5 text-muted-foreground hover:text-foreground", isActive && "selected font-medium text-foreground")}
+              className={({ isActive }) => cn(menuLink, isActive && "font-medium text-foreground")}
             >
               {label}
             </NavLink>
@@ -51,9 +54,9 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       ))}
       <div className="grid gap-px">
-        <p className="px-2.5 pb-1.5 font-medium">{t.apps}</p>
+        <p className="px-4 pb-1.5 font-medium">{t.apps}</p>
         {useApps().map(({ href, label }) => (
-          <a key={href} href={href} className="selectable px-2.5 py-1.5 text-muted-foreground hover:text-foreground">
+          <a key={href} href={href} className={menuLink}>
             {label}
           </a>
         ))}
@@ -174,7 +177,7 @@ function ComponentDocs({ page }: { page: ComponentPage }) {
       <section id="examples" className="grid scroll-mt-20 gap-8 [&>*]:min-w-0">
         <h2 className="sr-only">{t.examples}</h2>
         {page.examples.map((example, index) => (
-          <Example key={example.file} file={example.file} title={pick(example.title)} framed={example.framed} small={example.small} main={index === 0} />
+          <Example key={example.file} file={example.file} title={pick(example.title)} framed={example.framed} small={example.small} hint={example.hint && pick(example.hint)} main={index === 0} />
         ))}
       </section>
       <Section id="install" title={t.install}>
@@ -239,6 +242,7 @@ function Guide({ page }: { page: GuidePage }) {
   return (
     <Page title={pick(page.title)} summary={pick(page.summary)} headings={content?.headings ?? NONE} wide={!!page.example}>
       {english && t.changelog && <p className="text-sm text-muted-foreground">{t.changelog}</p>}
+      {(page.slug === "installation" || page.slug === "ai") && <SetupPrompt />}
       {page.example && <Example file={page.example} title={t.examples} framed main />}
       {content ? (
         <div className="guide" lang={english ? "en" : content.language} onClick={follow}>
@@ -280,7 +284,7 @@ function Pages() {
   }, [pathname])
   return (
     <div className="mx-auto grid max-w-[90rem] gap-12 px-4 sm:px-8 lg:grid-cols-[14rem_minmax(0,1fr)]">
-      <aside ref={menu} className="sticky top-14 -ml-2.5 h-[calc(100svh-3.5rem)] overflow-y-auto py-8 pr-3 pl-1 max-lg:hidden">
+      <aside ref={menu} className="sticky top-14 -ml-4 h-[calc(100svh-3.5rem)] overflow-y-auto py-8 pr-3 max-lg:hidden">
         <Navigation />
       </aside>
       <main id="content" tabIndex={-1} className="min-w-0 pt-10 pb-20 outline-none">

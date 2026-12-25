@@ -38,6 +38,7 @@ import { initialsOf } from "@/lib/person-name"
 import { themeCustomizerLabels } from "@/lib/theme-customizer-labels"
 import { useScrollToTop } from "@/app/use-scroll-to-top"
 import { useApp, useText } from "@/app/context"
+import { usePageAgent } from "@/app/use-page-agent"
 import { BRANCHES } from "@/app/branches"
 import { ME } from "@/screens/data/messages"
 import { LANGUAGES } from "@/app/languages"
@@ -98,6 +99,7 @@ export function AppLayout() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   useScrollToTop()
+  usePageAgent()
   const [read, setRead] = useState<ReadonlySet<string>>(new Set())
 
   const under = (path: PagePath) =>

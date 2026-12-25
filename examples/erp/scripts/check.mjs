@@ -3,7 +3,7 @@ import { spawn } from "node:child_process"
 
 import { fewAtOnce, openApp } from "../../../scripts/browser.mjs"
 
-const PARTS = ["flows", "by-hand", "new-screens", "a11y-first", "a11y-second", "macos-light", "macos-dark", "default-light", "default-dark", "macos-dark-coffee", "macos-dark-midnight"]
+const PARTS = ["flows", "by-hand", "agent", "new-screens", "a11y-first", "a11y-second", "macos-light", "macos-dark", "default-light", "default-dark", "macos-dark-coffee", "macos-dark-midnight"]
 const part = process.argv[2]
 if (!part) {
   const codes = await fewAtOnce(
@@ -177,6 +177,49 @@ if (part === "flows") {
     }
     check(`no Vietnamese left in the interface in ${name}`, left.length === 0, left)
   }
+} else if (part === "agent") {
+  // An AI in the browser works through WebMCP. Here the tools are caught instead, and the person's answer is set by hand.
+  await send("Page.addScriptToEvaluateOnNewDocument", {
+    source: `if (location.search !== "?without") document.modelContext = { tools: {}, registerTool(tool, { signal }) { this.tools[tool.name] = tool; signal.addEventListener("abort", () => { if (this.tools[tool.name] === tool) delete this.tools[tool.name] }) } }; window.asked = []; window.confirm = (text) => { asked.push(text); return window.yes === true }`,
+  })
+  const tool = (name, input = {}) => js(`Promise.resolve(document.modelContext.tools.${name}.execute(${JSON.stringify(input)})).then((answer) => answer.content[0].text)`)
+  const act = (...steps) => tool("page_act", { steps })
+  const look = () => tool("page_look")
+
+  await go("purchase-orders/new")
+  const form = await look()
+  const ids = form.split("\n").flatMap((line) => /^([\w.-]+): (?:text|choice|switch|button|link)/.exec(line)?.[1] ?? [])
+  check("the page lists its controls, each name once", ids.length > 15 && new Set(ids).size === ids.length && ids.includes("field-vendor"), ids)
+  const wrong = await act({ id: "field-department", value: "Không có" }, { id: "order-form-submit" })
+  check("a wrong option names the right ones and stops there", /^FAILED field-department.*production "Sản xuất"/.test(wrong) && wrong.includes("not done: the 1 after it"), wrong)
+  const filled = await act({ id: "field-vendor", value: "thep minh khoa" }, { id: "field-dueAt", value: "28/12/2026" }, { id: "field-department", value: "Sản xuất" }, { id: "field-lines.0.name", value: "Găng tay" }, { id: "field-lines.0.quantity", value: 40 }, { id: "field-lines.0.unit", value: "đôi" }, { id: "field-lines.0.unitPrice", value: 85000 }, { id: "order-form-submit" })
+  check("a whole form is filled in and sent in one go", !filled.includes("FAILED") && /page: .*purchase-orders\/PO-\d+\)/.test(filled) && (await tool("page_read")).includes("3.400.000"), filled)
+
+  await go("purchase-orders?tab=all")
+  const no = await act({ id: "orders-select-PO-1042", value: true }, { id: "orders-approve-selected" })
+  check("approving asks the person, and a no stops it", no.includes("FAILED orders-approve-selected: the person said no") && (await js("asked.length")) === 1 && !(await look()).includes("186.400.000 VND | 20/12/2026 | Đã duyệt"), no)
+  check("the person reads what is asked", (await js("asked[0]")).includes("Duyệt 1 đơn"), await js("asked[0]"))
+  await js("window.yes = true")
+  const yes = await act({ id: "orders-approve-selected" })
+  check("a yes does it", yes.includes("ok orders-approve-selected") && yes.includes("186.400.000 VND | 20/12/2026 | Đã duyệt"), yes)
+
+  await go("suppliers")
+  await act({ id: "supplier-add" })
+  const inDialog = await look()
+  check("behind a dialog nothing can be used", inDialog.includes("dialog: ") && !inDialog.includes("app-shell-nav"), inDialog)
+  const several = await act({ id: "field-categories", value: "materials" }, { id: "field-name", value: "Thép Thử Nghiệm" })
+  check("a list for several values closes again, and the dialog stays", !several.includes("FAILED") && (await look()).includes("dialog: ") && (await js(`document.querySelector("[data-testid=field-categories]").ariaExpanded`)) === "false", several)
+
+  await go("sign-in")
+  check("before signing in nothing is offered", await js(`Object.keys(document.modelContext.tools).length === 0`))
+  await go("purchase-orders")
+  await js(`document.querySelector("[data-testid=orders-search]").type = "password"; document.querySelector("[data-testid=orders-search]").value = "abc123"; document.querySelector("[data-testid=orders-export]").dataset.agentHidden = ""`)
+  const kept = `${await look()}\n${await tool("page_read")}`
+  check("a password is neither read nor filled in", kept.includes('orders-search: text "Tìm kiếm" = "(secret)"') && !kept.includes("abc123") && (await act({ id: "orders-search", value: "x" })).includes("a person has to fill this in"), kept.slice(0, 600))
+  check("a part marked as hidden is not there", !kept.includes("orders-export") && !kept.includes("Xuất CSV") && (await act({ id: "orders-export" })).includes("not on the page"))
+
+  await go("?without")
+  check("without WebMCP the app runs as before", await js(`!document.modelContext && document.querySelectorAll("h1").length === 1`))
 } else if (part === "by-hand") {
   // What a person does with a mouse and a keyboard: real presses, because element.click() skips the pointer and the focus.
   const at = (id) => `document.querySelector('[data-testid="${id}"]')`
@@ -221,6 +264,8 @@ if (part === "flows") {
   await go("transactions")
   const marks = () => js(`[...document.querySelectorAll("[data-slot=sidebar] a")].filter((e) => e.checkVisibility() && (e.ariaCurrent === "page" || "active" in e.dataset)).map((e) => e.dataset.testid).join()`)
   check("the menu marks one item, the page itself", (await marks()) === "app-shell-nav-transactions", await marks())
+  const spare = await js(`(() => { const e = document.querySelector("[data-slot=sidebar-content]"); return e.scrollWidth - e.clientWidth })()`)
+  check("an open submenu does not make the menu scroll sideways", spare === 0, spare)
   await tap("app-shell-sidebar-toggle")
   check("folded to icons, the item above it is marked instead", await until(`document.querySelector("[data-slot=sidebar]").dataset.state === "collapsed" && document.querySelector("[data-testid=app-shell-nav-group-payments]").ariaCurrent === "page"`, 40), await marks())
   await tap("app-shell-sidebar-toggle")

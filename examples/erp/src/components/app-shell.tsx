@@ -274,7 +274,8 @@ function ShellSidebar({
                       </SidebarMenuButton>
                       {item.badge != null && <SidebarMenuBadge data-testid={testId(test, "nav-badge", item.href)}>{item.badge}</SidebarMenuBadge>}
                       {item.items && (item.active || childActive) && (
-                        <SidebarMenuSub className="mr-0 gap-0 pr-0">
+                        // shadcn moves the list 1px to the right. Without a margin there, the menu would scroll sideways by it.
+                        <SidebarMenuSub className="mr-0 translate-x-0 gap-0 pr-0">
                           {item.items.map((child) => (
                             <SidebarMenuSubItem key={child.href}>
                               <SidebarMenuSubButton

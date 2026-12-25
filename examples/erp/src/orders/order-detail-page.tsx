@@ -156,6 +156,7 @@ function OrderDetail({ order }: { order: PurchaseOrder }) {
                 </Button>
                 <Button
                   data-testid="order-approve"
+                  data-agent-confirm=""
                   onClick={() => approve([order.code])}
                 >
                   {t("orders.approve")}

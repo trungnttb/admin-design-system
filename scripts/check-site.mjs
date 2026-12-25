@@ -22,6 +22,16 @@ try {
     check(`  and its ${count} addresses lead somewhere`, count > 20 && lost.length === 0, lost)
   }
   check("the install command has the site's address", await js(`document.getElementById("install").innerText.includes("add " + location.origin + "${base}r/data-table.json")`))
+  await open("docs/installation")
+  await until(`!!document.querySelector("[data-prompt]")`)
+  const named = await js(`(async () => {
+    let copied = ""
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (text) => ((copied = text), Promise.resolve()) } })
+    document.querySelector("[data-testid=setup-prompt-copy]").click()
+    const addresses = [...copied.matchAll(/https?:[^\\s,。]+\\.(?:md|json)/g)].map(([address]) => address)
+    return Promise.all(addresses.map(async (address) => [address, address.startsWith(location.origin + "${base}") && (await fetch(address)).ok]))
+  })()`)
+  check("the prompt for AI names addresses of this site that open", named.length === 3 && named.every(([, ok]) => ok), named)
   await open("docs/updating")
   await until(`!!document.querySelector(".guide a[href='${base}docs/changelog']")`)
   await js(`window.kept = 1; document.querySelector(".guide a[href='${base}docs/changelog']").click(); 1`)

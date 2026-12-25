@@ -314,6 +314,15 @@
       ]
     },
     {
+      "name": "page-agent",
+      "type": "registry:lib",
+      "title": "Page agent",
+      "description": "Lets an AI use the pages of the app through their controls, and asks a person before the steps that matter.",
+      "files": [
+        { "path": "registry/page-agent.ts", "type": "registry:lib" }
+      ]
+    },
+    {
       "name": "labels",
       "type": "registry:lib",
       "title": "Labels",

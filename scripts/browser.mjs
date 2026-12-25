@@ -56,6 +56,8 @@ export async function openApp(app, site) {
   const pointer = "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"
   // The checks read Vietnamese, which the apps choose only for a browser that asks for it.
   const chrome = spawn(browser, ["--headless=new", pointer, "--accept-lang=vi", ...(process.env.SHOW_SCROLLBARS ? [] : ["--hide-scrollbars"]), "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe"] })
+  // A check that stops halfway never gets to finish(), and its browser would run on.
+  process.on("exit", () => chrome.kill())
   const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
   const port = await new Promise((resolve) => {
     let log = ""

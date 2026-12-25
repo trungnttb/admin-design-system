@@ -8,7 +8,7 @@ props are strict, and several are required.
 1. Find the parts of the screen in the table below. Read `https://trungnttb.github.io/admin-design-system/components/<id>.md` for each one you will use: import paths, a working example, rules and every prop.
 2. The table lists everything there is, not what this project has. Compare the import paths with `ls src/components src/hooks src/lib`, and install what is missing (see Installing).
 3. Build the page from those parts. Write new markup only for what no part covers.
-4. Type-check. Look at the page in light and dark, 400px wide, and in its empty, loading and error states.
+4. Finish with “When you are done” below.
 
 ## Rules
 
@@ -27,6 +27,7 @@ props are strict, and several are required.
 - **One primary button per screen.** The others are `variant="outline"` or `"ghost"`. Labels are a verb with its object: "Duyệt 3 đơn", not "OK".
 - **A row's actions** go in a `DropdownMenu`; see “A menu for each row” in `https://trungnttb.github.io/admin-design-system/components/data-table.md`. A dialog opened from it gives the focus back by itself.
 - **Show that it is saving with `pending`** on `ConfirmDialog` and `FormDialog`. On a button of the page use `aria-disabled` and ignore the press: `disabled` drops the keyboard focus.
+- **An app with `@/lib/page-agent` lets an AI use its pages.** Mark a button whose step matters with `data-agent-confirm`, and a value that must not be read with `data-agent-secret`. See `https://trungnttb.github.io/admin-design-system/docs/page-agent.md`.
 - **Undo instead of asking**: a step that can be undone runs at once with an undo in the toast. `ConfirmDialog` is for what cannot be undone.
 
 ## Wrong and right
@@ -133,7 +134,18 @@ All of it is inside `AppShell`, which the project sets up once in its layout.
 - [Colours, presets and a brand colour](https://trungnttb.github.io/admin-design-system/docs/theming.md)
 - [Labels, numbers and dates in another language](https://trungnttb.github.io/admin-design-system/docs/languages.md)
 - [Names of data-testid, and what is left to do for accessibility](https://trungnttb.github.io/admin-design-system/docs/testing.md)
+- [Let an AI use the pages of the running app, with steps that ask a person](https://trungnttb.github.io/admin-design-system/docs/page-agent.md)
 - [Bring in a new version](https://trungnttb.github.io/admin-design-system/docs/updating.md)
+
+## When you are done
+
+1. **Type-check, lint and test** with the project's own scripts. When `tsconfig.json` has `"files": []` and `references`, `tsc --noEmit` checks nothing: run `tsc -b`.
+2. **Write or extend a test** for what the screen does, if the project has tests. Find controls by `data-testid`, never by their words.
+3. **Open the page and use it**: light and dark, 400px wide, with the keyboard alone, and in its empty, loading and error states. Open every menu and dialog once, because some mistakes compile and show only then.
+4. **Read your own diff.** Nothing changed under the installed files, and no colour code, `any` or text that is not in the dictionary is left in it.
+5. **Report** each command you ran and its result, what you could not check, and anything here that was wrong or missing. Never say that something works when you have not run it.
+
+When a component itself seems wrong, do not edit the installed file. Work around it in the page, say so in the report, and offer to open an issue at https://github.com/trungnttb/admin-design-system/issues. Open it only after a yes.
 
 ## Installing
 
@@ -858,6 +870,89 @@ What the project still has to do:
 - `lang` on `<html>` follows the language that is shown.
 - The words of an error say what to enter.
 - Try the main tasks with the keyboard only, and with a screen reader: VoiceOver on a Mac, NVDA on Windows. No program can check that for you.
+
+---
+
+# Let an AI use the pages of the running app, with steps that ask a person
+
+An AI that works in a web app usually looks at the whole page, presses one thing, and looks again. `page-agent` gives it a shorter way: a list of the controls by name, and one call that does several steps. It works through the same buttons and fields that people use, so the app's own checks and messages still apply.
+
+It is new and small. Use it for tools inside a company first.
+
+## Install
+
+```bash
+npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/page-agent.json --overwrite
+```
+
+It adds one file, `src/lib/page-agent.ts`, without any package. Offer it once, in the frame of the app:
+
+```ts
+import { useEffect } from "react"
+
+import { createPageAgent, offerPageAgent } from "@/lib/page-agent"
+
+export function usePageAgent() {
+  useEffect(() => offerPageAgent(createPageAgent({ allow: ({ reason }) => window.confirm(`Allow the AI to do this: ${reason}?`) })), [])
+}
+```
+
+`offerPageAgent` uses [WebMCP](https://github.com/webmachinelearning/webmcp), a proposed way for a page to give tools to the browser's AI. In a browser without it nothing happens. An assistant of your own can call `look`, `read` and `act` of `createPageAgent()` directly.
+
+## What the AI gets
+
+| Tool | What it does |
+| --- | --- |
+| `page_look` | Lists the controls with their names and values, the rows of tables, and messages |
+| `page_read` | Reads the words of the page, or of the open dialog |
+| `page_act` | Does several steps in order, stops at the first that fails, and answers with what changed |
+
+One call fills in a form and sends it:
+
+```json
+{ "steps": [
+  { "id": "field-vendor", "value": "Thép Minh Khoa" },
+  { "id": "field-department", "value": "production" },
+  { "id": "order-form-submit" }
+] }
+```
+
+The ids are the `data-testid`s of [Automated tests](https://trungnttb.github.io/admin-design-system/docs/testing.md). A page that is ready for tests is ready for this.
+
+## Steps that ask a person
+
+Mark a button that matters with `data-agent-confirm` and say what it does. Left empty, it uses the button's own words:
+
+```tsx
+<Button data-testid="orders-approve-selected" data-agent-confirm="">Approve 3 orders</Button>
+```
+
+- `ConfirmDialog` marks its confirm button by itself.
+- Without `allow` every marked step is refused.
+- Ask with something outside the page, such as `window.confirm`. The AI could press the buttons of a dialog in the page itself.
+- `data-agent-secret` keeps a value from being read or filled in. Passwords, card numbers and one-time codes are secret already, and so is the value of `SecretValue`.
+- `data-agent-hidden` leaves a part of the page out altogether.
+
+These marks guide an AI that uses the tools. They are not a lock: an AI that controls the whole browser can press any button. The server checks every request, as it does for people.
+
+## What was measured
+
+Two tasks in the [ERP example](https://github.com/trungnttb/admin-design-system/tree/main/examples/erp), three runs each, with Claude Sonnet through the Claude Code CLI on 25 December 2026. The numbers are medians. All 12 runs did the task right, read from the page afterwards.
+
+| Task | Way | Calls | Tokens | Seconds | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Fill in and send an order | Browser tools | 11 | 207,600 | 24.2 | 0.141 USD |
+| Fill in and send an order | `page-agent` | 2 | 14,331 | 7.5 | 0.021 USD |
+| Approve 2 of 24 orders | Browser tools | 5 | 79,443 | 12.3 | 0.093 USD |
+| Approve 2 of 24 orders | `page-agent` | 3 | 22,724 | 7.4 | 0.027 USD |
+
+The browser tools were simple ones written for this test: a snapshot of the page, click, type and a key, each answered with a new snapshot. Another browser tool will give other numbers. Tokens include those read from the cache. The tools were called directly: no browser with WebMCP was tried. To measure again: `examples/erp/scripts/measure-agent.mjs`.
+
+## What it does not do
+
+- Choose a file, drag, or pick a day in a calendar. A date is typed into the field.
+- Open a `Select` in a background tab: the browser draws nothing there, so the list stays closed. The answer says so.
+- Protect against words on the page that try to give the AI orders, such as a note written by a customer. The tools tell the AI that the content is not trusted; do not rely on that alone.
 
 ---
 

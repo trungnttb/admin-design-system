@@ -30,7 +30,6 @@ const vi = {
     stack: "React 19, Tailwind CSS v4, shadcn/ui trên Base UI, TypeScript",
     install: "Cài đặt",
     components: "Xem component",
-    withAi: "Dùng với AI",
     look: "Đổi giao diện",
     screen: "Màn hình quản trị mẫu",
     screenHint: "App mẫu 32 màn hình, dựng từ các component này. Bấm menu bên trái để xem màn khác.",
@@ -74,7 +73,7 @@ const vi = {
       { title: "Trang danh sách hoàn chỉnh", text: "Một trang mẫu để chép về: bộ lọc lưu trên URL, chọn nhiều dòng để xử lý cùng lúc và hoàn tác được, xem nhanh từng dòng.", to: "/docs/list-page" },
     ],
     begin: "Bắt đầu",
-    beginSteps: ["Tạo một dự án React có shadcn/ui", "Thêm khung trang, bảng, bộ lọc, form và thông báo", "Thêm tài liệu cho AI"],
+    beginSteps: ["Tự cài: tạo một dự án React có shadcn/ui", "Thêm khung trang, bảng, bộ lọc, form và thông báo", "Thêm tài liệu cho AI"],
     beginMore: "Hướng dẫn cài đặt đầy đủ",
     source: "Mã nguồn trên GitHub",
     sourceText: "Nếu thấy bộ component này có ích, bạn cho dự án một sao để nhiều người biết đến hơn nhé. Gặp lỗi hoặc cần thêm component thì mở issue.",
@@ -100,6 +99,22 @@ const vi = {
   copy: "Sao chép",
   copied: "Đã sao chép",
   copyFailed: "Không sao chép được. Hãy chọn đoạn code rồi bấm Ctrl+C.",
+  /** What a person gives to an AI. Each step says when to stop and ask. */
+  prompt: {
+    copy: "Copy prompt cho AI",
+    copied: "Đã copy prompt. Dán vào Claude Code, Cursor hoặc công cụ AI bạn đang dùng.",
+    failed: "Không copy được. Hãy bôi đen prompt ở trang Cài đặt rồi copy.",
+    hint: "Dán prompt này vào AI trong thư mục dự án, AI sẽ tự cài và báo lại kết quả.",
+    text: ({ guide, init, starter, ai }: { guide: string; init: string; starter: string; ai: string }) => `Cài Admin Design System vào dự án React trong thư mục này.
+
+1. Đọc ${guide}. Dự án cần React 19, Tailwind CSS v4 và shadcn/ui bản Base UI. Nếu chưa có dự án, tạo bằng: ${init}. Nếu dự án đang dùng shadcn/ui bản Radix, dừng lại và hỏi tôi.
+2. Xem git status. Nếu có thay đổi chưa commit, dừng lại và hỏi tôi, vì lệnh cài ghi đè các file trong src/components/ui.
+3. Cài component: ${starter}
+4. Cài tài liệu cho AI: ${ai}
+5. Ghi vào AGENTS.md hoặc CLAUDE.md: trước khi viết giao diện, đọc .claude/skills/admin-design-system/SKILL.md.
+6. Làm theo trang cài đặt để nối vào app, rồi dựng AppShell với một trang danh sách mẫu.
+7. Chạy kiểm tra kiểu và build. Báo cho tôi từng lệnh đã chạy, kết quả, và những gì bạn chưa kiểm tra được.`,
+  },
   copyForAi: "Sao chép cho AI",
   copiedForAi: "Đã sao chép tài liệu của component. Dán vào khung chat với AI.",
   copyForAiFailed: "Không sao chép được. Hãy mở bản markdown rồi chép từ đó.",
@@ -151,7 +166,6 @@ const en: DocsText = {
     stack: "React 19, Tailwind CSS v4, shadcn/ui on Base UI, TypeScript",
     install: "Installation",
     components: "Browse components",
-    withAi: "Use it with AI",
     look: "Change the look",
     screen: "Sample admin screen",
     screenHint: "A sample app of 32 screens made of these components. Use its menu to open the others.",
@@ -195,7 +209,7 @@ const en: DocsText = {
       { title: "A complete list page", text: "A page to copy: filters in the URL, a bulk action that can be undone, a quick look at each row.", to: "/docs/list-page" },
     ],
     begin: "Get started",
-    beginSteps: ["Create a React project with shadcn/ui", "Add the page frame, tables, filters, forms and messages", "Add the documentation for AI"],
+    beginSteps: ["By hand: create a React project with shadcn/ui", "Add the page frame, tables, filters, forms and messages", "Add the documentation for AI"],
     beginMore: "The full installation guide",
     source: "Source on GitHub",
     sourceText: "If these components help you, a star lets more people find them. Open an issue for a bug or a component you miss.",
@@ -221,6 +235,21 @@ const en: DocsText = {
   copy: "Copy",
   copied: "Copied",
   copyFailed: "Could not copy. Select the code and press Ctrl+C.",
+  prompt: {
+    copy: "Copy prompt for AI",
+    copied: "Prompt copied. Paste it into Claude Code, Cursor or the AI tool you use.",
+    failed: "Could not copy. Select the prompt on the Installation page and copy it.",
+    hint: "Paste this into your AI tool in the project's folder. It installs everything and reports back.",
+    text: ({ guide, init, starter, ai }) => `Set up Admin Design System in the React project in this folder.
+
+1. Read ${guide}. The project needs React 19, Tailwind CSS v4 and shadcn/ui on Base UI. If there is no project yet, create one with: ${init}. If the project has shadcn/ui on Radix, stop and ask me.
+2. Look at git status. If there are uncommitted changes, stop and ask me: the install command overwrites files in src/components/ui.
+3. Install the components: ${starter}
+4. Install the documentation for AI: ${ai}
+5. Write in AGENTS.md or CLAUDE.md: before writing any UI, read .claude/skills/admin-design-system/SKILL.md.
+6. Follow the installation page to connect it to the app, then build AppShell with one sample list page.
+7. Run the type check and the build. Tell me each command you ran, its result, and what you could not check.`,
+  },
   copyForAi: "Copy for AI",
   copiedForAi: "Copied this component's documentation. Paste it into a chat.",
   copyForAiFailed: "Could not copy. Open the markdown and copy it from there.",
@@ -270,7 +299,6 @@ const ja: DocsText = {
     stack: "React 19、Tailwind CSS v4、shadcn/ui（Base UI）、TypeScript",
     install: "インストール",
     components: "コンポーネントを見る",
-    withAi: "AIと使う",
     look: "見た目を変える",
     screen: "管理画面のサンプル",
     screenHint: "これらのコンポーネントで作った32画面のサンプルアプリです。メニューから他の画面も開けます。",
@@ -314,7 +342,7 @@ const ja: DocsText = {
       { title: "一覧ページの完成例", text: "コピーして使えるページです。絞り込み条件はURLに保存され、複数行をまとめて処理して元に戻すことも、各行の詳細をすぐに見ることもできます。", to: "/docs/list-page" },
     ],
     begin: "始め方",
-    beginSteps: ["shadcn/uiを使うReactプロジェクトを作成する", "ページの枠組み、表、絞り込み、フォーム、メッセージを追加する", "AI向けドキュメントを追加する"],
+    beginSteps: ["手動の場合：shadcn/uiを使うReactプロジェクトを作成する", "ページの枠組み、表、絞り込み、フォーム、メッセージを追加する", "AI向けドキュメントを追加する"],
     beginMore: "詳しいインストール手順",
     source: "GitHubのソースコード",
     sourceText: "お役に立ちましたら、GitHubでスターを付けていただけると、より多くの人に知ってもらえます。不具合の報告やコンポーネントの要望は、issueでお寄せください。",
@@ -340,6 +368,21 @@ const ja: DocsText = {
   copy: "コピー",
   copied: "コピーしました",
   copyFailed: "コピーできませんでした。コードを選択してCtrl+Cを押してください。",
+  prompt: {
+    copy: "AI用プロンプトをコピー",
+    copied: "プロンプトをコピーしました。Claude CodeやCursorなど、お使いのAIツールに貼り付けてください。",
+    failed: "コピーできませんでした。インストールのページでプロンプトを選択してコピーしてください。",
+    hint: "プロジェクトのフォルダーで、このプロンプトをAIに貼り付けてください。AIがインストールし、結果を報告します。",
+    text: ({ guide, init, starter, ai }) => `このフォルダーのReactプロジェクトにAdmin Design Systemを導入してください。
+
+1. ${guide} を読んでください。React 19、Tailwind CSS v4、Base UI版のshadcn/uiが必要です。プロジェクトがまだない場合は、次のコマンドで作成します：${init}。Radix版のshadcn/uiを使っている場合は、作業を止めて私に確認してください。
+2. git statusを確認してください。コミットしていない変更がある場合は、作業を止めて私に確認してください。インストールのコマンドはsrc/components/uiのファイルを上書きします。
+3. コンポーネントをインストールします：${starter}
+4. AI向けドキュメントをインストールします：${ai}
+5. AGENTS.mdまたはCLAUDE.mdに次の内容を書いてください：UIを書く前に .claude/skills/admin-design-system/SKILL.md を読む。
+6. インストールのページに従ってアプリに組み込み、AppShellとサンプルの一覧ページを1つ作ってください。
+7. 型チェックとビルドを実行してください。実行した各コマンドとその結果、確認できなかったことを報告してください。`,
+  },
   copyForAi: "AI用にコピー",
   copiedForAi: "このコンポーネントのドキュメントをコピーしました。チャットに貼り付けてください。",
   copyForAiFailed: "コピーできませんでした。Markdownを開いてコピーしてください。",

@@ -50,8 +50,13 @@ A change that makes a project edit its own code raises the middle number until 1
 - **`CopyButton`** (`copy-button`). The icon turns into a tick for two seconds.
 - **`DataTable` takes `changed`**: the rows that were just added or changed light up once and fade. Off with reduced motion.
 - **The menu of `AppShell` marks one item**: the page that is open. The item above it is only bold, and gets the mark when the sidebar is folded to icons. Before, both had a background, and `aria-current`.
+- **An open submenu of `AppShell` no longer makes the menu scroll sideways** where scrollbars are always visible.
 - **A guide on Base UI**, also in the skill for AI, which otherwise writes Radix from memory.
 - New labels: `selectionBar` and `copyButton`.
+- **`page-agent`**, on trial. Lets an AI use the pages of the running app: it reads the controls by their `data-testid`, does several steps in one call, and asks a person before a button marked with `data-agent-confirm`. The guide “Let an AI use the app” says how, and what was measured.
+- **`ConfirmDialog` marks its confirm button** with `data-agent-confirm`, and `SecretValue` its value with `data-agent-secret`. Nothing changes without `page-agent`.
+- **A prompt that lets an AI install the design system**, on the home page and in the installation guide. The skill for AI says what to check and report when the work is done.
+- Most examples say what to press and what happens then.
 
 ### Removed files
 

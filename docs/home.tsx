@@ -14,7 +14,7 @@ import { COMPONENTS } from "./content/components"
 import { useLanguage } from "./language"
 import { useTitle } from "./page"
 import { addCommand, componentPath, INIT, useGroups } from "./pages"
-import { CodeBlock, Command, CopyForAi, GitHubMark, Rich } from "./parts"
+import { CodeBlock, Command, CopyForAi, CopyPrompt, GitHubMark, Rich, SetupPrompt } from "./parts"
 import { Preview } from "./previews"
 import { SAMPLE } from "./sample"
 import { cn } from "@/lib/utils"
@@ -180,7 +180,7 @@ export function Home() {
           <div className="flex flex-wrap gap-2">
             <Link to="/docs/installation" className={cn(buttonVariants({ size: "lg" }), "px-4")}>{t.home.install}</Link>
             <Link to="/components" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-4")}>{t.home.components}</Link>
-            <a href="#ai" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-4")}>{t.home.withAi}</a>
+            <CopyPrompt data-testid="setup-prompt-hero" className="h-9 px-4" />
             <a href={REPOSITORY} data-testid="github-hero" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-4")}>
               <GitHubMark />
               {t.home.star}
@@ -248,6 +248,9 @@ export function Home() {
         </ul>
       </Part>
       <Part title={t.home.begin}>
+        <div className="border-t px-4 py-6 sm:px-8">
+          <SetupPrompt />
+        </div>
         <ol className="border-t">
           {[INIT, addCommand("starter"), addCommand("ai")].map((command, index) => (
             <Row key={command} title={`${index + 1}. ${t.home.beginSteps[index]}`}>

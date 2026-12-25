@@ -29,10 +29,7 @@
 .selectable:not(.selected)::after { opacity: 0; scale: 0.4; transition: opacity 120ms, scale 120ms; }
 :is(a.selectable:hover, .selectable:focus-visible, .selectable:has(:checked)):not(.selected)::after { opacity: 1; scale: 1; }
 @media (prefers-reduced-motion: reduce) { .selectable::after { transition: none !important; } }
-/* In a row of links only the one you are on is a filled choice. The one under the pointer is a thin suggestion of it. */
-nav .selectable:not(.selected):hover { outline: 1px solid var(--border); outline-offset: -1px; }
-nav .selectable:not(.selected):hover::after { opacity: 0; }
-/* The list beside a page has no room for a cell: the handle alone. */
+/* A long list of links has the handle alone: a frame around each would be louder than the page. */
 .here::before { content: ""; position: absolute; top: 50%; left: 0; width: 7px; height: 7px; translate: 0 -50%; background: var(--mark); opacity: 0; }
 .here[aria-current]::before { opacity: 1; }
 

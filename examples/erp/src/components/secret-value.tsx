@@ -20,7 +20,7 @@ export function SecretValue({ label, value, labels, className, "data-testid": te
   const name = `${shown ? labels.hide : labels.show}: ${label}`
   return (
     <span data-testid={test} className={cn("inline-flex items-center gap-1 tabular-nums", className)}>
-      <span aria-live="polite" data-testid={testId(test, "text")}>
+      <span aria-live="polite" data-testid={testId(test, "text")} data-agent-secret>
         {shown ? (
           value
         ) : (
