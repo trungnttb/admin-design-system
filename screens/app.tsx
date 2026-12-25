@@ -142,12 +142,13 @@ function Shell() {
   const [read, setRead] = useState<ReadonlySet<string>>(new Set())
 
   const page = (path: PagePath, icon: LucideIcon): ShellNavItem => ({ href: path, label: t.pages[path], icon, active: pathname === path })
-  const section = (label: string, icon: LucideIcon, paths: PagePath[]): ShellNavItem => ({
+  /** `first` names the first page in the menu, when its own name would repeat the label above it. */
+  const section = (label: string, icon: LucideIcon, paths: PagePath[], first = t.pages[paths[0]]): ShellNavItem => ({
     href: paths[0],
     label,
     icon,
     active: paths.includes(pathname as PagePath),
-    items: paths.map((path) => ({ href: path, label: t.pages[path], active: pathname === path })),
+    items: paths.map((path, index) => ({ href: path, label: index === 0 ? first : t.pages[path], active: pathname === path })),
   })
   const unread = conversations.reduce((sum, item) => sum + item.unread, 0)
   const paymentPages: PagePath[] = ["/payments", "/transactions"]
@@ -165,7 +166,7 @@ function Shell() {
       onSidebarModeChange={(mode) => setOption("sidebarMode", mode)}
       brand={{ name: t.app, caption: t.sample, href: "/", mark: <Hexagon aria-hidden className="size-4" /> }}
       nav={[
-        { label: t.groups.dashboards, items: DASHBOARDS.map(([path, icon]) => (path === "/payments" ? section(t.pages[path], icon, paymentPages) : page(path, icon))) },
+        { label: t.groups.dashboards, items: DASHBOARDS.map(([path, icon]) => (path === "/payments" ? section(t.pages[path], icon, paymentPages, t.pages["/"]) : page(path, icon))) },
         {
           label: t.groups.work,
           items: WORK_PAGES.filter(([path]) => !hiddenPages.has(path)).map(([path, icon]) => ({ ...page(path, icon), badge: path === "/chats" && unread > 0 ? unread : undefined })),

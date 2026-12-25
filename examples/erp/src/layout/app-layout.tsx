@@ -111,15 +111,17 @@ export function AppLayout() {
   const section = (
     label: string,
     icon: LucideIcon,
-    paths: PagePath[]
+    paths: PagePath[],
+    /** The first page's name in the menu, when its own would repeat the label above it. */
+    first = t.pages[paths[0]]
   ): ShellNavItem => ({
     href: paths[0],
     label,
     icon,
     active: paths.includes(pathname as PagePath),
-    items: paths.map((path) => ({
+    items: paths.map((path, index) => ({
       href: path,
-      label: t.pages[path],
+      label: index === 0 ? first : t.pages[path],
       active: pathname === path,
     })),
   })
@@ -180,7 +182,7 @@ export function AppLayout() {
           label: t.groups.dashboards,
           items: DASHBOARDS.map(([path, icon]) =>
             path === "/payments"
-              ? section(t.pages[path], icon, paymentPages)
+              ? section(t.pages[path], icon, paymentPages, t.pages["/"])
               : page(path, icon)
           ),
         },

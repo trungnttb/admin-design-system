@@ -373,11 +373,11 @@
 
 /* The sidebar's item: grey under the pointer, blue when it is the current page. */
 :root[data-style="macos"] :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-active], [data-menu-back]) > svg:first-child { color: color-mix(in oklab, var(--sidebar-foreground) 78%, transparent); }
-:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active],
+:root[data-style="macos"] :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[data-active],
 :root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active] ~ [data-slot="sidebar-menu-badge"] {
   color: var(--primary-foreground);
 }
-:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active] { background: var(--primary); }
+:root[data-style="macos"] :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"])[data-active] { background: var(--primary); }
 
 /* Round buttons and segments, unless someone asked for square ones. */
 :root[data-style="macos"]:is([data-radius="md"], [data-radius="lg"]) :is(.group\/button[class], [data-slot="select-trigger"], [data-slot="toggle-group"], [data-slot="toggle-group-item"]) { border-radius: 999px; }

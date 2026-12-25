@@ -218,6 +218,13 @@ if (part === "flows") {
   await press("ArrowRight")
   check("arrows move between the days of a range too", await until(`Date.parse(document.activeElement.closest("td[data-day]")?.dataset.day) - Date.parse("${days}") === 864e5`, 40), [days, await focus()])
 
+  await go("transactions")
+  const marks = () => js(`[...document.querySelectorAll("[data-slot=sidebar] a")].filter((e) => e.checkVisibility() && (e.ariaCurrent === "page" || "active" in e.dataset)).map((e) => e.dataset.testid).join()`)
+  check("the menu marks one item, the page itself", (await marks()) === "app-shell-nav-transactions", await marks())
+  await tap("app-shell-sidebar-toggle")
+  check("folded to icons, the item above it is marked instead", await until(`document.querySelector("[data-slot=sidebar]").dataset.state === "collapsed" && document.querySelector("[data-testid=app-shell-nav-group-payments]").ariaCurrent === "page"`, 40), await marks())
+  await tap("app-shell-sidebar-toggle")
+
   await go("board")
   const card = await js(`document.querySelector("[data-column] [data-card]").dataset.card`)
   const columns = await js(`[...document.querySelectorAll("[data-column]")].map((e) => e.dataset.column)`)
@@ -271,6 +278,8 @@ if (part === "flows") {
   await tap("field-name")
   await type("Công ty Thử Nghiệm")
   await tap("field-categories")
+  // The list is drawn a moment before the keyboard is in it.
+  await focused("field-categories-search")
   await until(`!!document.querySelector("[data-testid=field-categories-menu] [role=option]")`)
   await press("Enter")
   await press("Escape")

@@ -160,7 +160,9 @@ function ShellSidebar({
   variant: AppShellProps["sidebarVariant"]
   collapsible: "offcanvas" | "icon"
 }) {
-  const { setOpenMobile } = useSidebar()
+  const { setOpenMobile, state, isMobile } = useSidebar()
+  /** Folded to icons, the pages under an item are out of sight, so the item itself stands for them. */
+  const iconsOnly = collapsible === "icon" && state === "collapsed" && !isMobile
   /** The submenu the user went back from. It opens again once they have left that part, or choose its item. */
   const [left, setLeft] = useState<string | null>(null)
   if (left !== null && left !== submenu?.id) setLeft(null)
@@ -241,51 +243,58 @@ function ShellSidebar({
             <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {group.items.map((item) => (
-                  <SidebarMenuItem key={item.href} data-submenu={item.submenu}>
-                    <SidebarMenuButton
-                      isActive={item.active}
-                      tooltip={item.label}
-                      render={
-                        <ShellLink
-                          renderLink={renderLink}
-                          href={item.href}
-                          data-testid={testId(test, item.items ? "nav-group" : "nav", item.href)}
-                          aria-current={item.active ? "page" : undefined}
-                          onClick={() => {
-                            if (!item.submenu) return setOpenMobile(false)
-                            // On a phone the sidebar stays open, to show the menu that was asked for.
-                            refocus.current = item.submenu
-                            setLeft(null)
-                          }}
-                        />
-                      }
-                    >
-                      <item.icon aria-hidden />
-                      <span>{item.label}</span>
-                      {item.submenu && <ChevronRight aria-hidden className="ml-auto group-data-[collapsible=icon]:hidden" />}
-                    </SidebarMenuButton>
-                    {item.badge != null && <SidebarMenuBadge data-testid={testId(test, "nav-badge", item.href)}>{item.badge}</SidebarMenuBadge>}
-                    {item.items && (item.active || item.items.some((child) => child.active)) && (
-                      <SidebarMenuSub>
-                        {item.items.map((child) => (
-                          <SidebarMenuSubItem key={child.href}>
-                            <SidebarMenuSubButton
-                              isActive={child.active}
-                              render={renderLink({
-                                href: child.href,
-                                "data-testid": testId(test, "nav", child.href),
-                                "aria-current": child.active ? "page" : undefined,
-                                onClick: () => setOpenMobile(false),
-                                children: <span>{child.label}</span>,
-                              })}
-                            />
-                          </SidebarMenuSubItem>
-                        ))}
-                      </SidebarMenuSub>
-                    )}
-                  </SidebarMenuItem>
-                ))}
+                {group.items.map((item) => {
+                  const childActive = item.items?.some((child) => child.active) ?? false
+                  // One mark for the current page: on the page itself where it shows, else on the item above it.
+                  const marked = childActive ? iconsOnly : item.active
+                  return (
+                    <SidebarMenuItem key={item.href} data-submenu={item.submenu}>
+                      <SidebarMenuButton
+                        isActive={marked}
+                        className={cn(childActive && "font-medium")}
+                        tooltip={item.label}
+                        render={
+                          <ShellLink
+                            renderLink={renderLink}
+                            href={item.href}
+                            data-testid={testId(test, item.items ? "nav-group" : "nav", item.href)}
+                            aria-current={marked ? "page" : undefined}
+                            onClick={() => {
+                              if (!item.submenu) return setOpenMobile(false)
+                              // On a phone the sidebar stays open, to show the menu that was asked for.
+                              refocus.current = item.submenu
+                              setLeft(null)
+                            }}
+                          />
+                        }
+                      >
+                        <item.icon aria-hidden />
+                        <span>{item.label}</span>
+                        {item.submenu && <ChevronRight aria-hidden className="ml-auto group-data-[collapsible=icon]:hidden" />}
+                      </SidebarMenuButton>
+                      {item.badge != null && <SidebarMenuBadge data-testid={testId(test, "nav-badge", item.href)}>{item.badge}</SidebarMenuBadge>}
+                      {item.items && (item.active || childActive) && (
+                        <SidebarMenuSub className="mr-0 gap-0 pr-0">
+                          {item.items.map((child) => (
+                            <SidebarMenuSubItem key={child.href}>
+                              <SidebarMenuSubButton
+                                isActive={child.active}
+                                className="h-8 data-active:font-medium"
+                                render={renderLink({
+                                  href: child.href,
+                                  "data-testid": testId(test, "nav", child.href),
+                                  "aria-current": child.active ? "page" : undefined,
+                                  onClick: () => setOpenMobile(false),
+                                  children: <span>{child.label}</span>,
+                                })}
+                              />
+                            </SidebarMenuSubItem>
+                          ))}
+                        </SidebarMenuSub>
+                      )}
+                    </SidebarMenuItem>
+                  )
+                })}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>

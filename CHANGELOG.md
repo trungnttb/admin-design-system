@@ -49,6 +49,7 @@ A change that makes a project edit its own code raises the middle number until 1
 - **`SelectionBar`**, installed with `data-table`. The actions for selected rows, in the table's toolbar. It keeps its place without a selection, so the table never moves.
 - **`CopyButton`** (`copy-button`). The icon turns into a tick for two seconds.
 - **`DataTable` takes `changed`**: the rows that were just added or changed light up once and fade. Off with reduced motion.
+- **The menu of `AppShell` marks one item**: the page that is open. The item above it is only bold, and gets the mark when the sidebar is folded to icons. Before, both had a background, and `aria-current`.
 - **A guide on Base UI**, also in the skill for AI, which otherwise writes Radix from memory.
 - New labels: `selectionBar` and `copyButton`.
 
