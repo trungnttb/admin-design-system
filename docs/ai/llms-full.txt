@@ -1,4 +1,4 @@
-# Admin Design System 0.2.0
+# Admin Design System 0.3.0-dev
 
 Components are copied into this project's source by the shadcn CLI. Read the reference of a component before using it: the
 props are strict, and several are required.

@@ -3,6 +3,10 @@
 The version is also in the first line of `design-system.css`, so a project can see which one it has.
 A change that makes a project edit its own code raises the middle number until 1.0.
 
+## Unreleased
+
+Nothing yet.
+
 ## 0.2.0 (2026-12-25)
 
 **Projects have to edit code.** The components are now built on [Base UI](https://base-ui.com) instead of Radix, as new shadcn projects are. Looks, props, labels and `data-testid`s of the components are as before, apart from what is listed here. A project that wants to stay on Radix stays on 0.1.0.
