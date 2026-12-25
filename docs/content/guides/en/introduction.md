@@ -3,7 +3,7 @@ A base for admin apps such as ERP, HR or reporting. Each project has its own col
 ## What is in it
 
 - **Colours and looks**: light, dark, 8 presets, one more for the project's brand colour, and two styles, Default and macOS. People adjust them with the [Theme Customizer](/components/appearance).
-- **Components**: 47 groups, from the page frame, tables and forms to charts. See [the full list](/components).
+- **Components**: 48 groups, from the page frame, tables and forms to charts. See [the full list](/components).
 - **Labels in Vietnamese, English and Japanese**, ready to pass to the components. See [Languages](/docs/languages).
 - **32 sample screens** in the repository's `screens/` folder: pick one close to yours and copy it.
 - **A complete app**: [ERP Admin](/examples/erp/) handles purchase orders, suppliers, stock and shifts on sample data. Its source is in `examples/erp/`.

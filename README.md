@@ -21,8 +21,8 @@ them. It is a shadcn registry: a project installs the files and owns its copy.
 | For | Items |
 | --- | --- |
 | Every app | `starter`: all of this row except `command-palette`, plus tables, filters, form, form dialog, badge and stat card. Or one by one: `appearance`, `app-shell`, `page-header`, `page-states`, `skeletons`, `feedback` (toasts), `confirm-dialog`, `labels`, `top-bar` (language, branch), `command-palette` |
-| Lists | `data-table` (with a column picker), `filters` (filter bar, date range), `status-badge`, `detail-panel`, `kanban`, `tree-view`, `item-list`, `person`, `tag-list`, `media-card` |
-| One record | `page-tabs`, `steps`, `activity-timeline`, `inline-edit`, `secret-value` |
+| Lists | `data-table` (with a column picker and a bar for selected rows), `filters` (filter bar, date range), `status-badge`, `detail-panel`, `kanban`, `tree-view`, `item-list`, `person`, `tag-list`, `media-card` |
+| One record | `page-tabs`, `steps`, `activity-timeline`, `inline-edit`, `secret-value`, `copy-button` |
 | Working through | `split-view`, `chat`, `month-calendar`, `week-schedule`, `period-stepper` |
 | Other pages | `auth` (sign in, sign up, reset), `settings`, `plans`, `action-tile` |
 | Entering data | `form`, `form-dialog`, `file-upload`, `image-upload`, `line-items`, `choice-cards`, `segmented-control` |

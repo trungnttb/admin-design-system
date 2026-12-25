@@ -3,6 +3,15 @@
 The version is also in the first line of `design-system.css`, so a project can see which one it has.
 A change that makes a project edit its own code raises the middle number until 1.0.
 
+## Unreleased
+
+Nobody has to edit anything.
+
+- **New: `SelectionBar`**, installed with `data-table`. The actions for selected rows, in the table's toolbar. It keeps its place without a selection, so the table never moves.
+- **New: `CopyButton`** (`copy-button`). The icon turns into a tick for two seconds.
+- **`DataTable` takes `changed`**: the rows that were just added or changed light up once and fade. Off with reduced motion.
+- New labels: `selectionBar` and `copyButton`.
+
 ## 0.1.0 (2026-12-24)
 
 First release.

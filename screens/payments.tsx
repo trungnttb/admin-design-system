@@ -21,6 +21,7 @@ import { PageHeader } from "@/components/page-header"
 import { EmptyState } from "@/components/page-states"
 import { Person, PersonAvatar } from "@/components/person"
 import { SelectInput } from "@/components/select-input"
+import { SelectionBar } from "@/components/selection-bar"
 import { StatCard } from "@/components/stat-card"
 import { StatusBadge, type StatusTone } from "@/components/status-badge"
 import { Button } from "@/components/ui/button"
@@ -268,6 +269,7 @@ export function TransactionsPage() {
   const { payments, setPayments } = useAppData()
   const filters = useFilters()
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const [changed, setChanged] = useState<ReadonlySet<string>>()
   const [refunding, setRefunding] = useState<Payment | null>(null)
   const [hidden, setHidden] = useHiddenColumns("screens.payments.columns", ["fee", "branch"])
 
@@ -289,6 +291,7 @@ export function TransactionsPage() {
   function mark(ids: string[]) {
     const before = payments
     setPayments(payments.map((item) => (ids.includes(item.id) ? { ...item, state: "paid" } : item)))
+    setChanged(new Set(ids))
     setSelected(new Set())
     notify.success(ids.length === 1 ? t.marked(ids[0]) : t.markedMany(ids.length), { label: t.undo, onClick: () => setPayments(before) })
   }
@@ -379,18 +382,11 @@ export function TransactionsPage() {
         pageSizes={{ options: PAGE_SIZES, onChange: filters.onPageSizeChange }}
         onPageChange={filters.onPageChange}
         selection={{ selected, onChange: setSelected, canSelect: (row) => row.state === "pending" }}
+        changed={changed}
         toolbar={
-          selected.size > 0 && (
-            <>
-              <span aria-live="polite" className="mr-auto text-sm font-medium">
-                {t.selected(selected.size)}
-              </span>
-              <Button variant="ghost" onClick={() => setSelected(new Set())}>
-                {t.clear}
-              </Button>
-              <Button onClick={() => mark([...selected])}>{t.markPaidCount(selected.size)}</Button>
-            </>
-          )
+          <SelectionBar count={selected.size} onClear={() => setSelected(new Set())} labels={ui.selectionBar}>
+            <Button onClick={() => mark([...selected])}>{t.markPaidCount(selected.size)}</Button>
+          </SelectionBar>
         }
         empty={
           <EmptyState title={t.none}>

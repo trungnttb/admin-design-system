@@ -60,6 +60,7 @@ export const ko: UiLabels = { … }
 - `notificationCenter`: title, unread, unreadItem, markAll, empty
 - `dataTable`: sortBy, selectPage, selectRow, range, pageSize, perPage, previous, next, pages, page, pageOf, goTo, order, reorder, reordered
 - `columnPicker`: columns
+- `selectionBar`: selected, clear, none
 - `filterBar`: clear, remove
 - `facetFilter`: search, empty
 - `languageMenu`: "Language"
@@ -87,6 +88,7 @@ export const ko: UiLabels = { … }
 - `imageUpload`: choose, change, remove, sending, failed, wrongType, tooLarge
 - `lineItems`: add, remove, line, lineTotal
 - `secretValue`: show, hide, hidden
+- `copyButton`: copy, copied
 - `textarea`: count
 - `optional`: "optional"
 - `loading`: "Loading"

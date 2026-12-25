@@ -14,6 +14,7 @@ import { ColumnPicker } from "@/components/column-picker"
 import { ComboboxInput } from "@/components/combobox-input"
 import { CommandPalette } from "@/components/command-palette"
 import { ConfirmDialog } from "@/components/confirm-dialog"
+import { CopyButton } from "@/components/copy-button"
 import { DataTable, type DataTableColumn, type DataTableSort } from "@/components/data-table"
 import { DateInput } from "@/components/date-input"
 import { DateRangePicker, type DateRange } from "@/components/date-range-picker"
@@ -44,6 +45,7 @@ import { PeriodStepper } from "@/components/period-stepper"
 import { PersonAvatar } from "@/components/person"
 import { PlanTable } from "@/components/plans"
 import { SecretValue } from "@/components/secret-value"
+import { SelectionBar } from "@/components/selection-bar"
 import { SegmentedControl } from "@/components/segmented-control"
 import { CalendarSkeleton, ChartCardSkeleton, ChatSkeleton, DetailListSkeleton, FormSkeleton, HeatmapSkeleton, ItemListSkeleton, KanbanSkeleton, LoadingGroup, MediaCardSkeleton, MeterSkeleton, PageSkeleton, StatCardSkeleton, TableSkeleton, TimelineSkeleton, TreeSkeleton, WeekScheduleSkeleton } from "@/components/skeletons"
 import { StatCard } from "@/components/stat-card"
@@ -150,6 +152,7 @@ export function App() {
   const [page, setPage] = useState(0)
   const [remote, setRemote] = useState({ page: 0, size: 5, desc: false })
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const [changed, setChanged] = useState<ReadonlySet<string>>()
   const { control } = useForm({ defaultValues: { vendor: "", due: "", price: null as number | null, note: "" } })
   const [hidden, setHidden] = useHiddenColumns("gallery.columns", ["requester"])
   const [priority, setPriority] = useState(VENDORS)
@@ -324,6 +327,10 @@ export function App() {
             <div className="grid justify-items-start gap-4 rounded-xl border bg-card p-4">
               <TagList label={t.tree} tags={t.treeNodes.slice(1, 6).map((label, index) => ({ id: `t${index}`, label }))} labels={ui.tagList} />
               <SecretValue label={t.amount} value={money(18_450_000)} labels={ui.secretValue} />
+              <span className="flex items-center gap-1">
+                PO-1042
+                <CopyButton label={`${t.code} PO-1042`} value="PO-1042" onError={() => notify.error("PO-1042")} labels={ui.copyButton} />
+              </span>
               <DetailList layout="row" data-testid="totals" items={[{ id: "spent", label: t.spent, value: "1.632" }, { id: "budget", label: t.budget, value: "2.400" }]} />
             </div>
           </div>
@@ -405,6 +412,20 @@ export function App() {
             page={page}
             onPageChange={setPage}
             selection={{ selected, onChange: setSelected }}
+            changed={changed}
+            toolbar={
+              <SelectionBar count={selected.size} onClear={() => setSelected(new Set())} labels={ui.selectionBar}>
+                <Button
+                  data-testid="approve-selected"
+                  onClick={() => {
+                    setChanged(selected)
+                    setSelected(new Set())
+                  }}
+                >
+                  {t.approve}
+                </Button>
+              </SelectionBar>
+            }
             empty={<EmptyState title={t.noMatch} />}
             hidden={hidden}
             rowTone={(row) => (row.id === "PO-1043" ? "warning" : row.id === "PO-1044" ? "danger" : row.id === "PO-1045" ? "success" : undefined)}

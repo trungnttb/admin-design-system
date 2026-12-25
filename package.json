@@ -1,6 +1,6 @@
 {
   "name": "admin-design-system",
-  "version": "0.1.0",
+  "version": "0.1.1-dev",
   "private": true,
   "description": "React components for admin apps and dashboards. Built on shadcn/ui, documented for AI. MIT.",
   "homepage": "https://trungnttb.github.io/admin-design-system",

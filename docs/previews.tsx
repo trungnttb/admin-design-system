@@ -725,6 +725,16 @@ const DRAWINGS: Record<string, ReactNode> = {
       <Dot x={169} y={67} r={2.5} />
     </>
   ),
+  "copy-button": (
+    <>
+      <Box x={44} y={30} w={152} h={76} />
+      <Rule d="M44 68h152" />
+      <Words x={62} y={49} w={74} h={6} tone="strong" />
+      <Line d="M161 53h-4v-11h11v4M161 46h11v11h-11z" />
+      <Words x={62} y={87} w={60} h={6} tone="strong" />
+      <Line d="M158 87l5 5 9-10" stroke="var(--success)" />
+    </>
+  ),
 }
 
 export const Preview = ({ id }: { id: string }) => (

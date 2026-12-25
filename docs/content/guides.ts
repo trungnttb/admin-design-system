@@ -13,9 +13,9 @@ export const GUIDES: GuidePage[] = [
     slug: "introduction",
     title: { vi: "Giới thiệu", en: "Introduction", ja: "概要" },
     summary: {
-      vi: "Một bộ nền dùng chung cho các trang quản trị: màu, sáng tối, panel tùy chỉnh giao diện và 47 nhóm component.",
-      en: "One base for admin apps: colours, light and dark, a Theme Customizer and 47 groups of components.",
-      ja: "管理画面のための共通の土台。色、ライト / ダーク、テーマの設定パネルと、47種類のコンポーネントがあります。",
+      vi: "Một bộ nền dùng chung cho các trang quản trị: màu, sáng tối, panel tùy chỉnh giao diện và 48 nhóm component.",
+      en: "One base for admin apps: colours, light and dark, a Theme Customizer and 48 groups of components.",
+      ja: "管理画面のための共通の土台。色、ライト / ダーク、テーマの設定パネルと、48種類のコンポーネントがあります。",
     },
   },
   {

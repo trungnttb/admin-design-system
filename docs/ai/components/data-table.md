@@ -8,6 +8,7 @@ Item: `data-table`
 
 - `@/components/data-table`: `DataTableColumn`, `DataTableSort`, `DataTableLabels`, `DataTableProps`, `DataTable`
 - `@/components/column-picker`: `ColumnPickerProps`, `ColumnPicker`
+- `@/components/selection-bar`: `SelectionBarProps`, `SelectionBar`
 - `@/hooks/use-hidden-columns`: `useHiddenColumns`
 - `@/components/pagination`: `PaginationLabels`, `PaginationProps`, `Pagination`
 - `@/lib/page-numbers`: `pageNumbers`, `readPage`
@@ -21,6 +22,8 @@ Item: `data-table`
 - On a narrow screen the table scrolls sideways in its own frame; the page does not.
 - The table has its own border and ground: do not wrap it in a `Card`. `toolbar` shows at its top, above the column heads.
 - The checkbox in the head selects the rows of this page only.
+- Buttons for the selected rows go in a `SelectionBar`, passed as `toolbar`. With nothing selected it stays and shows `idle`, such as the filter tabs, so the table does not move down at the first selection.
+- After adding or editing, pass the ids of those rows as `changed`: their ground turns green and goes back within 1.6 seconds, and the ids need no clearing. Still call `notify`: the row may be on another page, and whoever asked their computer for less motion does not see the colour.
 - To let people hide columns: `useHiddenColumns("orders.columns")` holds and saves the choice, `ColumnPicker` is the menu, and the table takes `hidden`.
 - With checkboxes pass `rowName`, so that a screen reader says the row and not its id. With `total`, a page that no longer exists makes the table ask for the last one through `onPageChange`.
 
@@ -71,45 +74,53 @@ import { useState } from "react"
 
 import { DataTable } from "@/components/data-table"
 import { EmptyState } from "@/components/page-states"
+import { SelectionBar } from "@/components/selection-bar"
 import { Button } from "@/components/ui/button"
 import { uiLabels } from "@/lib/labels"
 import { notify } from "@/lib/notify"
 
 const ORDERS = [
-  { code: "PO-1042", vendor: "Thép Minh Khoa", closed: false },
-  { code: "PO-1043", vendor: "Bao bì Lộc Thịnh", closed: false },
-  { code: "PO-1044", vendor: "Hóa chất Đông Lâm", closed: true },
+  { code: "PO-1042", vendor: "Thép Minh Khoa", approved: false },
+  { code: "PO-1043", vendor: "Bao bì Lộc Thịnh", approved: false },
+  { code: "PO-1044", vendor: "Hóa chất Đông Lâm", approved: true },
 ]
 
 export default function Example() {
+  const [orders, setOrders] = useState(ORDERS)
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set(["PO-1042"]))
+  const [changed, setChanged] = useState<ReadonlySet<string>>()
   const approve = () => {
-    // The button is not `disabled`, which would drop the keyboard focus once the selection is cleared.
-    if (selected.size === 0) return
-    notify.success(`Đã duyệt ${selected.size} đơn`)
+    const before = orders
+    setOrders(orders.map((order) => (selected.has(order.code) ? { ...order, approved: true } : order)))
+    setChanged(selected)
     setSelected(new Set())
+    notify.success(`Đã duyệt ${selected.size} đơn`, { label: "Hoàn tác", onClick: () => setOrders(before) })
   }
   return (
     <DataTable
-      label="Đơn chờ duyệt"
+      label="Đơn mua hàng"
       columns={[
         { id: "code", label: "Mã đơn", cell: (row) => row.code },
         { id: "vendor", label: "Nhà cung cấp", rowHeader: true, cell: (row) => row.vendor },
-        { id: "state", label: "Trạng thái", cell: (row) => (row.closed ? "Đã đóng" : "Chờ duyệt") },
+        { id: "state", label: "Trạng thái", cell: (row) => (row.approved ? "Đã duyệt" : "Chờ duyệt") },
       ]}
-      rows={ORDERS}
+      rows={orders}
       rowId={(row) => row.code}
-      selection={{ selected, onChange: setSelected, canSelect: (row) => !row.closed }}
+      rowName={(row) => `${row.code}, ${row.vendor}`}
+      selection={{ selected, onChange: setSelected, canSelect: (row) => !row.approved }}
+      changed={changed}
       toolbar={
-        <Button data-testid="orders-approve-selected" aria-disabled={selected.size === 0} onClick={approve}>
-          Duyệt {selected.size} đơn
-        </Button>
+        <SelectionBar count={selected.size} onClear={() => setSelected(new Set())} labels={uiLabels.vi.selectionBar}>
+          <Button data-testid="orders-approve-selected" onClick={approve}>
+            Duyệt {selected.size} đơn
+          </Button>
+        </SelectionBar>
       }
       sort={null}
       onSortChange={() => {}}
       page={0}
       onPageChange={() => {}}
-      empty={<EmptyState title="Không còn đơn nào chờ duyệt" />}
+      empty={<EmptyState title="Chưa có đơn mua hàng nào" />}
       labels={uiLabels.vi.dataTable}
     />
   )
@@ -413,6 +424,9 @@ export default function Example() {
   reorder?: { rowName: (row: Row) => string; onMove: (id: string, to: number) => void }
   /** Marks rows that need attention. The colour only repeats it: a cell of the row says why in words. */
   rowTone?: (row: Row) => "success" | "warning" | "danger" | undefined
+  /** Ids of rows that were just added or changed. They light up once and fade. Keep the Set in state, and set a new one together with the new rows. A message still has to say what happened. */
+  changed?: ReadonlySet<string>
+  /** At the top of the table. For actions on selected rows, a SelectionBar. */
   toolbar?: ReactNode
   /** Shown when there are no rows: an EmptyState, or an ErrorState when loading them failed. */
   empty: ReactNode
@@ -431,6 +445,22 @@ export default function Example() {
   hidden: ReadonlySet<string>
   onChange: (hidden: ReadonlySet<string>) => void
   labels: { columns: string }
+  className?: string
+  /** Names it for automated tests, and its parts after it: "orders" gives "orders-row-PO-1042". Give one when a page has two of the same component. */
+  data-testid?: string
+}
+
+/** What can be done with the selected rows. Goes in the `toolbar` of a DataTable and stays there without a selection, so the table never moves. */
+<SelectionBar> {
+  /** How many rows are selected. From 1 on, the bar shows the actions. */
+  count: number
+  /** Empties the selection. */
+  onClear: () => void
+  /** Shown while nothing is selected, such as the filter tabs. Without it the bar says that nothing is selected. */
+  idle?: ReactNode
+  /** The buttons that act on the selected rows, the main one last. */
+  children: ReactNode
+  labels: { selected: (count: number) => string; clear: string; none?: string }
   className?: string
   /** Names it for automated tests, and its parts after it: "orders" gives "orders-row-PO-1042". Give one when a page has two of the same component. */
   data-testid?: string

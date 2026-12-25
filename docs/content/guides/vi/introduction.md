@@ -3,7 +3,7 @@
 ## Có gì trong này
 
 - **Màu và giao diện**: sáng, tối, 8 gam màu có sẵn, một gam cho màu thương hiệu của dự án, và hai kiểu giao diện là Mặc định và macOS. Người dùng tự chỉnh bằng [Theme Customizer](/components/appearance).
-- **Component**: 47 nhóm, từ khung trang, bảng, form đến biểu đồ. Xem [danh sách đầy đủ](/components).
+- **Component**: 48 nhóm, từ khung trang, bảng, form đến biểu đồ. Xem [danh sách đầy đủ](/components).
 - **Bộ nhãn tiếng Việt, tiếng Anh và tiếng Nhật** (`uiLabels`) để truyền vào component. Xem [Nhiều ngôn ngữ](/docs/languages).
 - **32 màn hình mẫu** trong thư mục `screens/` của repo: chọn màn hình gần với thứ bạn cần nhất rồi chép sang dự án.
 - **Một app hoàn chỉnh**: [ERP Admin](/examples/erp/) có đơn mua hàng, nhà cung cấp, tồn kho và ca làm, chạy trên dữ liệu mẫu. Mã nguồn nằm trong `examples/erp/`.

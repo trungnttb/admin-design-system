@@ -19,7 +19,7 @@ the source: change a token there first, then update this copy.
 - Records known by their picture: MediaCard. Shifts and classes by week: WeekSchedule, with PeriodStepper above it.
 - One record: PageHeader, then Steps for its process and ActivityTimeline for its past. PageTabs when it has several sections.
 - Entering data: Form, with FileUpload for files, ImageUpload for one picture and LineItems for the goods of an order. One choice: SegmentedControl, or ChoiceCards when each needs a line of explanation. Up to about ten fields: FormDialog, over the list. One small value: InlineEdit. Settings that apply at once: SettingGroup.
-- Figures: StatCard, then Charts. How full something is, or a short ranking: Meter. When the figures were taken: LiveStatus. Pay: SecretValue. Patterns by day or hour: Heatmap.
+- Figures: StatCard, then Charts. How full something is, or a short ranking: Meter. When the figures were taken: LiveStatus. Pay: SecretValue. A code people paste elsewhere: CopyButton. Patterns by day or hour: Heatmap.
 - Tasks people come to a page for: ActionTile. Before signing in: AuthLayout. Prices: PlanCard.
 - Stages people move work through: Kanban. Groups inside groups: TreeView.
 - Telling people: Toast for what they just did, Callout for what stays true about the page, NotificationCenter for what waits, ConfirmDialog before what cannot be undone, ErrorPage when a whole page cannot be shown. While something loads: Skeletons.

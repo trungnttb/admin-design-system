@@ -79,6 +79,9 @@ export interface DataTableProps<Row> extends TestIdProps {
   }
   /** Marks rows that need attention. The colour only repeats it: a cell of the row says why in words. */
   rowTone?: (row: Row) => "success" | "warning" | "danger" | undefined
+  /** Ids of rows that were just added or changed. They light up once and fade. Keep the Set in state, and set a new one together with the new rows. A message still has to say what happened. */
+  changed?: ReadonlySet<string>
+  /** At the top of the table. For actions on selected rows, a SelectionBar. */
   toolbar?: ReactNode
   /** Shown when there are no rows: an EmptyState, or an ErrorState when loading them failed. */
   empty: ReactNode
@@ -106,6 +109,7 @@ export function DataTable<Row>({
   selection,
   reorder,
   rowTone,
+  changed,
   toolbar,
   empty,
   loading = false,
@@ -148,6 +152,17 @@ export function DataTable<Row>({
     focused.current = null
     if (document.activeElement === document.body) table.current?.querySelector<HTMLElement>("[data-slot=table-container]")?.focus({ preventScroll: true })
   })
+
+  // Set by hand and not while rendering: a row that comes back from another page must not light up again.
+  useEffect(() => {
+    for (const line of table.current?.querySelectorAll<HTMLElement>("tr[data-row]") ?? []) {
+      if (!changed?.has(line.dataset.row!)) continue
+      delete line.dataset.changed
+      // Reading the size makes the browser start the animation again for a row that is still lit.
+      void line.offsetWidth
+      line.dataset.changed = ""
+    }
+  }, [changed])
 
   // The last row of the last page was deleted, or a link names a page that is no longer there. Asked for once per last page.
   const pastEnd = remote && !loading && count > 0 && page > lastPage
@@ -265,6 +280,11 @@ export function DataTable<Row>({
                   key={id}
                   data-testid={testId(test, "row", id)}
                   data-index={index}
+                  data-row={id}
+                  // Sorting moves the row in the page, which would start a finished animation again.
+                  onAnimationEnd={({ target, currentTarget }) => {
+                    if (target === currentTarget) delete currentTarget.dataset.changed
+                  }}
                   data-tone={tone}
                   data-state={checked ? "selected" : undefined}
                   className={cn(

@@ -1,6 +1,6 @@
 # Admin Design System
 
-> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version 0.1.0. React 19, Tailwind CSS v4, shadcn/ui on Radix.
+> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version 0.1.1-dev. React 19, Tailwind CSS v4, shadcn/ui on Radix.
 
 Read the page of a component before using it: the props are strict. Every page is markdown with imports, rules, an example and all props.
 
@@ -63,6 +63,7 @@ Read the page of a component before using it: the props are strict. Every page i
 - [Image upload](https://trungnttb.github.io/admin-design-system/components/image-upload.md): One picture for a record, seen at once, with progress, change and remove.
 - [Line items](https://trungnttb.github.io/admin-design-system/components/line-items.md): Lines within a form that can be added and removed: the goods of an order, the shifts of a week.
 - [Secret value](https://trungnttb.github.io/admin-design-system/components/secret-value.md): An amount or a private detail that starts hidden and shows on request.
+- [Copy button](https://trungnttb.github.io/admin-design-system/components/copy-button.md): Copies a code, a link or an answer. The icon turns into a tick for two seconds.
 
 ## Optional
 

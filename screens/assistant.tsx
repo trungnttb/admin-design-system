@@ -1,7 +1,8 @@
-import { Bot, Copy, SquarePen } from "lucide-react"
+import { Bot, SquarePen } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { ChatComposer, ChatMessage, ChatThread } from "@/components/chat"
+import { CopyButton } from "@/components/copy-button"
 import { SelectInput } from "@/components/select-input"
 import { Button } from "@/components/ui/button"
 import { notify } from "@/lib/notify"
@@ -48,15 +49,6 @@ export function AssistantPage() {
       setTurns((all) => all.map((turn) => (turn.id === id ? { ...turn, answer } : turn)))
       if (written >= words.length) stop()
     }, STEP_MS)
-  }
-
-  async function copy(text: string) {
-    try {
-      await navigator.clipboard.writeText(text)
-      notify.success(t.copied)
-    } catch {
-      notify.error(t.copyFailed)
-    }
   }
 
   const last = turns[turns.length - 1]
@@ -116,9 +108,7 @@ export function AssistantPage() {
                 }
                 actions={
                   !(busy && turn.id === last.id) && (
-                    <Button variant="ghost" size="icon-sm" aria-label={t.copy} title={t.copy} onClick={() => void copy(turn.answer)}>
-                      <Copy aria-hidden />
-                    </Button>
+                    <CopyButton label={turn.question} value={turn.answer} onError={() => notify.error(t.copyFailed)} labels={ui.copyButton} />
                   )
                 }
               >

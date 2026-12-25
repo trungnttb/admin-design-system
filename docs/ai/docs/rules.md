@@ -1,4 +1,4 @@
-# Admin Design System 0.1.0
+# Admin Design System 0.1.1-dev
 
 Components are copied into this project's source by the shadcn CLI. Read the reference of a component before using it: the
 props are strict, and several are required.
@@ -112,6 +112,7 @@ All of it is inside `AppShell`, which the project sets up once in its layout.
 | One picture for a record, seen at once, with progress, change and remove. | Image upload | [image-upload](https://trungnttb.github.io/admin-design-system/components/image-upload.md) |
 | Lines within a form that can be added and removed: the goods of an order, the shifts of a week. | Line items | [line-items](https://trungnttb.github.io/admin-design-system/components/line-items.md) |
 | An amount or a private detail that starts hidden and shows on request. | Secret value | [secret-value](https://trungnttb.github.io/admin-design-system/components/secret-value.md) |
+| Copies a code, a link or an answer. The icon turns into a tick for two seconds. | Copy button | [copy-button](https://trungnttb.github.io/admin-design-system/components/copy-button.md) |
 
 ## Guides
 

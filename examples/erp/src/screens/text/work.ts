@@ -158,8 +158,6 @@ const vi = {
   style: "Độ dài câu trả lời",
   styles: { short: "Ngắn gọn", balanced: "Vừa phải", detailed: "Chi tiết" },
   stopped: "Đã dừng.",
-  copy: "Sao chép",
-  copied: "Đã sao chép",
   copyFailed: "Trình duyệt không cho sao chép.",
   newChat: "Cuộc trò chuyện mới",
 }
@@ -309,8 +307,6 @@ const en: typeof vi = {
   style: "Answer length",
   styles: { short: "Short", balanced: "Medium", detailed: "Detailed" },
   stopped: "Stopped.",
-  copy: "Copy",
-  copied: "Copied",
   copyFailed: "The browser did not allow copying.",
   newChat: "New conversation",
 }
@@ -466,8 +462,6 @@ const ja: typeof vi = {
   style: "回答の長さ",
   styles: { short: "短く", balanced: "標準", detailed: "詳しく" },
   stopped: "停止しました。",
-  copy: "コピー",
-  copied: "コピーしました",
   copyFailed: "ブラウザがコピーを許可しませんでした。",
   newChat: "新しい会話",
 }

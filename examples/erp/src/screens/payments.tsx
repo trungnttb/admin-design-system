@@ -40,6 +40,7 @@ import { EmptyState } from "@/components/page-states"
 import { Person, PersonAvatar } from "@/components/person"
 import { SegmentedControl } from "@/components/segmented-control"
 import { SelectInput } from "@/components/select-input"
+import { SelectionBar } from "@/components/selection-bar"
 import { StatCard } from "@/components/stat-card"
 import { StatusBadge, type StatusTone } from "@/components/status-badge"
 import { Button } from "@/components/ui/button"
@@ -498,6 +499,7 @@ export function TransactionsPage() {
   const { payments, setPayments } = useAppData()
   const filters = useFilters()
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const [changed, setChanged] = useState<ReadonlySet<string>>()
   const [refunding, setRefunding] = useState<Payment | null>(null)
   const [hidden, setHidden] = useHiddenColumns("erp.payments.columns", [
     "fee",
@@ -533,6 +535,7 @@ export function TransactionsPage() {
         ids.includes(item.id) ? { ...item, state: "paid" } : item
       )
     )
+    setChanged(new Set(ids))
     setSelected(new Set())
     notify.success(
       ids.length === 1 ? t.marked(ids[0]) : t.markedMany(ids.length),
@@ -760,27 +763,21 @@ export function TransactionsPage() {
           canSelect: (row) => row.state === "pending",
         }}
         toolbar={
-          selected.size > 0 && (
-            <>
-              <span aria-live="polite" className="mr-auto text-sm font-medium">
-                {t.selected(selected.size)}
-              </span>
-              <Button
-                data-testid="transactions-clear-selection"
-                variant="ghost"
-                onClick={() => setSelected(new Set())}
-              >
-                {t.clear}
-              </Button>
-              <Button
-                data-testid="transactions-mark-paid-selected"
-                onClick={() => mark([...selected])}
-              >
-                {t.markPaidCount(selected.size)}
-              </Button>
-            </>
-          )
+          <SelectionBar
+            data-testid="transactions-selection"
+            count={selected.size}
+            onClear={() => setSelected(new Set())}
+            labels={ui.selectionBar}
+          >
+            <Button
+              data-testid="transactions-mark-paid-selected"
+              onClick={() => mark([...selected])}
+            >
+              {t.markPaidCount(selected.size)}
+            </Button>
+          </SelectionBar>
         }
+        changed={changed}
         empty={
           <EmptyState title={t.none}>
             {active.length > 0 && (

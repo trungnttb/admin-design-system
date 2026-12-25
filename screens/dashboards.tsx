@@ -18,6 +18,7 @@ import { NumberInput } from "@/components/number-input"
 import { PageHeader } from "@/components/page-header"
 import { EmptyState } from "@/components/page-states"
 import { SelectInput } from "@/components/select-input"
+import { SelectionBar } from "@/components/selection-bar"
 import { StatCard } from "@/components/stat-card"
 import { StatusBadge } from "@/components/status-badge"
 import { Button } from "@/components/ui/button"
@@ -114,6 +115,7 @@ function SectionTable() {
   const [page, setPage] = useState(0)
   const [pageSize, setPageSize] = useState(10)
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())
+  const [changed, setChanged] = useState<ReadonlySet<string>>()
   const [hidden, setHidden] = useHiddenColumns("screens.sections.columns")
   const [form, setForm] = useState<{ open: boolean; id?: string }>({ open: false })
 
@@ -215,44 +217,45 @@ function SectionTable() {
             : undefined
         }
         toolbar={
-          selected.size > 0 ? (
-            <>
-              <span aria-live="polite" className="mr-auto text-sm font-medium">
-                {t.selected(selected.size)}
-              </span>
-              <Button variant="outline" onClick={() => remove(selected)}>
-                <Trash2 aria-hidden data-icon="inline-start" />
-                {t.removeCount(selected.size)}
-              </Button>
-            </>
-          ) : (
-            <>
-              <ToggleGroup
-                type="single"
-                value={tab}
-                aria-label={t.status}
-                className="flex-wrap"
-                onValueChange={(value) => {
-                  if (!value) return
-                  setTab(value as typeof tab)
-                  setPage(0)
-                }}
-              >
-                {TABS.map((name) => (
-                  <ToggleGroupItem key={name} value={name}>
-                    {t.tabs[name]}
-                    <span className="text-muted-foreground tabular-nums">{sections.filter((item) => inTab(item, name)).length}</span>
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-              {sort && (
-                <Button variant="ghost" className="ml-auto" onClick={() => setSort(null)}>
-                  {t.ownOrder}
-                </Button>
-              )}
-            </>
-          )
+          <SelectionBar
+            count={selected.size}
+            onClear={() => setSelected(new Set())}
+            labels={ui.selectionBar}
+            idle={
+              <>
+                <ToggleGroup
+                  type="single"
+                  value={tab}
+                  aria-label={t.status}
+                  className="flex-wrap"
+                  onValueChange={(value) => {
+                    if (!value) return
+                    setTab(value as typeof tab)
+                    setPage(0)
+                  }}
+                >
+                  {TABS.map((name) => (
+                    <ToggleGroupItem key={name} value={name}>
+                      {t.tabs[name]}
+                      <span className="text-muted-foreground tabular-nums">{sections.filter((item) => inTab(item, name)).length}</span>
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+                {sort && (
+                  <Button variant="ghost" className="ml-auto" onClick={() => setSort(null)}>
+                    {t.ownOrder}
+                  </Button>
+                )}
+              </>
+            }
+          >
+            <Button variant="outline" onClick={() => remove(selected)}>
+              <Trash2 aria-hidden data-icon="inline-start" />
+              {t.removeCount(selected.size)}
+            </Button>
+          </SelectionBar>
         }
+        changed={changed}
         empty={<EmptyState title={t.noSections} />}
         labels={{ ...ui.dataTable, selectRow: (id) => ui.dataTable.selectRow(sections.find((item) => item.id === id)?.name ?? id) }}
       />
@@ -260,7 +263,12 @@ function SectionTable() {
         open={form.open}
         section={sections.find((item) => item.id === form.id)}
         onClose={() => setForm((current) => ({ ...current, open: false }))}
-        onSave={(values) => (form.id ? change(form.id, values) : setSections((all) => [...all, { ...values, id: `M${Date.now()}`, done: false }]))}
+        onSave={(values) => {
+          const id = form.id ?? `M${Date.now()}`
+          if (form.id) change(id, values)
+          else setSections((all) => [...all, { ...values, id, done: false }])
+          setChanged(new Set([id]))
+        }}
       />
     </section>
   )

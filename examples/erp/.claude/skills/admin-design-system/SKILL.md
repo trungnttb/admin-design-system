@@ -3,7 +3,7 @@ name: admin-design-system
 description: Builds and changes screens of an admin app with the Admin Design System (React, Tailwind CSS v4, shadcn/ui on Radix) - which component to use, its props, working examples and the rules for colours, labels and states. Use before writing or editing any UI in this project - a page, table, filter, form, dialog, chart, dashboard, settings, sign-in page, toast, empty or error state. Dùng khi người dùng nói "làm màn hình", "thêm trang", "thêm bảng", "làm form", "thêm bộ lọc", "vẽ biểu đồ", "sửa giao diện", "đổi màu", "dashboard".
 ---
 
-# Admin Design System 0.1.0
+# Admin Design System 0.1.1-dev
 
 Components are copied into this project's source by the shadcn CLI. Read the reference of a component before using it: the
 props are strict, and several are required.
@@ -117,6 +117,7 @@ All of it is inside `AppShell`, which the project sets up once in its layout.
 | One picture for a record, seen at once, with progress, change and remove. | Image upload | [image-upload](references/image-upload.md) |
 | Lines within a form that can be added and removed: the goods of an order, the shifts of a week. | Line items | [line-items](references/line-items.md) |
 | An amount or a private detail that starts hidden and shows on request. | Secret value | [secret-value](references/secret-value.md) |
+| Copies a code, a link or an answer. The icon turns into a tick for two seconds. | Copy button | [copy-button](references/copy-button.md) |
 
 ## Guides
 

@@ -8,6 +8,7 @@ import { FilterBar, type ActiveFilter } from "@/components/filter-bar"
 import { PageHeader } from "@/components/page-header"
 import { EmptyState } from "@/components/page-states"
 import { SegmentedControl } from "@/components/segmented-control"
+import { SelectionBar } from "@/components/selection-bar"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
@@ -84,6 +85,7 @@ export function OrdersPage() {
   const filters = useFilters()
   const setUrl = filters.set
   const [selection, setSelection] = useState<ReadonlySet<string>>(new Set())
+  const [changed, setChanged] = useState<ReadonlySet<string>>()
   const [rejecting, setRejecting] = useState<string[] | null>(null)
   const [viewing, setViewing] = useState<string | null>(null)
 
@@ -368,49 +370,48 @@ export function OrdersPage() {
           canSelect: (order) => order.status === "pending",
         }}
         toolbar={
-          selected.length > 0 ? (
-            <>
-              <span aria-live="polite" className="mr-auto text-sm font-medium">
-                {t("orders.selected", { count: selected.length })}
-              </span>
-              <Button
-                data-testid="orders-clear-selection"
-                variant="ghost"
-                onClick={() => setSelection(new Set())}
-              >
-                {t("orders.clearSelection")}
-              </Button>
-              <Button
-                data-testid="orders-reject-selected"
-                variant="outline"
-                onClick={() => setRejecting(selected)}
-              >
-                {t("orders.rejectCount", { count: selected.length })}
-              </Button>
-              <Button
-                data-testid="orders-approve-selected"
-                onClick={() => {
-                  approve(selected)
-                  setSelection(new Set())
-                }}
-              >
-                {t("orders.approveCount", { count: selected.length })}
-              </Button>
-            </>
-          ) : (
-            <SegmentedControl
-              data-testid="orders-tab"
-              label={t("orders.status")}
-              options={ORDER_TABS.map((name) => ({
-                value: name,
-                label: t(`orders.tab.${name}`),
-                count: counts[name],
-              }))}
-              value={tab}
-              onChange={(value) => setFilter({ tab: value })}
-            />
-          )
+          <SelectionBar
+            data-testid="orders-selection"
+            count={selected.length}
+            onClear={() => setSelection(new Set())}
+            labels={{
+              ...ui.selectionBar,
+              selected: (count) => t("orders.selected", { count }),
+            }}
+            idle={
+              <SegmentedControl
+                data-testid="orders-tab"
+                label={t("orders.status")}
+                options={ORDER_TABS.map((name) => ({
+                  value: name,
+                  label: t(`orders.tab.${name}`),
+                  count: counts[name],
+                }))}
+                value={tab}
+                onChange={(value) => setFilter({ tab: value })}
+              />
+            }
+          >
+            <Button
+              data-testid="orders-reject-selected"
+              variant="outline"
+              onClick={() => setRejecting(selected)}
+            >
+              {t("orders.rejectCount", { count: selected.length })}
+            </Button>
+            <Button
+              data-testid="orders-approve-selected"
+              onClick={() => {
+                approve(selected)
+                setChanged(selection)
+                setSelection(new Set())
+              }}
+            >
+              {t("orders.approveCount", { count: selected.length })}
+            </Button>
+          </SelectionBar>
         }
+        changed={changed}
         empty={
           <EmptyState
             title={t("orders.empty")}
@@ -451,7 +452,10 @@ export function OrdersPage() {
         codes={rejecting ?? []}
         open={rejecting !== null}
         onOpenChange={(open) => !open && setRejecting(null)}
-        onDone={() => setSelection(new Set())}
+        onDone={() => {
+          setChanged(selection)
+          setSelection(new Set())
+        }}
       />
     </div>
   )

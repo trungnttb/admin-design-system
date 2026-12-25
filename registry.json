@@ -136,6 +136,10 @@
           "type": "registry:component"
         },
         {
+          "path": "registry/selection-bar.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/use-hidden-columns.ts",
           "type": "registry:hook"
         },
@@ -1123,6 +1127,25 @@
       "files": [
         {
           "path": "registry/secret-value.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:block",
+      "title": "Copy button",
+      "description": "Copies a value. The icon turns into a tick.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "./appearance.json"
+      ],
+      "files": [
+        {
+          "path": "registry/copy-button.tsx",
           "type": "registry:component"
         }
       ]
