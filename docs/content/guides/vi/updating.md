@@ -39,7 +39,7 @@ Mỗi bản phát hành có một tag. Clone repo về cạnh thư mục dự á
 
 ```bash
 git clone https://github.com/trungnttb/admin-design-system.git
-cd admin-design-system && git checkout v0.1.0
+cd admin-design-system && git checkout v0.2.0
 ```
 
 Sau đó, trong thư mục dự án, chạy lệnh cài nhưng thay địa chỉ web bằng đường dẫn tới thư mục vừa clone. Phải dùng đường dẫn tương đối, vì shadcn không đọc được đường dẫn dạng `C:/...`.

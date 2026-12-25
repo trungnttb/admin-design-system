@@ -45,7 +45,7 @@ npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/starter.
 Without `--overwrite` shadcn stops to ask about files it already put in the project. Add other parts the same way, for
 example `r/charts.json`. Each brings what it needs. With Claude Code add `r/ai.json` too.
 
-The address has the newest release. For another one clone this repository beside the project, `git checkout v0.1.0`, and give the relative path
+The address has the newest release. For another one clone this repository beside the project, `git checkout v0.2.0`, and give the relative path
 `../admin-design-system/r/starter.json` instead (shadcn does not read `C:/...`).
 
 Decide the project's look in one file, for example `src/appearance-config.ts`:

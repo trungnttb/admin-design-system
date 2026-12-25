@@ -3,7 +3,7 @@ name: admin-design-system
 description: Builds and changes screens of an admin app with the Admin Design System (React, Tailwind CSS v4, shadcn/ui on Base UI) - which component to use, its props, working examples and the rules for colours, labels and states. Use before writing or editing any UI in this project - a page, table, filter, form, dialog, chart, dashboard, settings, sign-in page, toast, empty or error state. Dùng khi người dùng nói "làm màn hình", "thêm trang", "thêm bảng", "làm form", "thêm bộ lọc", "vẽ biểu đồ", "sửa giao diện", "đổi màu", "dashboard".
 ---
 
-# Admin Design System 0.2.0-dev
+# Admin Design System 0.2.0
 
 Components are copied into this project's source by the shadcn CLI. Read the reference of a component before using it: the
 props are strict, and several are required.

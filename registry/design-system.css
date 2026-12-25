@@ -1,4 +1,4 @@
-/* Admin Design System 0.2.0-dev. See CHANGELOG.md in the design system.
+/* Admin Design System 0.2.0. See CHANGELOG.md in the design system.
    Every selector needs an attribute that applyAppearance() writes on <html>, so these
    rules win over the tokens shadcn puts in the project's own CSS, whatever the order of the two files.
    Do not edit this copy: change the design system and install it again. Project colours go in --brand. https://trungnttb.github.io/admin-design-system */

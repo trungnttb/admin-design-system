@@ -39,7 +39,7 @@ Every release has a tag. Clone the repository beside the project and take the on
 
 ```bash
 git clone https://github.com/trungnttb/admin-design-system.git
-cd admin-design-system && git checkout v0.1.0
+cd admin-design-system && git checkout v0.2.0
 ```
 
 Then, in the project, give the path to that folder in place of the address. It must be a relative path: shadcn does not read `C:/...`.

@@ -39,7 +39,7 @@ npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/ai.json 
 
 ```bash
 git clone https://github.com/trungnttb/admin-design-system.git
-cd admin-design-system && git checkout v0.1.0
+cd admin-design-system && git checkout v0.2.0
 ```
 
 続いてプロジェクトの中で、URLの代わりにそのフォルダーへのパスを指定します。shadcnは`C:/...`形式のパスを読み込めないため、相対パスを使ってください。
