@@ -1,10 +1,12 @@
 import { useState } from "react"
 
 import { ChatComposer } from "@/components/chat"
+import { ColumnPicker } from "@/components/column-picker"
 import { ComboboxInput } from "@/components/combobox-input"
 import { ConfirmDialog } from "@/components/confirm-dialog"
 import { DataTable } from "@/components/data-table"
 import { DateInput } from "@/components/date-input"
+import { DetailPanel } from "@/components/detail-panel"
 import { FacetFilter } from "@/components/facet-filter"
 import { FileUpload } from "@/components/file-upload"
 import { FormDialog } from "@/components/form-dialog"
@@ -12,10 +14,12 @@ import { FilterBar } from "@/components/filter-bar"
 import { Heatmap } from "@/components/heatmap"
 import { ImageUpload } from "@/components/image-upload"
 import { Kanban } from "@/components/kanban"
+import { LanguageMenu } from "@/components/language-menu"
 import { Meter } from "@/components/meter"
 import { MonthCalendar } from "@/components/month-calendar"
 import { MultiComboboxInput } from "@/components/multi-combobox-input"
 import { NumberInput } from "@/components/number-input"
+import { PageHeader } from "@/components/page-header"
 import { SegmentedControl } from "@/components/segmented-control"
 import { SelectInput } from "@/components/select-input"
 import { Button } from "@/components/ui/button"
@@ -46,6 +50,13 @@ export function EdgeCases() {
   const [filters, setFilters] = useState(["x", "y"])
   const [sent, setSent] = useState(0)
   const [card, setCard] = useState("new")
+  const [supplier, setSupplier] = useState("")
+  const [currency, setCurrency] = useState("")
+  const [delivery, setDelivery] = useState("")
+  const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set())
+  const [language, setLanguage] = useState<"en" | "vi">("en")
+  const [looking, setLooking] = useState(false)
+  const [left, setLeft] = useState(0)
   const rows = Array.from({ length: total }, (_, index) => ({ id: `r${index}`, name: `Row ${index}` })).slice(page * PAGE, (page + 1) * PAGE)
   const close = () => {
     setAsked(null)
@@ -70,22 +81,20 @@ export function EdgeCases() {
             hideLabel: true,
             cell: (row) => (
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button data-testid={`actions-${row.id}`} variant="ghost">
-                    Actions for {row.name}
-                  </Button>
+                <DropdownMenuTrigger render={<Button data-testid={`actions-${row.id}`} variant="ghost" />}>
+                  Actions for {row.name}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                  <DropdownMenuItem data-testid="edit" onSelect={() => setAsked("edit")}>
+                  <DropdownMenuItem data-testid="edit" onClick={() => setAsked("edit")}>
                     Edit
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="delete" onSelect={() => setAsked("delete")}>
+                  <DropdownMenuItem data-testid="delete" onClick={() => setAsked("delete")}>
                     Delete
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="delete-later" onSelect={() => setTimeout(() => setTotal(total - 1), 500)}>
+                  <DropdownMenuItem data-testid="delete-later" onClick={() => setTimeout(() => setTotal(total - 1), 500)}>
                     Delete without asking
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid="delete-now" onSelect={() => setTotal(total - 1)}>
+                  <DropdownMenuItem data-testid="delete-now" onClick={() => setTotal(total - 1)}>
                     Delete at once
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -134,6 +143,11 @@ export function EdgeCases() {
         }}
       >
         <Input data-testid="edit-name" aria-label="Name" />
+        <ComboboxInput data-testid="edit-supplier" aria-label="Supplier" value={supplier} onChange={setSupplier} onBlur={() => setLeft((times) => times + 1)} options={OPTIONS} labels={ui.combobox} />
+        <output data-testid="left">{left}</output>
+        <MultiComboboxInput data-testid="edit-tags" aria-label="Tags" value={[]} onChange={() => {}} onBlur={() => setLeft((times) => times + 1)} options={OPTIONS} labels={ui.combobox} />
+        <SelectInput data-testid="edit-currency" aria-label="Currency" name="currency" placeholder="Choose" value={currency} onChange={setCurrency} options={[{ value: "vnd", label: "Vietnamese dong" }, { value: "jpy", label: "Japanese yen" }]} />
+        <DateInput data-testid="edit-delivery" aria-label="Delivery" value={delivery} onChange={setDelivery} locale="en-GB" labels={ui.dateInput} />
       </FormDialog>
 
       <FilterBar active={filters.map((id) => ({ id, label: id, onRemove: () => setFilters(filters.filter((other) => other !== id)) }))} onClear={() => setFilters([])} labels={ui.filterBar}>
@@ -189,6 +203,16 @@ export function EdgeCases() {
         onMove={(_, column) => setCard(column)}
         labels={ui.kanban}
       />
+      <ColumnPicker columns={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} hidden={hidden} onChange={setHidden} labels={ui.columnPicker} />
+      <output data-testid="hidden">{[...hidden].join()}</output>
+      <LanguageMenu value={language} onChange={setLanguage} languages={{ en: "English", vi: "Tiếng Việt" }} label="Language" />
+      <Button data-testid="look" onClick={() => setLooking(true)}>
+        Look
+      </Button>
+      <DetailPanel open={looking} onClose={() => setLooking(false)} title="A record" description="Beside the page" labels={ui.detailPanel}>
+        <SelectInput data-testid="panel-select" aria-label="In the panel" value="b" onChange={() => {}} options={OPTIONS} />
+      </DetailPanel>
+      <PageHeader title="A page" level={2} back={{ href: "#back", label: "Back", renderLink: ({ href, ...rest }) => <a href={href} {...rest} /> }} />
       <MonthCalendar label="Month" month="2026-12" events={[]} today="2026-12-24" locale="ja-JP" onOpenEvent={() => {}} onAdd={() => {}} onShowDay={() => {}} labels={ui.calendar} />
     </main>
   )

@@ -8,7 +8,7 @@ import { DataTable, type DataTableColumn } from "@/components/data-table"
 import { ErrorPage } from "@/components/error-page"
 import { Meter } from "@/components/meter"
 import { PageHeader } from "@/components/page-header"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useI18n } from "@/i18n/use-i18n"
 
@@ -18,6 +18,7 @@ import { OrderProgress } from "./order-progress"
 import { RejectDialog } from "./reject-dialog"
 import type { PurchaseOrder } from "./types"
 import { useOrders } from "./use-orders"
+import { cn } from "@/lib/utils"
 
 export function OrderDetailPage() {
   const { code = "" } = useParams()
@@ -32,11 +33,13 @@ export function OrderDetailPage() {
       title={t("detail.notFound", { code })}
       description={ui.notFound.description}
     >
-      <Button asChild variant="outline">
-        <Link data-testid="order-not-found-back" to="/purchase-orders">
-          {t("detail.back")}
-        </Link>
-      </Button>
+      <Link
+        data-testid="order-not-found-back"
+        to="/purchase-orders"
+        className={cn(buttonVariants({ variant: "outline" }))}
+      >
+        {t("detail.back")}
+      </Link>
     </ErrorPage>
   )
 }
@@ -135,14 +138,13 @@ function OrderDetail({ order }: { order: PurchaseOrder }) {
         meta={<OrderBadge flag={flag} />}
         actions={
           <>
-            <Button asChild variant="ghost">
-              <Link
-                data-testid="order-supplier"
-                to={`/suppliers/${order.supplierCode}`}
-              >
-                {t("detail.supplier")}
-              </Link>
-            </Button>
+            <Link
+              data-testid="order-supplier"
+              to={`/suppliers/${order.supplierCode}`}
+              className={cn(buttonVariants({ variant: "ghost" }))}
+            >
+              {t("detail.supplier")}
+            </Link>
             {order.status === "pending" && (
               <>
                 <Button

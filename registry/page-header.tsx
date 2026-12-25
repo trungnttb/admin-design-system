@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import type { RenderLink } from "@/lib/link"
 import { testId, type TestIdProps } from "@/lib/test-id"
 import { cn } from "@/lib/utils"
@@ -29,20 +29,18 @@ export function PageHeader({ title, description, meta, leading, facts, actions, 
   const Title = `h${level}` as const
   return (
     <header data-testid={test} className={cn("flex flex-col items-start gap-3", className)}>
-      {back && (
-        <Button asChild variant="ghost" className="-ml-2.5">
-          {back.renderLink({
-            href: back.href,
-            "data-testid": testId(test, "back"),
-            children: (
-              <>
-                <ArrowLeft aria-hidden data-icon="inline-start" />
-                {back.label}
-              </>
-            ),
-          })}
-        </Button>
-      )}
+      {back &&
+        back.renderLink({
+          href: back.href,
+          "data-testid": testId(test, "back"),
+          className: cn(buttonVariants({ variant: "ghost" }), "-ml-2.5"),
+          children: (
+            <>
+              <ArrowLeft aria-hidden data-icon="inline-start" />
+              {back.label}
+            </>
+          ),
+        })}
       <div className="flex w-full flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="flex min-w-0 items-start gap-4">
           {leading}

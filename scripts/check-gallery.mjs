@@ -75,7 +75,7 @@ try {
   const built = (selector, side) => js(`Math.round(document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect().${side})`)
   const sizes = [
     ["sidebar", drawn(".ui-sidebar", "width"), await built("[data-slot=sidebar-container]", "width")],
-    ["button", drawn(".ui-button", "height"), await built("#feedback [data-slot=button][data-size=default]", "height")],
+    ["button", drawn(".ui-button", "height"), await built("#feedback [data-slot=button].h-8", "height")],
     ["share bar", drawn(".ui-share>div", "height"), await built("figure > div[aria-hidden]", "height")],
     ["kanban column", drawn(".ui-board section", "flex"), await built("[data-column]", "width")],
     ["tab", drawn(".ui-tabs a", "height"), await built("[data-slot=page-tabs] a", "height")],
@@ -88,7 +88,7 @@ try {
     return [id, Math.round(real.getBoundingClientRect().height), Math.round(other.getBoundingClientRect().height)]
   })`)
   check("a skeleton is as high as its component, so the page does not jump", jumps.length === 15 && jumps.every(([, a, b]) => Math.abs(a - b) <= 2), jumps)
-  check("controls have names", (await js(`[...document.querySelectorAll("button, a[href], input, [role=treeitem]")].filter((e) => !(e.getAttribute("aria-label") || e.innerText || e.labels?.[0]?.innerText || "").trim()).map((e) => e.outerHTML.slice(0, 90))`)).length === 0)
+  check("controls have names", (await js(`[...document.querySelectorAll("button, a[href], input, [role=treeitem]")].filter((e) => !e.ariaHidden && !(e.getAttribute("aria-label") || e.innerText || e.labels?.[0]?.innerText || "").trim()).map((e) => e.outerHTML.slice(0, 90))`)).length === 0)
   check("ids are unique", await js(`(() => { const ids = [...document.querySelectorAll("[id]")].map((e) => e.id); return new Set(ids).size === ids.length })()`))
 
   for (const mode of ["light", "dark"]) {
@@ -103,7 +103,7 @@ try {
     const found = await a11y(selector)
     check(`axe finds nothing in the open ${name}`, found.length === 0, found)
   }
-  const testids = await js(`[...document.querySelectorAll("#content button, #content a, #content input, #content textarea, #content [role=treeitem], [data-slot=sidebar] a, header button")].filter((e) => !e.dataset.testid && !e.matches("[data-slot=button], [type=search]")).map((e) => e.outerHTML.slice(0, 120))`)
+  const testids = await js(`[...document.querySelectorAll("#content button, #content a, #content input, #content textarea, #content [role=treeitem], [data-slot=sidebar] a, header button")].filter((e) => !e.dataset.testid && !e.ariaHidden && !e.matches("[data-slot=button], [type=search]")).map((e) => e.outerHTML.slice(0, 120))`)
   check("only the gallery's own buttons have no test id", testids.length === 0, testids)
 
   const part = (id) => `document.querySelector('[data-testid="${id}"]')`
@@ -114,7 +114,7 @@ try {
   const textOf = (id) => js(`${part(id)}?.innerText.trim()`)
   await press1("segmented-control-option-late")
   await press1("segmented-control-option-late")
-  check("a segmented control keeps its choice when it is pressed again", (await js(`${part("segmented-control-option-late")}.ariaChecked`)) === "true")
+  check("a segmented control keeps its choice when it is pressed again", (await js(`${part("segmented-control-option-late")}.ariaPressed`)) === "true")
   await press("ArrowLeft")
   check("the arrow keys move within a segmented control", (await js(`document.activeElement.dataset.testid`)) === "segmented-control-option-pending")
   await press1("period-stepper-previous")
@@ -232,7 +232,7 @@ try {
   check("required fields say so", await js(`document.querySelector("input[name=due]").ariaRequired === "true" && document.querySelector("input[name=note]").ariaRequired === "false"`))
 
   await click("Xem nhanh PO-1042")
-  check("the detail panel opens and leaves the page usable", await js(`!!document.querySelector("[data-slot=sheet-content]") && !document.querySelector("[data-slot=sheet-overlay]") && getComputedStyle(document.body).pointerEvents !== "none"`))
+  check("the detail panel opens and leaves the page usable", await js(`!!document.querySelector("[data-slot=sheet-content]") && !document.querySelector("[data-slot=sheet-overlay]")?.checkVisibility() && getComputedStyle(document.body).pointerEvents !== "none"`))
   await screenshot("detail-panel")
   await openPart("detail panel", "[data-testid=detail-panel]")
   const covered = () => js(`(() => { const panel = document.querySelector("[data-docked]").getBoundingClientRect(); return [...document.querySelectorAll("#content a, #content button, #content input, header button")].filter((e) => { const box = e.getBoundingClientRect(); return !e.closest("[data-docked]") && box.width > 1 && !e.closest("[data-slot=table-container], section[aria-label]") && box.right > panel.left + 1 && box.bottom > 0 && box.top < innerHeight }).map((e) => e.ariaLabel || e.innerText) })()`)

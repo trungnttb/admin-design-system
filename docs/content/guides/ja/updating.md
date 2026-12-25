@@ -29,6 +29,10 @@ npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/ai.json 
 
 6. 変更履歴の「Removed files」にあるファイルを削除します。コマンドはファイルを追加、上書きするだけで、削除はしません。
 
+## 0.1から0.2へ
+
+0.1はRadix、0.2はBase UIを使っています。`components.json`の変更、`components/ui`のファイルの再インストール、プロジェクト側のコードの一部修正が必要です。手順は[変更履歴](/docs/changelog)に順番どおりに載せています。専用のブランチで作業することをおすすめします。
+
 ## 以前のバージョンをインストールする
 
 リリースごとにタグがあります。リポジトリをプロジェクトと同じ階層にクローンし、使いたいバージョンのタグに切り替えます。

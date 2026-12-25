@@ -27,7 +27,7 @@ const vi = {
   home: {
     title: "Component React cho cả một dashboard, kèm tài\u00a0liệu viết riêng cho\u00a0AI",
     summary: (count: number) => `${count} nhóm component: khung trang, bảng, biểu đồ, form, lịch, chat. Lệnh cài chép mã nguồn vào dự án, nên bạn và AI đọc được code của từng component ngay trong đó. Miễn phí theo giấy phép MIT.`,
-    stack: "React 19, Tailwind CSS v4, shadcn/ui trên Radix, TypeScript",
+    stack: "React 19, Tailwind CSS v4, shadcn/ui trên Base UI, TypeScript",
     install: "Cài đặt",
     components: "Xem component",
     withAi: "Dùng với AI",
@@ -148,7 +148,7 @@ const en: DocsText = {
   home: {
     title: "React components for a whole dashboard, with documentation written for\u00a0AI",
     summary: (count) => `${count} groups of components: page frame, tables, charts, forms, calendars, chat. The install command copies the source into your project, so you and your AI can read the code of each component right there. Free under the MIT licence.`,
-    stack: "React 19, Tailwind CSS v4, shadcn/ui on Radix, TypeScript",
+    stack: "React 19, Tailwind CSS v4, shadcn/ui on Base UI, TypeScript",
     install: "Installation",
     components: "Browse components",
     withAi: "Use it with AI",
@@ -267,7 +267,7 @@ const ja: DocsText = {
   home: {
     title: "ダッシュボード全体を作れるReactコンポーネント。AI向けドキュメント付き",
     summary: (count) => `ページの枠組み、表、グラフ、フォーム、カレンダー、チャットなど${count}種類のコンポーネント。インストールコマンドがソースをプロジェクトにコピーするので、各コンポーネントのコードを開発者もAIもその場で読めます。MITライセンスで無料です。`,
-    stack: "React 19、Tailwind CSS v4、shadcn/ui（Radix）、TypeScript",
+    stack: "React 19、Tailwind CSS v4、shadcn/ui（Base UI）、TypeScript",
     install: "インストール",
     components: "コンポーネントを見る",
     withAi: "AIと使う",

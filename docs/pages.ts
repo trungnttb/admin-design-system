@@ -8,7 +8,7 @@ export const guidePath = ({ slug }: GuidePage) => `/docs/${slug}`
 export const componentPath = ({ id }: ComponentPage) => `/components/${id}`
 
 /** Starts a project that the components can be added to. */
-export const INIT = "npx shadcn@latest init -t vite -b radix"
+export const INIT = "npx shadcn@latest init -t vite -b base"
 
 /** Installs from the site that shows it, so on this computer it adds what is being worked on. */
 export const addCommand = (id: string) => `npx shadcn@latest add ${location.origin}${BASE}/r/${id}.json --overwrite`

@@ -2,10 +2,11 @@ import type { ComponentProps } from "react"
 import { Link } from "react-router"
 
 import { ErrorPage } from "@/components/error-page"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 
 import { useApp, useText } from "@/app/context"
 import { shellText } from "@/app/shell-text"
+import { cn } from "@/lib/utils"
 
 type Kind = ComponentProps<typeof ErrorPage>["kind"]
 
@@ -15,11 +16,13 @@ export function ShellErrorPage({ kind }: { kind: Kind }) {
   const t = useText(shellText)
   return (
     <ErrorPage kind={kind} {...ui[kind]}>
-      <Button asChild variant="outline">
-        <Link data-testid="error-home" to="/">
-          {t.home}
-        </Link>
-      </Button>
+      <Link
+        data-testid="error-home"
+        to="/"
+        className={cn(buttonVariants({ variant: "outline" }))}
+      >
+        {t.home}
+      </Link>
       {kind === "failed" && (
         <Button
           data-testid="error-retry"
@@ -45,11 +48,13 @@ export function FullErrorPage({ kind }: { kind: "signedOut" | "maintenance" }) {
       <title>{`${ui[kind].title} · ${t.app}`}</title>
       <ErrorPage kind={kind} {...ui[kind]}>
         {kind === "signedOut" ? (
-          <Button asChild>
-            <Link data-testid="error-sign-in" to="/sign-in">
-              {t.signIn}
-            </Link>
-          </Button>
+          <Link
+            data-testid="error-sign-in"
+            to="/sign-in"
+            className={cn(buttonVariants())}
+          >
+            {t.signIn}
+          </Link>
         ) : (
           <Button
             data-testid="error-retry"
@@ -58,11 +63,13 @@ export function FullErrorPage({ kind }: { kind: "signedOut" | "maintenance" }) {
             {ui.retry}
           </Button>
         )}
-        <Button asChild variant="outline">
-          <Link data-testid="error-home" to="/">
-            {t.home}
-          </Link>
-        </Button>
+        <Link
+          data-testid="error-home"
+          to="/"
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          {t.home}
+        </Link>
       </ErrorPage>
     </main>
   )

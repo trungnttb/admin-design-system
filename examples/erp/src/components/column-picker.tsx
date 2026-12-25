@@ -17,11 +17,9 @@ export interface ColumnPickerProps extends TestIdProps {
 export function ColumnPicker({ columns, hidden, onChange, labels, className, "data-testid": test = "column-picker" }: ColumnPickerProps) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" data-testid={test} className={className}>
-          <Columns3 aria-hidden data-icon="inline-start" />
-          {labels.columns}
-        </Button>
+      <DropdownMenuTrigger render={<Button type="button" variant="outline" data-testid={test} className={className} />}>
+        <Columns3 aria-hidden data-icon="inline-start" />
+        {labels.columns}
       </DropdownMenuTrigger>
       <DropdownMenuContent data-testid={testId(test, "menu")} align="end" className="w-auto min-w-48">
         {columns
@@ -32,7 +30,7 @@ export function ColumnPicker({ columns, hidden, onChange, labels, className, "da
               data-testid={testId(test, "option", column.id)}
               checked={!hidden.has(column.id)}
               // Stays open, because people change several at once.
-              onSelect={(event) => event.preventDefault()}
+              closeOnClick={false}
               onCheckedChange={(on) => {
                 const next = new Set(hidden)
                 if (on) next.delete(column.id)

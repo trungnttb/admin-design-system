@@ -149,27 +149,29 @@ export function UsersPage() {
             <Eye aria-hidden />
           </Button>
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                data-testid={`users-actions-${user.id}`}
-                variant="ghost"
-                size="icon-sm"
-                aria-label={t.actionsFor(user.name)}
-              >
-                <Ellipsis aria-hidden />
-              </Button>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  data-testid={`users-actions-${user.id}`}
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={t.actionsFor(user.name)}
+                />
+              }
+            >
+              <Ellipsis aria-hidden />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-auto min-w-44">
               <DropdownMenuItem
                 data-testid={`users-edit-${user.id}`}
-                onSelect={() => setForm({ open: true, id: user.id })}
+                onClick={() => setForm({ open: true, id: user.id })}
               >
                 <Pencil aria-hidden />
                 {t.edit}
               </DropdownMenuItem>
               <DropdownMenuItem
                 data-testid={`users-toggle-lock-${user.id}`}
-                onSelect={() => toggleLock(user)}
+                onClick={() => toggleLock(user)}
               >
                 {user.status === "locked" ? (
                   <LockOpen aria-hidden />

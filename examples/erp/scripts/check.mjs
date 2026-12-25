@@ -23,7 +23,7 @@ if (!part) {
   process.exit(codes.some(Boolean) ? 1 : 0)
 }
 
-const { send, js, sleep, size, click, press, type, check, PROBE, a11y, offCentre, consoleProblems, finish, url } = await openApp("examples/erp")
+const { send, js, sleep, size, click, press, type, check, PROBE, a11y, until, offCentre, consoleProblems, finish, url } = await openApp("examples/erp")
 const go = async (p) => {
   await send("Page.navigate", { url: url + p })
   for (let i = 0; i < 60; i++) {
@@ -126,11 +126,12 @@ if (part === "flows") {
   ]) {
     await go("board")
     await send("Input.dispatchKeyEvent", { type: "keyDown", key: "k", code: "KeyK", windowsVirtualKeyCode: 75, modifiers: 2 })
-    await sleep(300)
+    await until(`document.activeElement.role === "combobox"`)
     await type(word)
-    await sleep(250)
+    await until(`document.activeElement.value === "${word}" && !!document.querySelector("[cmdk-item][aria-selected=true]")`)
+    await sleep(100)
     await press("Enter")
-    await sleep(500)
+    await until(`location.pathname.startsWith("${path}") && !!document.querySelector("nav[aria-label='Đường dẫn'] a")`)
     check(`search "${word}" opens ${path}`, (await js("location.pathname")).startsWith(path), await js("location.pathname"))
   }
   check("breadcrumb leads back", await js(`!!document.querySelector("nav[aria-label='Đường dẫn'] a[href='/suppliers']")`))
@@ -186,7 +187,7 @@ if (part === "flows") {
     ).then((all) => all.filter((id) => !REPEATED.test(id)))
     if (ids.length) found.twice.push([p, ids])
     const bare = await js(
-      `[...document.querySelectorAll("button, a[href], input:not([type=hidden]), textarea, [role=combobox], [role=radio], [role=switch]")].filter((e) => e.checkVisibility() && !e.dataset.testid && !e.closest("[aria-hidden=true], [data-sonner-toaster]")).map((e) => e.outerHTML.slice(0, 160))`
+      `[...document.querySelectorAll("button, a[href], input:not([type=hidden]), textarea, [role=combobox], [aria-pressed], [role=switch]")].filter((e) => e.checkVisibility() && !e.dataset.testid && !e.closest("[aria-hidden=true], [data-sonner-toaster]")).map((e) => e.outerHTML.slice(0, 160))`
     )
     if (bare.length) found.nameless.push([p, bare.length, bare[0]])
     await size(400)
@@ -219,7 +220,7 @@ if (part === "flows") {
 
   // On a slow line the frame stays, with a skeleton where the page will be.
   const seen = async (expression) => {
-    for (let tries = 0; tries < 150; tries++) {
+    for (let tries = 0; tries < 400; tries++) {
       if (await js(expression)) return true
       await sleep(40)
     }
@@ -247,10 +248,10 @@ if (part === "flows") {
   await tap("shifts-week-today")
   check("and there is a way back to this week", (await search()) === "" && (await says("shifts-week")) === week, await search())
   await js(`${at("shifts")}.querySelector("tbody button").click(); 1`)
-  await sleep(400)
+  await until(`!!document.querySelector("[role=dialog]")`)
   const barriers = await a11y()
   check("axe finds nothing with a shift open", barriers.length === 0, barriers)
-  await js(`document.querySelector("[data-testid^=attendance-choice-] [role=radio]").click(); 1`)
+  await js(`document.querySelector("[data-testid^=attendance-choice-] [aria-pressed]").click(); 1`)
   await sleep(150)
   check("attendance counts who has been checked", (await body()).includes("Đã điểm danh 1/4 người"))
   await go("shifts?week=nonsense")

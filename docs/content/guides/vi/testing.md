@@ -34,7 +34,15 @@ await expect(page.getByTestId("toast-success")).toBeVisible()
 await expect(page.getByTestId("orders-row-PO-1042")).toHaveCount(0)
 ```
 
-Ngày trong lịch của `DateInput` và `DateRangePicker` không có `data-testid`, hãy tìm bằng `[data-day="2026-12-22"] button`. Muốn biết một mục đang được chọn, đang mở hay đang lỗi thì đọc thuộc tính ARIA như `aria-checked`, `aria-expanded`, `aria-invalid`.
+Ngày trong lịch của `DateInput` và `DateRangePicker` không có `data-testid`, hãy tìm bằng `[data-day="2026-12-22"] button`.
+
+Trong test, kiểm tra trạng thái qua thuộc tính ARIA:
+
+- `aria-checked`: checkbox, switch và mục trong danh sách.
+- `aria-pressed`: lựa chọn trong `SegmentedControl`.
+- `aria-expanded`: đang mở. `aria-invalid`: đang lỗi.
+
+Select đã đóng có thể vẫn giữ danh sách trong DOM nhưng ẩn đi. Hãy dùng `not.toBeVisible()`, đừng dùng `toHaveCount(0)`.
 
 ## Accessibility
 

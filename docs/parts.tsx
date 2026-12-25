@@ -2,7 +2,7 @@ import { Check, Copy, ExternalLink, FileText } from "lucide-react"
 import { Fragment, lazy, Suspense, useEffect, useState, type ReactNode } from "react"
 
 import { LoadingState } from "@/components/page-states"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { notify } from "@/lib/notify"
 import { cn } from "@/lib/utils"
@@ -86,12 +86,10 @@ export function CopyForAi({ address }: { address: string }) {
         <Copy aria-hidden data-icon="inline-start" />
         {t.copyForAi}
       </Button>
-      <Button variant="ghost" asChild>
-        <a href={BASE + address} target="_blank" rel="noreferrer">
-          <FileText aria-hidden data-icon="inline-start" />
-          {t.openMarkdown}
-        </a>
-      </Button>
+      <a href={BASE + address} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "ghost" }))}>
+        <FileText aria-hidden data-icon="inline-start" />
+        {t.openMarkdown}
+      </a>
     </div>
   )
 }
@@ -151,11 +149,9 @@ export function Example({ file, title, framed, small, main }: { file: string; ti
       <div className="flex min-h-11 items-center gap-3 border-b bg-background pr-2 pl-4">
         <h2 className="mr-auto min-w-0 truncate text-sm font-medium">{title}</h2>
         {framed && (
-          <Button variant="ghost" size="icon-sm" asChild>
-            <a href={`${BASE}/preview/${file}`} target="_blank" rel="noreferrer" aria-label={t.openPreview} title={t.openPreview}>
-              <ExternalLink aria-hidden />
-            </a>
-          </Button>
+          <a href={`${BASE}/preview/${file}`} target="_blank" rel="noreferrer" aria-label={t.openPreview} title={t.openPreview} className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}>
+            <ExternalLink aria-hidden />
+          </a>
         )}
         <TabsList variant="line" className="h-11! gap-3 p-0">
           {(["preview", "code"] as const).map((view) => (

@@ -123,7 +123,7 @@ export function AppShell({
                 return (
                   <Fragment key={href ?? label}>
                     <BreadcrumbItem className={cn("truncate", !last && "max-sm:hidden")}>
-                      {last ? <BreadcrumbPage>{label}</BreadcrumbPage> : href ? <BreadcrumbLink asChild>{props.renderLink({ href, children: label, "data-testid": testId(test, "breadcrumb", index) })}</BreadcrumbLink> : label}
+                      {last ? <BreadcrumbPage>{label}</BreadcrumbPage> : href ? <BreadcrumbLink render={props.renderLink({ href, children: label, "data-testid": testId(test, "breadcrumb", index) })} /> : label}
                     </BreadcrumbItem>
                     {!last && <BreadcrumbSeparator className="max-sm:hidden" />}
                   </Fragment>
@@ -139,9 +139,9 @@ export function AppShell({
   )
 }
 
-/** A component, so that the button around it can add its own props. */
-function ShellLink({ renderLink, ...props }: RenderLinkProps & Pick<AppShellProps, "renderLink">) {
-  return renderLink(props)
+/** A component, so that the button around it can add its own props, its children among them. */
+function ShellLink({ renderLink, children, ...props }: Omit<RenderLinkProps, "children"> & Partial<Pick<RenderLinkProps, "children">> & Pick<AppShellProps, "renderLink">) {
+  return renderLink({ ...props, children })
 }
 
 function ShellSidebar({
@@ -192,8 +192,9 @@ function ShellSidebar({
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild size="lg">
-              {renderLink({
+            <SidebarMenuButton
+              size="lg"
+              render={renderLink({
                 href: brand.href,
                 "data-testid": testId(test, "brand"),
                 children: (
@@ -208,7 +209,7 @@ function ShellSidebar({
                   </>
                 ),
               })}
-            </SidebarMenuButton>
+            />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
@@ -242,38 +243,43 @@ function ShellSidebar({
               <SidebarMenu>
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.href} data-submenu={item.submenu}>
-                    <SidebarMenuButton asChild isActive={item.active} tooltip={item.label}>
-                      <ShellLink
-                        renderLink={renderLink}
-                        href={item.href}
-                        data-testid={testId(test, item.items ? "nav-group" : "nav", item.href)}
-                        aria-current={item.active ? "page" : undefined}
-                        onClick={() => {
-                          if (!item.submenu) return setOpenMobile(false)
-                          // On a phone the sidebar stays open, to show the menu that was asked for.
-                          refocus.current = item.submenu
-                          setLeft(null)
-                        }}
-                      >
-                        <item.icon aria-hidden />
-                        <span>{item.label}</span>
-                        {item.submenu && <ChevronRight aria-hidden className="ml-auto group-data-[collapsible=icon]:hidden" />}
-                      </ShellLink>
+                    <SidebarMenuButton
+                      isActive={item.active}
+                      tooltip={item.label}
+                      render={
+                        <ShellLink
+                          renderLink={renderLink}
+                          href={item.href}
+                          data-testid={testId(test, item.items ? "nav-group" : "nav", item.href)}
+                          aria-current={item.active ? "page" : undefined}
+                          onClick={() => {
+                            if (!item.submenu) return setOpenMobile(false)
+                            // On a phone the sidebar stays open, to show the menu that was asked for.
+                            refocus.current = item.submenu
+                            setLeft(null)
+                          }}
+                        />
+                      }
+                    >
+                      <item.icon aria-hidden />
+                      <span>{item.label}</span>
+                      {item.submenu && <ChevronRight aria-hidden className="ml-auto group-data-[collapsible=icon]:hidden" />}
                     </SidebarMenuButton>
                     {item.badge != null && <SidebarMenuBadge data-testid={testId(test, "nav-badge", item.href)}>{item.badge}</SidebarMenuBadge>}
                     {item.items && (item.active || item.items.some((child) => child.active)) && (
                       <SidebarMenuSub>
                         {item.items.map((child) => (
                           <SidebarMenuSubItem key={child.href}>
-                            <SidebarMenuSubButton asChild isActive={child.active}>
-                              {renderLink({
+                            <SidebarMenuSubButton
+                              isActive={child.active}
+                              render={renderLink({
                                 href: child.href,
                                 "data-testid": testId(test, "nav", child.href),
                                 "aria-current": child.active ? "page" : undefined,
                                 onClick: () => setOpenMobile(false),
                                 children: <span>{child.label}</span>,
                               })}
-                            </SidebarMenuSubButton>
+                            />
                           </SidebarMenuSubItem>
                         ))}
                       </SidebarMenuSub>
@@ -289,11 +295,9 @@ function ShellSidebar({
         <SidebarFooter>
           {userMenu ? (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <SidebarMenuButton size="lg" data-testid={testId(test, "user")}>
-                  {person}
-                  <ChevronsUpDown aria-hidden className="ml-auto" />
-                </SidebarMenuButton>
+              <DropdownMenuTrigger render={<SidebarMenuButton size="lg" data-testid={testId(test, "user")} />}>
+                {person}
+                <ChevronsUpDown aria-hidden className="ml-auto" />
               </DropdownMenuTrigger>
               <DropdownMenuContent data-testid={testId(test, "user-menu")} side="top" align="start" className="min-w-56">
                 {userMenu}

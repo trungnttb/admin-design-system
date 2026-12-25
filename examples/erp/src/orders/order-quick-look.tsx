@@ -1,7 +1,7 @@
 import { Link } from "react-router"
 
 import { DetailList, DetailPanel } from "@/components/detail-panel"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { useI18n } from "@/i18n/use-i18n"
 
 import { flagOf } from "./logic"
@@ -9,6 +9,7 @@ import { OrderBadge } from "./order-badge"
 import { OrderProgress } from "./order-progress"
 import type { PurchaseOrder } from "./types"
 import { useOrders } from "./use-orders"
+import { cn } from "@/lib/utils"
 
 interface Props {
   order: PurchaseOrder | undefined
@@ -33,14 +34,13 @@ export function OrderQuickLook({ order, onClose, onReject }: Props) {
       footer={
         order && (
           <>
-            <Button asChild variant="ghost" className="mr-auto">
-              <Link
-                data-testid="order-quick-look-full"
-                to={`/purchase-orders/${order.code}`}
-              >
-                {t("quick.full")}
-              </Link>
-            </Button>
+            <Link
+              data-testid="order-quick-look-full"
+              to={`/purchase-orders/${order.code}`}
+              className={cn(buttonVariants({ variant: "ghost" }), "mr-auto")}
+            >
+              {t("quick.full")}
+            </Link>
             {order.status === "pending" && (
               <>
                 <Button

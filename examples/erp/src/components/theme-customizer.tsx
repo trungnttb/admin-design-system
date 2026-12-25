@@ -43,20 +43,19 @@ export function ThemeCustomizer({ labels, hide = [], "data-testid": test = "them
     hide.includes(name) ? null : (
       <Field key={name} id={`${id}-${name}`} label={labels.groups[name]}>
         <ToggleGroup
-          type="single"
           variant="outline"
           spacing={0}
           className="w-full"
           aria-labelledby={`${id}-${name}`}
-          value={appearance[name]}
-          onValueChange={(value) => value && setOption(name, value as Appearance[SegmentKey])}
+          value={[appearance[name]]}
+          onValueChange={([value]) => value && setOption(name, value as Appearance[SegmentKey])}
         >
           {APPEARANCE_OPTIONS[name].map((option) => (
             <ToggleGroupItem
               key={option}
               value={option}
               data-testid={testId(test, name, option)}
-              className="min-w-0 flex-1 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+              className="min-w-0 flex-1 data-pressed:bg-primary data-pressed:text-primary-foreground"
             >
               {(labels.options[name] as Record<string, string>)[option]}
             </ToggleGroupItem>
@@ -67,20 +66,16 @@ export function ThemeCustomizer({ labels, hide = [], "data-testid": test = "them
 
   return (
     // Beside the page where there is room, so each change can be judged on it.
-    <Sheet modal={!docked}>
-      <SheetTrigger asChild>
-        <Button type="button" variant="outline" size="icon" data-testid={test} aria-label={labels.title} title={labels.title}>
-          <Palette aria-hidden />
-        </Button>
+    <Sheet modal={!docked} disablePointerDismissal={docked}>
+      <SheetTrigger render={<Button type="button" variant="outline" size="icon" data-testid={test} aria-label={labels.title} title={labels.title} />}>
+        <Palette aria-hidden />
       </SheetTrigger>
-      <SheetContent showCloseButton={false} data-docked="narrow" data-testid={testId(test, "panel")} className="gap-0" onInteractOutside={(event) => docked && event.preventDefault()}>
+      <SheetContent showCloseButton={false} data-docked="narrow" data-testid={testId(test, "panel")} className="gap-0">
         <SheetHeader className="pr-12">
           <SheetTitle>{labels.title}</SheetTitle>
           <SheetDescription>{labels.description}</SheetDescription>
-          <SheetClose asChild>
-            <Button type="button" variant="ghost" size="icon-sm" className="absolute top-3 right-3" data-testid={testId(test, "close")} aria-label={labels.close}>
-              <X aria-hidden />
-            </Button>
+          <SheetClose render={<Button type="button" variant="ghost" size="icon-sm" className="absolute top-3 right-3" data-testid={testId(test, "close")} aria-label={labels.close} />}>
+            <X aria-hidden />
           </SheetClose>
         </SheetHeader>
         <div className="grid flex-1 content-start gap-5 overflow-y-auto px-4 pb-4">
@@ -119,7 +114,7 @@ export function ThemeCustomizer({ labels, hide = [], "data-testid": test = "them
           {appearance.style === "macos" ? (["glass", "motion"] as const).map(segment) : segment("ground")}
           {!hide.includes("font") && (
             <Field id={`${id}-font`} label={labels.groups.font}>
-              <Select value={appearance.font} onValueChange={(value) => setOption("font", value as Appearance["font"])}>
+              <Select items={FONT_NAMES} value={appearance.font} onValueChange={(value) => value && setOption("font", value)}>
                 <SelectTrigger data-testid={testId(test, "font")} aria-labelledby={`${id}-font`} className="w-full">
                   <SelectValue />
                 </SelectTrigger>

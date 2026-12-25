@@ -1,9 +1,9 @@
 ## 必要なもの
 
-React 19、Tailwind CSS v4、Radix版のshadcn/uiが必要です。新しいプロジェクトでは、次のコマンドを実行します。
+React 19、Tailwind CSS v4、Base UI版のshadcn/uiが必要です。Radix版のshadcn/uiを使っているプロジェクトは、先にBase UI版へ移行してください（[アップデート](/docs/updating)を参照）。新しいプロジェクトでは、次のコマンドを実行します。
 
 ```bash
-npx shadcn@latest init -t vite -b radix
+npx shadcn@latest init -t vite -b base
 ```
 
 ## starterをインストールする

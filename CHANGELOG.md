@@ -5,12 +5,53 @@ A change that makes a project edit its own code raises the middle number until 1
 
 ## Unreleased
 
-Nobody has to edit anything.
+**Projects have to edit code.** The components are now built on [Base UI](https://base-ui.com) instead of Radix, as new shadcn projects are. Looks, props, labels and `data-testid`s of the components are as before, apart from what is listed here. A project that wants to stay on Radix stays on 0.1.0.
 
-- **New: `SelectionBar`**, installed with `data-table`. The actions for selected rows, in the table's toolbar. It keeps its place without a selection, so the table never moves.
-- **New: `CopyButton`** (`copy-button`). The icon turns into a tick for two seconds.
+### How to update
+
+1. Start a branch from a clean working tree.
+2. Run `npm install @base-ui/react`: shadcn does not add it to a project that exists. In `components.json` set `"style": "base-nova"`.
+3. Install the starter and the other items the project has, with `--overwrite`.
+4. Replace the rest of shadcn's files too. They cannot be mixed: `npx shadcn@latest add $(ls src/components/ui | sed 's/\.tsx$//') --overwrite`. If the project edited any of them, make those edits again.
+5. Change the project's own code by the table below.
+6. `npm uninstall radix-ui`, unless the project's own code uses it. `cmdk` still brings a few Radix packages of its own.
+7. Run the type check and the tests. Then **open every menu once**: the lines marked with * compile and fail only when used.
+
+| Before | Now |
+| --- | --- |
+| `<Button asChild><Link …>` | `<Link className={cn(buttonVariants({ variant }))} …>`. A link inside `Button` would be announced as a button |
+| `<DialogTrigger asChild><Button>Open</Button>` | `<DialogTrigger render={<Button />}>Open` |
+| `<DropdownMenuItem onSelect>` * | `onClick` |
+| `DropdownMenuLabel` anywhere * | inside a `DropdownMenuGroup`, or the page goes blank when the menu opens |
+| `DropdownMenuCheckboxItem`, `RadioItem` closed the menu * | they leave it open; `closeOnClick` closes it |
+| `<Select>` found the label by itself * | `<Select items={…}>`, or it shows the value. `onValueChange` can give `null` |
+| `<ToggleGroup type="single" value="a">` | `<ToggleGroup value={["a"]}>`, and `onValueChange` gives an array |
+| `onOpenAutoFocus`, `onCloseAutoFocus` | `initialFocus`, `finalFocus` |
+| `onEscapeKeyDown`, `onInteractOutside` | `onOpenChange(open, details)` with `details.reason` and `details.cancel()`; `disablePointerDismissal` |
+| `data-[state=open]:`, `data-[state=checked]:`, `data-[state=active]:` * | `data-open:`, `data-checked:`, `data-active:` |
+| `--radix-popover-trigger-width` * | `--anchor-width` |
+| `renderLink={({ href, children }) => …}` * | pass the rest on, `({ href, ...rest }) => <Link to={href} {...rest} />`: the back link of `PageHeader` gets its look through `className` |
+| `onBlur={(event) => …}` on `ComboboxInput`, `MultiComboboxInput` | `onBlur={() => …}`: the focus may leave from the list |
+
+### What tests may notice
+
+- Every `data-testid` is still there.
+- `SegmentedControl` is a group of buttons: read `aria-pressed`, not `aria-checked` or `role="radio"`.
+- `data-state` is gone from shadcn's parts, such as switches and tabs. Read the ARIA attributes, or `data-open`, `data-checked`, `data-active`.
+- A closed select keeps its list on the page, hidden: expect it not to be visible, not to be gone.
+- `Button` has no `data-variant` or `data-size` any more.
+
+### New
+
+- **`SelectionBar`**, installed with `data-table`. The actions for selected rows, in the table's toolbar. It keeps its place without a selection, so the table never moves.
+- **`CopyButton`** (`copy-button`). The icon turns into a tick for two seconds.
 - **`DataTable` takes `changed`**: the rows that were just added or changed light up once and fade. Off with reduced motion.
+- **A guide on Base UI**, also in the skill for AI, which otherwise writes Radix from memory.
 - New labels: `selectionBar` and `copyButton`.
+
+### Removed files
+
+None.
 
 ## 0.1.0 (2026-12-24)
 

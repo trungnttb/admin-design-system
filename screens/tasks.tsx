@@ -189,15 +189,13 @@ export function TasksPage() {
       align: "right",
       cell: (task) => (
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label={t.actionsFor(task.title)}>
-              <Ellipsis aria-hidden />
-            </Button>
+          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={t.actionsFor(task.title)} />}>
+            <Ellipsis aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-auto min-w-44">
             {task.state !== "done" && (
               <DropdownMenuItem
-                onSelect={() => {
+                onClick={() => {
                   form.change(task.id, { state: "done" })
                   notify.success(t.finishedOne(task.title), { label: t.undo, onClick: () => form.change(task.id, { state: task.state }) })
                 }}
@@ -206,11 +204,11 @@ export function TasksPage() {
                 {t.finish}
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem onSelect={() => form.edit(task.id)}>
+            <DropdownMenuItem onClick={() => form.edit(task.id)}>
               <Pencil aria-hidden />
               {t.edit}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => form.remove(task)}>
+            <DropdownMenuItem onClick={() => form.remove(task)}>
               <Trash2 aria-hidden />
               {t.remove}
             </DropdownMenuItem>

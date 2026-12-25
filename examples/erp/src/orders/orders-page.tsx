@@ -9,7 +9,7 @@ import { PageHeader } from "@/components/page-header"
 import { EmptyState } from "@/components/page-states"
 import { SegmentedControl } from "@/components/segmented-control"
 import { SelectionBar } from "@/components/selection-bar"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import {
   Select,
@@ -37,6 +37,7 @@ import { OrderQuickLook } from "./order-quick-look"
 import { RejectDialog } from "./reject-dialog"
 import { DEPARTMENTS, type PurchaseOrder } from "./types"
 import { useOrders } from "./use-orders"
+import { cn } from "@/lib/utils"
 
 /** Vietnamese collation, so Đ sorts after D instead of after Z. ISO dates and codes sort correctly as text too. */
 const byText =
@@ -265,12 +266,14 @@ export function OrdersPage() {
           count: orders.filter((order) => order.status === "pending").length,
         })}
         actions={
-          <Button asChild>
-            <Link data-testid="order-add" to="/purchase-orders/new">
-              <Plus aria-hidden data-icon="inline-start" />
-              {t("new.create")}
-            </Link>
-          </Button>
+          <Link
+            data-testid="order-add"
+            to="/purchase-orders/new"
+            className={cn(buttonVariants())}
+          >
+            <Plus aria-hidden data-icon="inline-start" />
+            {t("new.create")}
+          </Link>
         }
       />
 

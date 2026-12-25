@@ -34,7 +34,7 @@ await expect(page.getByTestId("toast-success")).toBeVisible()
 await expect(page.getByTestId("orders-row-PO-1042")).toHaveCount(0)
 ```
 
-`DateInput`と`DateRangePicker`のカレンダーの日付にはテスト用のidがないので、`[data-day="2026-12-22"] button`で探します。選択中か、開いているか、エラーかは、`aria-checked`、`aria-expanded`、`aria-invalid`などのARIA属性で確認できます。
+`DateInput`と`DateRangePicker`のカレンダーの日付にはテスト用のidがないので、`[data-day="2026-12-22"] button`で探します。選択中か、開いているか、エラーかは、ARIA属性で確認できます。チェックボックス、スイッチ、リストの項目は`aria-checked`、`SegmentedControl`の選択肢は`aria-pressed`、そのほかに`aria-expanded`と`aria-invalid`があります。セレクトは閉じた後もリストが非表示のままDOMに残ることがあるため、要素が存在しないことではなく、表示されていないことを確認してください。
 
 ## アクセシビリティ
 

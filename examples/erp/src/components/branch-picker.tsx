@@ -39,12 +39,10 @@ export function BranchPicker({ branches, value, onChange, labels, className, "da
         setQuery("")
       }}
     >
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outline" data-testid={test} aria-label={`${labels.name}: ${current?.name ?? ""}`} title={labels.name} className={cn("max-md:size-8 max-md:px-0 md:max-w-56", className)}>
-          <Building2 aria-hidden data-icon="inline-start" />
-          <span className="truncate max-md:hidden">{current?.name}</span>
-          <ChevronsUpDown aria-hidden data-icon="inline-end" className="opacity-50 max-md:hidden" />
-        </Button>
+      <PopoverTrigger render={<Button type="button" variant="outline" data-testid={test} aria-label={`${labels.name}: ${current?.name ?? ""}`} title={labels.name} className={cn("max-md:size-8 max-md:px-0 md:max-w-56", className)} />}>
+        <Building2 aria-hidden data-icon="inline-start" />
+        <span className="truncate max-md:hidden">{current?.name}</span>
+        <ChevronsUpDown aria-hidden data-icon="inline-end" className="opacity-50 max-md:hidden" />
       </PopoverTrigger>
       <PopoverContent data-testid={testId(test, "menu")} align="end" aria-label={labels.name} className="w-72 p-0">
         <Command shouldFilter={false} defaultValue={value}>

@@ -29,6 +29,10 @@ npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/ai.json 
 
 6. Xóa các file mà changelog liệt kê ở mục “Removed files”. Lệnh cài chỉ thêm và ghi đè file, không bao giờ xóa file nào.
 
+## Từ 0.1 lên 0.2
+
+Bản 0.2 dùng Base UI, còn 0.1 dùng Radix. Dự án phải sửa `components.json`, cài lại các file trong `components/ui` và sửa một phần code của mình. Các bước theo thứ tự nằm trong [Changelog](/docs/changelog). Nên làm trên một nhánh riêng.
+
 ## Cài một bản cũ hơn
 
 Mỗi bản phát hành có một tag. Clone repo về cạnh thư mục dự án rồi checkout tag của bản cần dùng:

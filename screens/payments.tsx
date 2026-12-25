@@ -123,7 +123,7 @@ export function PaymentsPage() {
             title={t.volume}
             description={measure === "amount" ? t.millions : t.counted}
             action={
-              <ToggleGroup type="single" variant="outline" spacing={0} aria-label={t.measure} value={measure} onValueChange={(value) => value && setMeasure(value as typeof measure)}>
+              <ToggleGroup variant="outline" spacing={0} aria-label={t.measure} value={[measure]} onValueChange={([value]) => value && setMeasure(value as typeof measure)}>
                 {(["amount", "count"] as const).map((name) => (
                   <ToggleGroupItem key={name} value={name}>
                     {t.measures[name]}

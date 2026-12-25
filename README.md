@@ -29,7 +29,7 @@ them. It is a shadcn registry: a project installs the files and owns its copy.
 | Figures | `stat-card`, `charts`, `heatmap`, `meter`, `live-status` |
 | Telling people | `notification-center`, `callout` |
 
-Needs React 19, Tailwind CSS v4 and shadcn/ui on Radix (`npx shadcn@latest init -t vite -b radix`).
+Needs React 19, Tailwind CSS v4 and shadcn/ui on Base UI (`npx shadcn@latest init -t vite -b base`).
 
 **Not supported yet:** right-to-left languages, searchable lists of thousands (they hold every choice in memory), and the Next.js App Router, where nobody
 has tried it. The components do render on a server.

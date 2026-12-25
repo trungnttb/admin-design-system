@@ -2,7 +2,7 @@ import { ImagePlus } from "lucide-react"
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react"
 
 import { Thumbnail } from "@/components/media-card"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { checkFile } from "@/lib/file-rules"
 import { testId, type TestIdProps } from "@/lib/test-id"
@@ -107,9 +107,7 @@ export function ImageUpload({ value, onChange, upload, accept = [".jpg", ".jpeg"
               event.target.value = ""
             }}
           />
-          <Button asChild variant="outline" className="cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:pointer-events-none peer-disabled:opacity-50">
-            <label htmlFor={id ?? own} data-testid={testId(test, "choose")}>{shown ? labels.change : labels.choose}</label>
-          </Button>
+          <label htmlFor={id ?? own} data-testid={testId(test, "choose")} className={cn(buttonVariants({ variant: "outline" }), "cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring peer-disabled:pointer-events-none peer-disabled:opacity-50")}>{shown ? labels.change : labels.choose}</label>
           {shown && (
             <Button type="button" variant="ghost" data-testid={testId(test, "remove")} aria-label={`${labels.remove}: ${labels.name}`} disabled={disabled} onClick={remove}>
               {labels.remove}

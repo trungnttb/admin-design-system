@@ -199,20 +199,22 @@ export function SuppliersPage() {
       align: "right",
       cell: (supplier) => (
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              data-testid={`suppliers-actions-${supplier.code}`}
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t("suppliers.actionsFor", { name: supplier.name })}
-            >
-              <Ellipsis aria-hidden />
-            </Button>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                data-testid={`suppliers-actions-${supplier.code}`}
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t("suppliers.actionsFor", { name: supplier.name })}
+              />
+            }
+          >
+            <Ellipsis aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-auto min-w-44">
             <DropdownMenuItem
               data-testid={`suppliers-edit-${supplier.code}`}
-              onSelect={() => setForm({ open: true, code: supplier.code })}
+              onClick={() => setForm({ open: true, code: supplier.code })}
             >
               <Pencil aria-hidden />
               {t("suppliers.editShort")}
@@ -220,7 +222,7 @@ export function SuppliersPage() {
             {supplier.status === "active" ? (
               <DropdownMenuItem
                 data-testid={`suppliers-deactivate-${supplier.code}`}
-                onSelect={() => setActive(supplier.code, false)}
+                onClick={() => setActive(supplier.code, false)}
               >
                 <PowerOff aria-hidden />
                 {t("suppliers.deactivate")}
@@ -228,7 +230,7 @@ export function SuppliersPage() {
             ) : (
               <DropdownMenuItem
                 data-testid={`suppliers-activate-${supplier.code}`}
-                onSelect={() => setActive(supplier.code, true)}
+                onClick={() => setActive(supplier.code, true)}
               >
                 <Power aria-hidden />
                 {t("suppliers.activate")}

@@ -32,15 +32,13 @@ export function NotificationCenter({ items, onRead, renderLink, labels, classNam
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outline" size="icon" data-testid={test} aria-label={name} title={labels.title} className={cn("relative", className)}>
-          <Bell aria-hidden />
-          {unread.length > 0 && (
-            <span aria-hidden className="absolute -top-1.5 -right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[0.6875rem] leading-none font-semibold text-primary-foreground tabular-nums">
-              {unread.length > 99 ? "99+" : unread.length}
-            </span>
-          )}
-        </Button>
+      <PopoverTrigger render={<Button type="button" variant="outline" size="icon" data-testid={test} aria-label={name} title={labels.title} className={cn("relative", className)} />}>
+        <Bell aria-hidden />
+        {unread.length > 0 && (
+          <span aria-hidden className="absolute -top-1.5 -right-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-primary px-1 text-[0.6875rem] leading-none font-semibold text-primary-foreground tabular-nums">
+            {unread.length > 99 ? "99+" : unread.length}
+          </span>
+        )}
       </PopoverTrigger>
       <PopoverContent data-testid={testId(test, "menu")} aria-label={labels.title} align="end" className="w-88 max-w-[calc(100vw-2rem)] gap-0 p-0">
         <div className="flex min-h-12 items-center justify-between gap-2 border-b py-2 pr-2 pl-4">

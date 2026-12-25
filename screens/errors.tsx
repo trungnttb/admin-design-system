@@ -2,10 +2,11 @@ import type { ComponentProps } from "react"
 import { Link } from "react-router"
 
 import { ErrorPage } from "@/components/error-page"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 
 import { useApp, useText } from "./context"
 import { shellText } from "./text/shell"
+import { cn } from "@/lib/utils"
 
 type Kind = ComponentProps<typeof ErrorPage>["kind"]
 
@@ -15,9 +16,7 @@ export function ShellErrorPage({ kind }: { kind: Kind }) {
   const t = useText(shellText)
   return (
     <ErrorPage kind={kind} {...ui[kind]}>
-      <Button asChild variant="outline">
-        <Link to="/">{t.home}</Link>
-      </Button>
+      <Link to="/" className={cn(buttonVariants({ variant: "outline" }))}>{t.home}</Link>
       {kind === "failed" && <Button onClick={() => window.location.reload()}>{ui.retry}</Button>}
     </ErrorPage>
   )
@@ -36,15 +35,11 @@ export function FullErrorPage({ kind }: { kind: "signedOut" | "maintenance" }) {
       <title>{`${ui[kind].title} · ${t.app}`}</title>
       <ErrorPage kind={kind} {...ui[kind]}>
         {kind === "signedOut" ? (
-          <Button asChild>
-            <Link to="/sign-in">{t.signIn}</Link>
-          </Button>
+          <Link to="/sign-in" className={cn(buttonVariants())}>{t.signIn}</Link>
         ) : (
           <Button onClick={() => window.location.reload()}>{ui.retry}</Button>
         )}
-        <Button asChild variant="outline">
-          <Link to="/">{t.home}</Link>
-        </Button>
+        <Link to="/" className={cn(buttonVariants({ variant: "outline" }))}>{t.home}</Link>
       </ErrorPage>
     </main>
   )

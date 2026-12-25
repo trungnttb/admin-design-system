@@ -18,17 +18,15 @@ export interface LanguageMenuProps<Code extends string> extends TestIdProps {
 export function LanguageMenu<Code extends string>({ value, onChange, languages, label, className, "data-testid": test = "language-menu" }: LanguageMenuProps<Code>) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" data-testid={test} title={label} className={cn("max-md:size-8 max-md:px-0!", className)}>
-          <Languages aria-hidden data-icon="inline-start" />
-          <span className="sr-only">{`${label}: ${languages[value]}, `}</span>
-          <span className="max-md:sr-only">{value.toUpperCase()}</span>
-        </Button>
+      <DropdownMenuTrigger render={<Button type="button" variant="outline" data-testid={test} title={label} className={cn("max-md:size-8 max-md:px-0!", className)} />}>
+        <Languages aria-hidden data-icon="inline-start" />
+        <span className="sr-only">{`${label}: ${languages[value]}, `}</span>
+        <span className="max-md:sr-only">{value.toUpperCase()}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent data-testid={testId(test, "menu")} align="end" className="w-auto min-w-40">
         <DropdownMenuRadioGroup value={value} onValueChange={(code) => onChange(code as Code)}>
           {Object.entries<string>(languages).map(([code, name]) => (
-            <DropdownMenuRadioItem key={code} data-testid={testId(test, "option", code)} value={code} lang={code}>
+            <DropdownMenuRadioItem key={code} data-testid={testId(test, "option", code)} value={code} lang={code} closeOnClick>
               {name}
             </DropdownMenuRadioItem>
           ))}

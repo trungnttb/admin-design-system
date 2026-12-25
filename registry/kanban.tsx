@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 
 import { DragGhost, moveGhost } from "@/components/drag-ghost"
 import { Button } from "@/components/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { startPointerDrag } from "@/lib/pointer-drag"
 import { testId, type TestIdProps } from "@/lib/test-id"
 import { cn } from "@/lib/utils"
@@ -147,21 +147,25 @@ export function Kanban<Card>({ label, columns, cards, cardId, cardName, columnOf
                       {renderCard(card)}
                       {targets.length > 0 && (
                         <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button type="button" variant="ghost" size="icon-sm" data-card-menu data-testid={testId(test, "actions", cardId(card))} className="absolute top-2 right-2" aria-label={labels.actions(cardName(card))}>
-                              <Ellipsis aria-hidden />
-                            </Button>
+                          <DropdownMenuTrigger render={<Button type="button" variant="ghost" size="icon-sm" data-card-menu data-testid={testId(test, "actions", cardId(card))} className="absolute top-2 right-2" aria-label={labels.actions(cardName(card))} />}>
+                            <Ellipsis aria-hidden />
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="min-w-44">
-                            <DropdownMenuLabel>{labels.moveTo}</DropdownMenuLabel>
-                            {targets.map((other) => (
-                              <DropdownMenuItem key={other.id} data-testid={testId(test, "move", cardId(card), other.id)} onSelect={() => {
-                                  refocus.current = { id: cardId(card), column: other.id }
-                                  move(card, other)
-                                }}>
-                                {other.label}
-                              </DropdownMenuItem>
-                            ))}
+                            <DropdownMenuGroup>
+                              <DropdownMenuLabel>{labels.moveTo}</DropdownMenuLabel>
+                              {targets.map((other) => (
+                                <DropdownMenuItem
+                                  key={other.id}
+                                  data-testid={testId(test, "move", cardId(card), other.id)}
+                                  onClick={() => {
+                                    refocus.current = { id: cardId(card), column: other.id }
+                                    move(card, other)
+                                  }}
+                                >
+                                  {other.label}
+                                </DropdownMenuItem>
+                              ))}
+                            </DropdownMenuGroup>
                           </DropdownMenuContent>
                         </DropdownMenu>
                       )}

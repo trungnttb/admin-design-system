@@ -40,6 +40,11 @@ export const GUIDES: GuidePage[] = [
     summary: { vi: "Chữ hiển thị được truyền vào component qua props. Có sẵn bộ nhãn tiếng Việt, tiếng Anh và tiếng Nhật.", en: "Words come into the components as props. Vietnamese, English and Japanese labels are ready to pass.", ja: "表示する文言はpropsでコンポーネントに渡します。ベトナム語、英語、日本語のラベルを用意しています。" },
   },
   {
+    slug: "base-ui",
+    title: { vi: "Base UI", en: "Base UI", ja: "Base UI" },
+    summary: { vi: "Những điểm khác Radix khi dùng thẳng các file trong `components/ui`: link, trigger, menu, select và focus.", en: "What differs from Radix when you use the parts in `components/ui` directly: links, triggers, menus, selects and focus.", ja: "`components/ui`を直接使うときにRadixと異なる点。リンク、トリガー、メニュー、セレクト、フォーカスについて説明します。" },
+  },
+  {
     slug: "testing",
     title: { vi: "Automation test và accessibility", en: "Automated tests and accessibility", ja: "自動テストとアクセシビリティ" },
     summary: { vi: "Quy tắc đặt tên `data-testid`, những gì đã được kiểm tra về accessibility và phần dự án phải tự lo.", en: "How `data-testid` names are made, what is checked for accessibility, and what is left to the project.", ja: "`data-testid`の命名規則、アクセシビリティについて確認済みの内容、プロジェクト側で対応すること。" },

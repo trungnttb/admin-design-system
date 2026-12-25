@@ -39,7 +39,7 @@ import { SelectInput } from "@/components/select-input"
 import { SelectionBar } from "@/components/selection-bar"
 import { StatCard } from "@/components/stat-card"
 import { StatusBadge } from "@/components/status-badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -59,6 +59,7 @@ import { RecentPayments } from "./payments"
 import { useAppData } from "./state"
 import { dashboardText } from "./text/dashboards"
 import { shellText } from "@/app/shell-text"
+import { cn } from "@/lib/utils"
 
 /** A figure and the one before it, with how much it changed. */
 export function useStat() {
@@ -293,27 +294,29 @@ function SectionTable() {
       align: "right",
       cell: (row) => (
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              data-testid={`sections-actions-${row.id}`}
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t.actionsFor(row.name)}
-            >
-              <Ellipsis aria-hidden />
-            </Button>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                data-testid={`sections-actions-${row.id}`}
+                variant="ghost"
+                size="icon-sm"
+                aria-label={t.actionsFor(row.name)}
+              />
+            }
+          >
+            <Ellipsis aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             <DropdownMenuItem
               data-testid={`sections-edit-${row.id}`}
-              onSelect={() => setForm({ open: true, id: row.id })}
+              onClick={() => setForm({ open: true, id: row.id })}
             >
               <Pencil aria-hidden />
               {t.edit}
             </DropdownMenuItem>
             <DropdownMenuItem
               data-testid={`sections-remove-${row.id}`}
-              onSelect={() => remove(new Set([row.id]))}
+              onClick={() => remove(new Set([row.id]))}
             >
               <Trash2 aria-hidden />
               {t.remove}
@@ -763,10 +766,12 @@ export function BusinessPage() {
 
 export function ViewAll({ label }: { label: string }) {
   return (
-    <Button asChild variant="outline">
-      <Link data-testid="recent-payments-view-all" to="/transactions">
-        {label}
-      </Link>
-    </Button>
+    <Link
+      data-testid="recent-payments-view-all"
+      to="/transactions"
+      className={cn(buttonVariants({ variant: "outline" }))}
+    >
+      {label}
+    </Link>
   )
 }

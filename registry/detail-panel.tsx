@@ -26,25 +26,30 @@ export function DetailPanel({ open, onClose, title, description, meta, children,
   const returnFocus = useReturnFocus()
   const docked = useDocked()
   return (
-    <Sheet modal={!docked} open={open} onOpenChange={(next) => !next && onClose()}>
+    <Sheet
+      modal={!docked}
+      disablePointerDismissal={docked}
+      open={open}
+      onOpenChange={(next, { reason, event, cancel }) => {
+        if (next) return
+        // Escape in a field that is being edited ends the editing, not the panel.
+        if (reason === "escape-key" && event.target instanceof Element && event.target.closest("[data-owns-escape]")) return cancel()
+        onClose()
+      }}
+    >
       <SheetContent
         {...returnFocus}
         showCloseButton={false}
         data-docked="wide"
         data-testid={test}
         className={cn("gap-0 data-[side=right]:w-full data-[side=right]:sm:max-w-md", className)}
-        onInteractOutside={(event) => docked && event.preventDefault()}
-        // Radix hears Escape before the field that has the focus, so the field cannot stop it.
-        onEscapeKeyDown={(event) => event.target instanceof Element && event.target.closest("[data-owns-escape]") && event.preventDefault()}
       >
         <SheetHeader className="items-start gap-1.5 border-b pr-12">
           <SheetTitle className="text-base">{title}</SheetTitle>
           <SheetDescription>{description}</SheetDescription>
           {meta}
-          <SheetClose asChild>
-            <Button type="button" variant="ghost" size="icon-sm" className="absolute top-3 right-3" data-testid={testId(test, "close")} aria-label={labels.close}>
-              <X aria-hidden />
-            </Button>
+          <SheetClose render={<Button type="button" variant="ghost" size="icon-sm" className="absolute top-3 right-3" data-testid={testId(test, "close")} aria-label={labels.close} />}>
+            <X aria-hidden />
           </SheetClose>
         </SheetHeader>
         <div className="grid flex-1 content-start gap-5 overflow-y-auto p-4">{children}</div>

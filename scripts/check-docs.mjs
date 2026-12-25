@@ -52,9 +52,9 @@ try {
     check("no page scrolls sideways", problems.sideways.length === 0, problems.sideways)
     check("nor at 400px", problems.narrow.length === 0, problems.narrow)
   } else {
-    const code = `document.querySelector("[data-slot=tabs-content][data-state=active] .shiki")`
+    const code = `document.querySelector("[data-slot=tabs-content]:not([hidden]) .shiki")`
     await open("/components/stat-card")
-    await js(`(() => { const tab = document.querySelectorAll("[data-slot=tabs-trigger]")[1]; tab.focus(); tab.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })); return 1 })()`)
+    await js(`(() => { const tab = document.querySelectorAll("[data-slot=tabs-trigger]")[1]; tab.click(); return 1 })()`)
     check("the code of an example shows", await until(`${code}?.innerText.includes("export default function Example")`))
     await js(`document.head.insertAdjacentHTML("beforeend", "<style>*{transition:none!important}</style>"); 1`)
     const faint = []
@@ -158,7 +158,7 @@ try {
     await open("/")
     await loaded()
     /** The look of the page and of the screen in it: attributes, and the main colour as it is really painted, on a button and on the mark of the app. */
-    const looks = `[document, ${frame}].map((doc) => { const { preset, style } = doc.documentElement.dataset; const button = doc.querySelector(doc === document ? "#content [data-slot=button][data-variant=default]" : "[data-slot=sidebar] .bg-primary"); return [preset, style, doc.documentElement.classList.contains("dark"), button.ownerDocument.defaultView.getComputedStyle(button).backgroundColor].join(" ") })`
+    const looks = `[document, ${frame}].map((doc) => { const { preset, style } = doc.documentElement.dataset; const button = doc.querySelector(doc === document ? "#content .bg-primary" : "[data-slot=sidebar] .bg-primary"); return [preset, style, doc.documentElement.classList.contains("dark"), button.ownerDocument.defaultView.getComputedStyle(button).backgroundColor].join(" ") })`
     const [before] = await js(looks)
     const follows = async (start) => (await until(`(([page, screen]) => page === screen && page.startsWith("${start}"))(${looks})`)) || js(looks)
     await js(`document.querySelector("[data-swatch=blue] input").click(); 1`)
@@ -176,7 +176,7 @@ try {
     check("the macOS style follows", macos === true, macos)
     await js(`${frame}.querySelector("[data-slot=sidebar] a[href$='/tasks']").click(); 1`)
     check("the sidebar of the screen opens its other pages", await until(`${frame}.location.pathname === "/preview/home/tasks" && ${frame}.querySelector("h1").innerText === "Công việc" && location.pathname === "/"`))
-    const language = (doc) => `(() => { const menu = ${doc}.querySelector("[data-testid=language-menu]"); menu.focus(); menu.dispatchEvent(new (menu.ownerDocument.defaultView.KeyboardEvent)("keydown", { key: "Enter", bubbles: true })); return 1 })()`
+    const language = (doc) => `${doc}.querySelector("[data-testid=language-menu]").click(); 1`
     const speak = async (doc, name) => {
       await js(language(doc))
       await until(`!!${doc}.querySelector("[role=menuitemradio]")`)
@@ -227,9 +227,9 @@ try {
     await click("Xem Thép")
     await click("Sửa mức tối thiểu")
     await press("Escape")
-    check("Escape in an inline edit leaves the panel open", await js(`!!document.querySelector("[data-docked][data-state=open]") && !document.querySelector("[data-docked] input")`))
+    check("Escape in an inline edit leaves the panel open", await js(`!!document.querySelector("[data-docked][data-open]") && !document.querySelector("[data-docked] input")`))
     await press("Escape")
-    check("the next Escape closes it", await until(`!document.querySelector("[data-docked][data-state=open]")`))
+    check("the next Escape closes it", await until(`!document.querySelector("[data-docked][data-open]")`))
 
     await open("/components/nothing")
     check("an unknown page says so", await js(`document.body.innerText.includes("Không có trang này")`))

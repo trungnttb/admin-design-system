@@ -21,7 +21,7 @@ import { SelectInput } from "@/components/select-input"
 import { SelectionBar } from "@/components/selection-bar"
 import { StatCard } from "@/components/stat-card"
 import { StatusBadge } from "@/components/status-badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -36,6 +36,7 @@ import { RecentPayments } from "./payments"
 import { useAppData } from "./state"
 import { dashboardText } from "./text/dashboards"
 import { shellText } from "./text/shell"
+import { cn } from "@/lib/utils"
 
 /** A figure and the one before it, with how much it changed. */
 export function useStat() {
@@ -77,7 +78,7 @@ export function OverviewPage() {
           ],
         }}
         action={
-          <ToggleGroup type="single" variant="outline" spacing={0} aria-label={t.range} value={String(days)} onValueChange={(value) => value && setDays(Number(value) as typeof days)}>
+          <ToggleGroup variant="outline" spacing={0} aria-label={t.range} value={[String(days)]} onValueChange={([value]) => value && setDays(Number(value) as typeof days)}>
             {([90, 30, 7] as const).map((count) => (
               <ToggleGroupItem key={count} value={String(count)}>
                 {t.ranges[count]}
@@ -168,17 +169,15 @@ function SectionTable() {
       align: "right",
       cell: (row) => (
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label={t.actionsFor(row.name)}>
-              <Ellipsis aria-hidden />
-            </Button>
+          <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={t.actionsFor(row.name)} />}>
+            <Ellipsis aria-hidden />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={() => setForm({ open: true, id: row.id })}>
+            <DropdownMenuItem onClick={() => setForm({ open: true, id: row.id })}>
               <Pencil aria-hidden />
               {t.edit}
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => remove(new Set([row.id]))}>
+            <DropdownMenuItem onClick={() => remove(new Set([row.id]))}>
               <Trash2 aria-hidden />
               {t.remove}
             </DropdownMenuItem>
@@ -224,11 +223,10 @@ function SectionTable() {
             idle={
               <>
                 <ToggleGroup
-                  type="single"
-                  value={tab}
+                  value={[tab]}
                   aria-label={t.status}
                   className="flex-wrap"
-                  onValueChange={(value) => {
+                  onValueChange={([value]) => {
                     if (!value) return
                     setTab(value as typeof tab)
                     setPage(0)
@@ -372,7 +370,7 @@ export function BusinessPage() {
             title={t.sales}
             description={t.millions}
             action={
-              <ToggleGroup type="single" variant="outline" spacing={0} aria-label={t.range} value={String(months)} onValueChange={(value) => value && setMonths(Number(value))}>
+              <ToggleGroup variant="outline" spacing={0} aria-label={t.range} value={[String(months)]} onValueChange={([value]) => value && setMonths(Number(value))}>
                 {[6, 12].map((count) => (
                   <ToggleGroupItem key={count} value={String(count)}>
                     {t.months(count)}
@@ -453,8 +451,6 @@ export function BusinessPage() {
 
 export function ViewAll({ label }: { label: string }) {
   return (
-    <Button asChild variant="outline">
-      <Link to="/transactions">{label}</Link>
-    </Button>
+    <Link to="/transactions" className={cn(buttonVariants({ variant: "outline" }))}>{label}</Link>
   )
 }

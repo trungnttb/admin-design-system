@@ -36,7 +36,7 @@ await expect(page.getByTestId("toast-success")).toBeVisible()
 await expect(page.getByTestId("orders-row-PO-1042")).toHaveCount(0)
 ```
 
-A day in the calendar of `DateInput` or `DateRangePicker` has no test id: use `[data-day="2026-12-22"] button`. Whether something is chosen, open or wrong is in its ARIA attributes, such as `aria-checked`, `aria-expanded` and `aria-invalid`.
+A day in the calendar of `DateInput` or `DateRangePicker` has no test id: use `[data-day="2026-12-22"] button`. Whether something is chosen, open or wrong is in its ARIA attributes: `aria-checked` for a checkbox, a switch or an item in a list, `aria-pressed` for a choice in `SegmentedControl`, `aria-expanded` and `aria-invalid`. A closed select may keep its list on the page, hidden, so check that it is not visible, not that it is gone.
 
 ## Accessibility
 

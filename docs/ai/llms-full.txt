@@ -1,4 +1,4 @@
-# Admin Design System 0.1.1-dev
+# Admin Design System 0.2.0-dev
 
 Components are copied into this project's source by the shadcn CLI. Read the reference of a component before using it: the
 props are strict, and several are required.
@@ -14,13 +14,14 @@ props are strict, and several are required.
 
 - **Use the component that exists.** A list is `DataTable`, not a `<table>`. A state is `StatusBadge`, not a coloured `<span>`. Nothing to show is `EmptyState`. A message after an action is `notify`, not `alert`.
 - **Never edit an installed file** (the ones named in the references, and `src/components/ui`). The next update replaces them. Pass `className` for layout, or wrap the component in one of the project's own.
-- **No words inside components.** Common labels come from `uiLabels[locale].<key>`; `https://trungnttb.github.io/admin-design-system/docs/languages.md` lists the keys, and the example of each component shows its own. the project's own words come from its dictionary. Do not write a second set of labels.
+- **No words inside components.** Common labels come from `uiLabels[locale].<key>`; `https://trungnttb.github.io/admin-design-system/docs/languages.md` lists the keys, and the example of each component shows its own. The project's own words come from its dictionary. Do not write a second set of labels.
 - **Colours are tokens**: `bg-card`, `text-muted-foreground`, `border`, `bg-primary`. Never `bg-blue-500`, a hex value, or a `dark:` colour. States use `success`, `warning`, `danger`, `neutral`, only through `StatusBadge` and the like.
 - **The page holds the state.** Filters, sorting and page number go in the URL, selection in the page. Most examples use `useState` to stay short; `https://trungnttb.github.io/admin-design-system/docs/list-page.md` shows the URL. Two things save themselves in the browser: `useHiddenColumns` and the appearance.
 - **Changing a token in the project** takes `!important`: `:root { --success: … !important }`. Without it nothing happens. `https://trungnttb.github.io/admin-design-system/docs/theming.md` says why.
 - **`renderLink` returns the router's link**: `renderLink={({ href, ...rest }) => <Link to={href} {...rest} />}`. Spread `rest`: it carries the class, `aria-current` and `data-testid`. To write it once: `import type { RenderLink } from "@/lib/link"`.
 - **Everything a person can press or fill in has a `data-testid`.** Components bring their own. Name a component that appears twice on a page (`<DataTable data-testid="orders">`), and every `Button`, `Input` and link of the page itself after the thing and the action: `order-add`, `orders-export`, `` `orders-view-${order.code}` ``. Build it from ids, never from a label. `https://trungnttb.github.io/admin-design-system/docs/testing.md` says how the names are made.
 - **WCAG 2.2 AA** is the aim. One `h1` per page and no skipped heading level. A real `<button>` or `<a>`, never a `<div onClick>`. An icon button has an `aria-label`. Everything works with the keyboard alone, and colour never carries a meaning by itself.
+- **`@/components/ui` is shadcn on Base UI**, not Radix. Most examples on the web and in your memory are for Radix, and some of their mistakes compile. `https://trungnttb.github.io/admin-design-system/docs/base-ui.md` has the differences; read it before writing a menu, a select, a toggle group or a dialog by hand.
 - **Dates are ISO text** (`"2026-12-22"`), numbers are numbers. Format them for display with `formatDate` and `formatNumber` from `@/lib/form-values` and an Intl tag such as `"vi-VN"`.
 - **Every list has an empty, a loading and an error state.** Say why it is empty and what to do next. While data loads: `loading` on `DataTable`, `StatCard` and `ChartCard`; for every other component its shape from `skeletons` inside a `LoadingGroup`. For `lazy` code: the matching shape from `skeletons` as the `Suspense` fallback, never a spinner over the whole page.
 - **One primary button per screen.** The others are `variant="outline"` or `"ghost"`. Labels are a verb with its object: "Duyệt 3 đơn", not "OK".
@@ -57,6 +58,16 @@ Start from `https://trungnttb.github.io/admin-design-system/docs/list-page.md`: 
 `DataTable`. A quick look at a row opens `DetailPanel`; adding a record with up to about ten fields opens `FormDialog`. Leave `gap-6`
 between these blocks. Own panels are `rounded-xl border bg-card p-4`; `DataTable`, `ChartCard` and `StatCard` bring their own.
 All of it is inside `AppShell`, which the project sets up once in its layout.
+
+```tsx
+// Wrong: Radix. asChild does not exist, and an onSelect on a menu item never runs
+<Button asChild><Link to="/orders/new">Tạo đơn</Link></Button>
+<DropdownMenuItem onSelect={remove}>Xóa</DropdownMenuItem>
+
+// Right: Base UI. A link takes the classes of a button and stays a link
+<Link to="/orders/new" data-testid="order-add" className={cn(buttonVariants())}>Tạo đơn</Link>
+<DropdownMenuItem data-testid="order-delete" onClick={remove}>Xóa</DropdownMenuItem>
+```
 
 `Button`, `Input`, `Card`, `Switch` and the rest of `@/components/ui` are shadcn's own, unchanged. An icon in a button takes
 `data-icon="inline-start"` and no size class.
@@ -117,6 +128,7 @@ All of it is inside `AppShell`, which the project sets up once in its layout.
 ## Guides
 
 - [A complete list page: filters in the URL, bulk action with undo, quick look, all empty states](https://trungnttb.github.io/admin-design-system/docs/list-page.md)
+- [Base UI, not Radix: links, triggers, menus, selects, focus. Read before using components/ui directly](https://trungnttb.github.io/admin-design-system/docs/base-ui.md)
 - [Set up a project](https://trungnttb.github.io/admin-design-system/docs/installation.md)
 - [Colours, presets and a brand colour](https://trungnttb.github.io/admin-design-system/docs/theming.md)
 - [Labels, numbers and dates in another language](https://trungnttb.github.io/admin-design-system/docs/languages.md)
@@ -427,14 +439,85 @@ export default function InventoryPage() {
 
 ---
 
+# Base UI, not Radix: links, triggers, menus, selects, focus. Read before using components/ui directly
+
+The parts in `components/ui` are shadcn/ui on [Base UI](https://base-ui.com). Up to 0.1 they were on Radix, and so are most examples on the web and what an AI remembers. The components of this system already take care of everything below. It matters when you use `components/ui` directly.
+
+## A link that looks like a button
+
+Give the link the classes of a button. Do not put it inside `Button`: a screen reader would then announce a button, although it opens a page.
+
+```tsx
+<Link to="/orders/new" data-testid="order-add" className={cn(buttonVariants({ variant: "outline" }))}>
+  {t.newOrder}
+</Link>
+```
+
+`cn()` is needed: it drops the classes that the variant replaces.
+
+## A trigger that is another component
+
+There is no `asChild`. Pass the element in `render` and leave the content as children.
+
+```tsx
+<DropdownMenuTrigger render={<Button data-testid="order-actions" variant="ghost" size="icon" aria-label={t.actions} />}>
+  <MoreHorizontal aria-hidden />
+</DropdownMenuTrigger>
+```
+
+## Menus
+
+```tsx
+<DropdownMenuContent>
+  <DropdownMenuGroup>
+    <DropdownMenuLabel>{t.order}</DropdownMenuLabel>
+    <DropdownMenuItem data-testid="order-delete" onClick={remove}>{t.delete}</DropdownMenuItem>
+  </DropdownMenuGroup>
+</DropdownMenuContent>
+```
+
+- An item runs `onClick`. An `onSelect` compiles and never runs.
+- `DropdownMenuLabel` has to be in a `DropdownMenuGroup`. Outside of one, React throws an error when the menu opens and the page goes blank.
+- Checkbox and radio items leave the menu open. Add `closeOnClick` to close it.
+
+## Select and toggle group
+
+```tsx
+<Select items={options} value={value || null} onValueChange={(next) => setValue(next ?? "")}>
+```
+
+- Without `items` (`{ value, label }[]`) the closed select shows the value, not its label. `SelectInput` does this for you.
+- `ToggleGroup` takes and gives an array, also for a single choice. For one of a few, use `SegmentedControl`.
+
+## Focus and closing
+
+- `initialFocus` and `finalFocus` on the content say where the focus goes.
+- `onOpenChange` gets the reason as well, and can refuse:
+
+```tsx
+<Dialog
+  open={open}
+  onOpenChange={(next, details) => {
+    if (details.reason === "escape-key" && dirty) return details.cancel()
+    setOpen(next)
+  }}
+>
+```
+
+## Styling a state
+
+A state is an attribute that is there or not: `data-open:`, `data-checked:`, `data-pressed:`, `data-active:`, `data-disabled:`. `data-[state=open]:` matches nothing. The width of the trigger is `var(--anchor-width)`.
+
+---
+
 # Set up a project
 
 ## What you need
 
-React 19, Tailwind CSS v4 and shadcn/ui on Radix. For a new project run:
+React 19, Tailwind CSS v4 and shadcn/ui on Base UI. A project that has shadcn/ui on Radix changes to Base UI first, see [Updating](https://trungnttb.github.io/admin-design-system/docs/updating.md). For a new project run:
 
 ```bash
-npx shadcn@latest init -t vite -b radix
+npx shadcn@latest init -t vite -b base
 ```
 
 ## Install the starter
@@ -748,7 +831,7 @@ await expect(page.getByTestId("toast-success")).toBeVisible()
 await expect(page.getByTestId("orders-row-PO-1042")).toHaveCount(0)
 ```
 
-A day in the calendar of `DateInput` or `DateRangePicker` has no test id: use `[data-day="2026-12-22"] button`. Whether something is chosen, open or wrong is in its ARIA attributes, such as `aria-checked`, `aria-expanded` and `aria-invalid`.
+A day in the calendar of `DateInput` or `DateRangePicker` has no test id: use `[data-day="2026-12-22"] button`. Whether something is chosen, open or wrong is in its ARIA attributes: `aria-checked` for a checkbox, a switch or an item in a list, `aria-pressed` for a choice in `SegmentedControl`, `aria-expanded` and `aria-invalid`. A closed select may keep its list on the page, hidden, so check that it is not visible, not that it is gone.
 
 ## Accessibility
 
@@ -798,6 +881,10 @@ npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/ai.json 
 5. Run the project's type check and tests, then open a few main screens.
 
 6. Delete the files that the changelog lists under “Removed files”. The command adds and replaces files, and never deletes one.
+
+## From 0.1 to 0.2
+
+0.2 is built on Base UI. 0.1 was built on Radix. The project has to change `components.json`, the files in `components/ui` and some of its own code. The [Changelog](https://trungnttb.github.io/admin-design-system/docs/changelog) has the steps in order. Do them in a branch of their own.
 
 ## Install an older version
 
@@ -1763,17 +1850,15 @@ export default function Example() {
             align: "right",
             cell: (row) => (
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button data-testid={`suppliers-actions-${row.id}`} variant="ghost" size="icon" aria-label={`Thao tác với ${row.name}`}>
-                    <Ellipsis aria-hidden />
-                  </Button>
+                <DropdownMenuTrigger render={<Button data-testid={`suppliers-actions-${row.id}`} variant="ghost" size="icon" aria-label={`Thao tác với ${row.name}`} />}>
+                  <Ellipsis aria-hidden />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem data-testid={`suppliers-edit-${row.id}`} onSelect={() => ask("edit", row)}>
+                  <DropdownMenuItem data-testid={`suppliers-edit-${row.id}`} onClick={() => ask("edit", row)}>
                     <Pencil aria-hidden />
                     Sửa
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid={`suppliers-delete-${row.id}`} variant="destructive" onSelect={() => ask("delete", row)}>
+                  <DropdownMenuItem data-testid={`suppliers-delete-${row.id}`} variant="destructive" onClick={() => ask("delete", row)}>
                     <Trash2 aria-hidden />
                     Xóa
                   </DropdownMenuItem>
@@ -3372,6 +3457,8 @@ export default function Example() {
   name?: string
   value: string
   onChange: (value: string) => void
+  /** The focus has left the field and its list. */
+  onBlur?: () => void
   options: readonly ComboboxOption[]
   /** Names a chosen value that is not among the options: an archived one, or one not loaded yet. It is shown as it is without this. */
   labelOf?: (value: string) => string
@@ -3415,6 +3502,8 @@ export default function Example() {
   value: readonly string[]
   /** The values in the order of the options, whatever order they were picked in. One that is not among the options comes last. */
   onChange: (value: string[]) => void
+  /** The focus has left the field and its list. */
+  onBlur?: () => void
   options: readonly ComboboxOption[]
   /** Names a chosen value that is not among the options: an archived one, or one not loaded yet. Such a value is kept, and shown as it is without this. */
   labelOf?: (value: string) => string

@@ -1,4 +1,4 @@
-/* Admin Design System 0.1.1-dev. See CHANGELOG.md in the design system.
+/* Admin Design System 0.2.0-dev. See CHANGELOG.md in the design system.
    Every selector needs an attribute that applyAppearance() writes on <html>, so these
    rules win over the tokens shadcn puts in the project's own CSS, whatever the order of the two files.
    Do not edit this copy: change the design system and install it again. Project colours go in --brand. https://trungnttb.github.io/admin-design-system */
@@ -174,7 +174,9 @@
   --sidebar-accent-foreground: oklch(0.97 0.01 var(--hue));
 }
 
-/* A button that opens something has the slot of what it opens, and keeps its data-variant. */
+/* shadcn's Button writes neither its variant nor a slot that survives in a trigger, so it is known by its classes: .group/button for any,
+   then one class of the variant. A link made with buttonVariants() has them too. tests/registry.test.ts checks that they still exist.
+   [class] only raises the weight of a whole :is() list, which has to win over the rules for one of its parts. */
 /* A page ground that sets the cards apart, with stronger lines. Not for macOS, which has its own ground. */
 :root[data-style="default"][data-ground="tinted"] {
   --background: oklch(0.966 0.006 var(--hue, 255));
@@ -196,8 +198,8 @@
   --sidebar: oklch(0.205 0.012 var(--hue, 255));
 }
 /* Controls stay white, on the page and in a card. */
-:root:not(.dark)[data-style="default"][data-ground="tinted"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"], [data-slot="button"][data-variant="outline"], [data-slot$="-trigger"][data-variant="outline"]):not(:disabled) { background-color: var(--card); }
-:root:not(.dark)[data-style="default"][data-ground="tinted"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:is(:hover, [aria-expanded="true"]):not(:disabled) { background-color: var(--accent); }
+:root:not(.dark)[data-style="default"][data-ground="tinted"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"], .group\/button.border-border):not(:disabled) { background-color: var(--card); }
+:root:not(.dark)[data-style="default"][data-ground="tinted"] .group\/button.border-border:is(:hover, [aria-expanded="true"]):not(:disabled) { background-color: var(--accent); }
 
 [data-swatch="brand"] { --swatch: var(--brand); }
 .dark [data-swatch="brand"] { --swatch: var(--brand-dark, var(--brand)); }
@@ -232,16 +234,16 @@
 :root[data-density="compact"] { --row-height: 2.25rem; }
 
 /* shadcn's faint halo disappears on a filled button: --ring is the button's own colour there. */
-:root[data-preset] :is(:is([data-slot="button"], [data-slot$="-trigger"][data-variant]), [data-slot="toggle-group-item"], [data-slot="select-trigger"]):focus-visible {
+:root[data-preset] :is(.group\/button[class], [data-slot="toggle-group-item"], [data-slot="select-trigger"]):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 
 /* `disabled` drops the keyboard focus, so a button that is only off for now has aria-disabled, and looks the same. */
-[data-slot="button"][aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
+.group\/button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.5; }
 
 /* An empty field has nothing but its edge to be seen by. One with the focus or an error keeps the colour of that. */
-:root[data-preset] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"], [data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="button"][role="combobox"], [data-slot="popover-trigger"][role="combobox"]):not(:focus-visible, [aria-invalid="true"], [data-state="checked"], :has([data-slot="input-group-control"]:focus-visible, [aria-invalid="true"])) { border-color: var(--field); }
+:root[data-preset] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="input-group"], [data-slot="checkbox"], [data-slot="radio-group-item"], [data-slot="button"][role="combobox"], [data-slot="popover-trigger"][role="combobox"]):not(:focus-visible, [aria-invalid="true"], [data-checked], :has([data-slot="input-group-control"]:focus-visible, [aria-invalid="true"])) { border-color: var(--field); }
 
 /* Thin scrollbars in the greys of the theme. shadcn hides those of the menu and of search results, which leaves no sign that
    there is more: the menu's shows while the pointer or the focus is in it, the others always. */
@@ -264,8 +266,10 @@
 
 /* A side panel takes its own room, so nothing under it can be focused but not seen. Same width as useDocked(). */
 @media (min-width: 64rem) {
-  body:has([data-docked="narrow"][data-state="open"]) [data-slot="sidebar-inset"] { padding-right: 24rem; }
-  body:has([data-docked="wide"][data-state="open"]) [data-slot="sidebar-inset"] { padding-right: 28rem; }
+  body:has([data-docked="narrow"][data-open]) [data-slot="sidebar-inset"] { padding-right: 24rem; }
+  /* It also leaves the page usable: a sheet draws its overlay even when it is not modal. */
+  [data-slot="sheet-overlay"]:has(~ [data-docked]) { display: none; }
+  body:has([data-docked="wide"][data-open]) [data-slot="sidebar-inset"] { padding-right: 28rem; }
 }
 
 /* A row that was just added or changed: long enough to find it, then its own ground again. */
@@ -368,15 +372,15 @@
 }
 
 /* The sidebar's item: grey under the pointer, blue when it is the current page. */
-:root[data-style="macos"] :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-active="true"], [data-menu-back]) > svg:first-child { color: color-mix(in oklab, var(--sidebar-foreground) 78%, transparent); }
-:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active="true"],
-:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active="true"] ~ [data-slot="sidebar-menu-badge"] {
+:root[data-style="macos"] :is([data-slot="sidebar-menu-button"], [data-slot="sidebar-menu-sub-button"]):not([data-active], [data-menu-back]) > svg:first-child { color: color-mix(in oklab, var(--sidebar-foreground) 78%, transparent); }
+:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active],
+:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active] ~ [data-slot="sidebar-menu-badge"] {
   color: var(--primary-foreground);
 }
-:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active="true"] { background: var(--primary); }
+:root[data-style="macos"] [data-slot="sidebar-menu-button"][data-active] { background: var(--primary); }
 
 /* Round buttons and segments, unless someone asked for square ones. */
-:root[data-style="macos"]:is([data-radius="md"], [data-radius="lg"]) :is([data-slot="button"], [data-slot$="-trigger"][data-variant], [data-slot="select-trigger"], [data-slot="toggle-group"], [data-slot="toggle-group-item"]) { border-radius: 999px; }
+:root[data-style="macos"]:is([data-radius="md"], [data-radius="lg"]) :is(.group\/button[class], [data-slot="select-trigger"], [data-slot="toggle-group"], [data-slot="toggle-group-item"]) { border-radius: 999px; }
 :root[data-style="macos"] :is([data-slot="toggle-group"], [data-slot="tabs-list"][data-variant="default"]) {
   gap: 0;
   padding: 2px;
@@ -390,22 +394,22 @@
   background: transparent;
   color: var(--foreground);
 }
-:root[data-style="macos"] [data-slot="toggle-group-item"][data-state="off"]:hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
-:root[data-style="macos"] [data-slot="toggle-group-item"][data-state="on"] {
+:root[data-style="macos"] [data-slot="toggle-group-item"]:not([data-pressed]):hover { background: color-mix(in oklab, var(--foreground) 8%, transparent); }
+:root[data-style="macos"] [data-slot="toggle-group-item"][data-pressed] {
   background: var(--segment-on);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), 0 0 0 0.5px rgb(0 0 0 / 0.08);
 }
-:root[data-style="macos"] [data-slot="toggle-group-item"][data-state="on"] .text-muted-foreground { color: var(--foreground); }
+:root[data-style="macos"] [data-slot="toggle-group-item"][data-pressed] .text-muted-foreground { color: var(--foreground); }
 
 /* A control gets darker under the pointer, and darker again while pressed. In dark mode, lighter. */
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { border-color: transparent; background: var(--card); box-shadow: var(--control-shadow); }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"])[data-variant="outline"]:hover, :root[data-style="macos"] [data-slot="select-trigger"]:hover { background: var(--accent); }
-:root.dark[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { background: var(--secondary); }
-:root.dark[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:hover { background: var(--accent); }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="ghost"]:hover { background: var(--accent); }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="default"]:hover { background: color-mix(in oklab, var(--primary) 86%, black); }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"], :disabled):active { filter: brightness(0.92); }
-:root.dark[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"], :disabled):active { filter: brightness(1.12); }
+:root[data-style="macos"] .group\/button.border-border { border-color: transparent; background: var(--card); box-shadow: var(--control-shadow); }
+:root[data-style="macos"] .group\/button.border-border:hover, :root[data-style="macos"] [data-slot="select-trigger"]:hover { background: var(--accent); }
+:root.dark[data-style="macos"] .group\/button.border-border { background: var(--secondary); }
+:root.dark[data-style="macos"] .group\/button.border-border:hover { background: var(--accent); }
+:root[data-style="macos"] .group\/button.dark\:hover\:bg-muted\/50:hover { background: var(--accent); }
+:root[data-style="macos"] .group\/button.bg-primary:hover { background: color-mix(in oklab, var(--primary) 86%, black); }
+:root[data-style="macos"] .group\/button:not(.underline-offset-4, :disabled):active { filter: brightness(0.92); }
+:root.dark[data-style="macos"] .group\/button:not(.underline-offset-4, :disabled):active { filter: brightness(1.12); }
 
 /* Rows: every other one is grey, so the pointer's row takes the accent colour to stand out from both. */
 :root[data-style="macos"] [data-slot="table-body"] > tr { border-color: transparent; }
@@ -455,10 +459,10 @@
 :root[data-style="macos"] [data-slot="sidebar-wrapper"] { background: var(--wallpaper) fixed; }
 
 /* The bar's buttons float on it. */
-:root[data-style="macos"] [data-navbar] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { background: color-mix(in oklab, var(--card) 72%, transparent); box-shadow: var(--button-edge), var(--shadow-control); }
-:root.dark[data-style="macos"] [data-navbar] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"] { background: color-mix(in oklab, var(--secondary) 72%, transparent); }
-:root[data-style="macos"] [data-navbar] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="outline"]:is(:hover, [aria-expanded="true"]) { background: var(--accent); }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant])[data-variant="default"] { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 2px color-mix(in oklab, var(--primary) 30%, transparent); }
+:root[data-style="macos"] [data-navbar] .group\/button.border-border { background: color-mix(in oklab, var(--card) 72%, transparent); box-shadow: var(--button-edge), var(--shadow-control); }
+:root.dark[data-style="macos"] [data-navbar] .group\/button.border-border { background: color-mix(in oklab, var(--secondary) 72%, transparent); }
+:root[data-style="macos"] [data-navbar] .group\/button.border-border:is(:hover, [aria-expanded="true"]) { background: var(--accent); }
+:root[data-style="macos"] .group\/button.bg-primary { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 2px color-mix(in oklab, var(--primary) 30%, transparent); }
 
 :root[data-style="macos"]:not(.dark) [data-slot="sidebar-inner"] { --muted-foreground: var(--muted-strong, #56565b); }
 
@@ -483,13 +487,13 @@
 
 /* Motion: menus grow out of what opened them and dialogs come forward, on a spring. They leave faster than they come.
    What people do all day, such as sorting, paging and typing, stays still. */
-:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"])[data-state="open"] { --tw-enter-scale: 0.88; animation-duration: 0.34s; animation-timing-function: var(--spring); }
-:root[data-style="macos"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-state="open"] { --tw-enter-scale: 0.92; animation-duration: 0.42s; animation-timing-function: var(--spring-smooth); }
-:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-state="closed"] { animation-duration: 0.14s; animation-timing-function: ease-in; }
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"])[data-open] { --tw-enter-scale: 0.88; animation-duration: 0.34s; animation-timing-function: var(--spring); }
+:root[data-style="macos"] :is([data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-open] { --tw-enter-scale: 0.92; animation-duration: 0.42s; animation-timing-function: var(--spring-smooth); }
+:root[data-style="macos"] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="alert-dialog-content"])[data-closed] { animation-duration: 0.14s; animation-timing-function: ease-in; }
 :root[data-style="macos"] [data-slot="sheet-content"] { transition-duration: 0.42s; transition-timing-function: var(--spring-smooth); }
 :root[data-style="macos"] [data-slot="toggle-group-item"] { transition: background-color 0.2s, box-shadow 0.2s; }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"]) { transition: background-color 0.15s, box-shadow 0.15s, scale 0.34s var(--spring), filter 0.1s; }
-:root[data-style="macos"] :is([data-slot="button"], [data-slot$="-trigger"][data-variant]):not([data-variant="link"], [aria-haspopup], :disabled):active { scale: 0.96; }
+:root[data-style="macos"] .group\/button:not(.underline-offset-4) { transition: background-color 0.15s, box-shadow 0.15s, scale 0.34s var(--spring), filter 0.1s; }
+:root[data-style="macos"] .group\/button:not(.underline-offset-4, [aria-haspopup], :disabled):active { scale: 0.96; }
 
 /* Whole palettes: not one colour on neutral greys, but grounds, lines and words of their own, in every style. Status colours stay. */
 :root[data-preset="coffee"][data-style][data-ground] {
@@ -638,15 +642,15 @@
 @media (forced-colors: active) {
   :root[data-preset] { --chart-1: CanvasText !important; --card: Canvas !important; }
   [data-mark] { forced-color-adjust: none; }
-  :is([role="meter"], [data-slot="progress"], [data-slot="switch"]) { border: 1px solid CanvasText; }
+  :is([role="meter"], [data-slot="progress-track"], [data-slot="switch"]) { border: 1px solid CanvasText; }
   [role="meter"] > [data-mark], [data-slot="progress-indicator"] { forced-color-adjust: none; background: CanvasText !important; }
   :root[data-preset] :is(
-    [data-slot="toggle-group-item"][data-state="on"],
-    [data-slot="switch"][data-state="checked"],
-    [data-slot="button"]:is([aria-current="page"], [aria-pressed="true"], [data-selected-single="true"], [data-range-start="true"], [data-range-middle="true"], [data-range-end="true"]),
-    [data-slot^="sidebar-menu"][data-active="true"],
+    [data-slot="toggle-group-item"][data-pressed],
+    [data-slot="switch"][data-checked],
+    .group\/button:is([aria-current="page"], [aria-pressed="true"], [data-selected-single="true"], [data-range-start="true"], [data-range-middle="true"], [data-range-end="true"]),
+    [data-slot^="sidebar-menu"][data-active],
     [data-slot="page-tabs"] [aria-current="page"],
-    [data-slot="tabs-trigger"][data-state="active"],
+    [data-slot="tabs-trigger"][data-active],
     [data-slot="command-item"][data-selected="true"],
     [role="treeitem"][aria-selected="true"],
     button[aria-current="true"],
@@ -657,6 +661,6 @@
     background: Highlight;
     color: HighlightText;
   }
-  :root[data-preset] :is([data-slot="toggle-group-item"][data-state="on"], [data-slot^="sidebar-menu"][data-active="true"], [data-slot="page-tabs"] [aria-current="page"], [data-slot="command-item"][data-selected="true"], [role="treeitem"][aria-selected="true"], button[aria-current="true"], [data-highlighted]) *:not([data-mark]) { color: inherit; }
-  [data-slot="switch"][data-state="checked"] [data-slot="switch-thumb"] { forced-color-adjust: none; background: HighlightText; }
+  :root[data-preset] :is([data-slot="toggle-group-item"][data-pressed], [data-slot^="sidebar-menu"][data-active], [data-slot="page-tabs"] [aria-current="page"], [data-slot="command-item"][data-selected="true"], [role="treeitem"][aria-selected="true"], button[aria-current="true"], [data-highlighted]) *:not([data-mark]) { color: inherit; }
+  [data-slot="switch"][data-checked] [data-slot="switch-thumb"] { forced-color-adjust: none; background: HighlightText; }
 }

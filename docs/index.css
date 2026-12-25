@@ -5,7 +5,7 @@
 
 /* The Theme Customizer stands beside the page, as it does in AppShell. */
 @media (min-width: 64rem) {
-  body:has([data-docked="narrow"][data-state="open"]) .docs-site { padding-right: 24rem; }
+  body:has([data-docked="narrow"][data-open]) .docs-site { padding-right: 24rem; }
 }
 
 /* The site is a sheet: square cells between thin lines, and one mark for "here", the selected cell with its handle. The

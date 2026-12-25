@@ -12,7 +12,7 @@ const root = join(import.meta.dirname, "..")
 const NOTHING_TO_TEST = ["AppearanceProvider", "AppToaster", "DragGhost"]
 const CONTROLS = /^(button|input|textarea|select|a|Button|Input|Textarea|Checkbox|Switch|InputGroupInput|InputGroupButton|SelectTrigger|SelectItem|ToggleGroupItem|SidebarTrigger|CommandInput|CommandItem|DropdownMenu(Radio|Checkbox)?Item|AlertDialog(Action|Cancel))$/
 
-/** Every control in a file that has no data-testid. One wrapped around a link or a label (asChild) leaves it to that. */
+/** Every control in a file that has no data-testid. A link that looks like a button counts as one. */
 function unnamed(path: string) {
   const source = ts.createSourceFile(path, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const found: string[] = []
@@ -20,7 +20,7 @@ function unnamed(path: string) {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const names = node.attributes.properties.map((item) => (ts.isJsxAttribute(item) ? item.name.getText() : "..."))
       const spread = node.attributes.properties.some((item) => ts.isJsxSpreadAttribute(item) && /^(props|rest)$/.test(item.expression.getText()))
-      if (CONTROLS.test(node.tagName.getText()) && !names.includes("data-testid") && !names.includes("asChild") && !spread) found.push(`${path.slice(root.length + 1)}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1} <${node.tagName.getText()}>`)
+      if ((CONTROLS.test(node.tagName.getText()) || node.attributes.getText().includes("buttonVariants(")) && !names.includes("data-testid") && !spread) found.push(`${path.slice(root.length + 1)}:${source.getLineAndCharacterOfPosition(node.getStart()).line + 1} <${node.tagName.getText()}>`)
     }
     ts.forEachChild(node, visit)
   }

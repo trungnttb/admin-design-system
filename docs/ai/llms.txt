@@ -1,12 +1,13 @@
 # Admin Design System
 
-> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version 0.1.1-dev. React 19, Tailwind CSS v4, shadcn/ui on Radix.
+> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version 0.2.0-dev. React 19, Tailwind CSS v4, shadcn/ui on Base UI.
 
 Read the page of a component before using it: the props are strict. Every page is markdown with imports, rules, an example and all props.
 
 ## Guides
 
 - [A complete list page: filters in the URL, bulk action with undo, quick look, all empty states](https://trungnttb.github.io/admin-design-system/docs/list-page.md)
+- [Base UI, not Radix: links, triggers, menus, selects, focus. Read before using components/ui directly](https://trungnttb.github.io/admin-design-system/docs/base-ui.md)
 - [Set up a project](https://trungnttb.github.io/admin-design-system/docs/installation.md)
 - [Colours, presets and a brand colour](https://trungnttb.github.io/admin-design-system/docs/theming.md)
 - [Labels, numbers and dates in another language](https://trungnttb.github.io/admin-design-system/docs/languages.md)

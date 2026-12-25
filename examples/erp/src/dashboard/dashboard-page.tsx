@@ -9,7 +9,7 @@ import {
 import { Meter } from "@/components/meter"
 import { PageHeader } from "@/components/page-header"
 import { EmptyState } from "@/components/page-states"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -25,6 +25,7 @@ import { useOrders } from "@/orders/use-orders"
 
 import { OrderStats } from "./order-stats"
 import { SpendChart } from "./spend-chart"
+import { cn } from "@/lib/utils"
 
 export function DashboardPage() {
   const { t, ui, money, number, date } = useI18n()
@@ -120,11 +121,13 @@ export function DashboardPage() {
               {t("dashboard.nextHint")}
             </p>
           </div>
-          <Button asChild variant="outline">
-            <Link data-testid="next-orders-view-all" to="/purchase-orders">
-              {t("common.viewAll")}
-            </Link>
-          </Button>
+          <Link
+            data-testid="next-orders-view-all"
+            to="/purchase-orders"
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
+            {t("common.viewAll")}
+          </Link>
         </div>
         <DataTable
           data-testid="next-orders"

@@ -84,17 +84,15 @@ export function UsersPage() {
             <Eye aria-hidden />
           </Button>
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label={t.actionsFor(user.name)}>
-                <Ellipsis aria-hidden />
-              </Button>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" aria-label={t.actionsFor(user.name)} />}>
+              <Ellipsis aria-hidden />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-auto min-w-44">
-              <DropdownMenuItem onSelect={() => setForm({ open: true, id: user.id })}>
+              <DropdownMenuItem onClick={() => setForm({ open: true, id: user.id })}>
                 <Pencil aria-hidden />
                 {t.edit}
               </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => toggleLock(user)}>
+              <DropdownMenuItem onClick={() => toggleLock(user)}>
                 {user.status === "locked" ? <LockOpen aria-hidden /> : <Lock aria-hidden />}
                 {user.status === "locked" ? t.unlock : t.lock}
               </DropdownMenuItem>

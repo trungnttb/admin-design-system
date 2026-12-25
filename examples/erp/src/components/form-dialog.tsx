@@ -50,7 +50,6 @@ export function FormDialog({ open, title, description, children, dirty = false, 
       <Dialog open={open} onOpenChange={(next) => !next && close()}>
         <DialogContent
           {...returnFocus}
-          {...(description ? {} : { "aria-describedby": undefined })}
           showCloseButton={false}
           data-testid={test}
           className={cn("max-h-[calc(100dvh-2rem)] gap-0 overflow-hidden p-0 sm:max-w-xl", className)}

@@ -1,5 +1,5 @@
 import { CalendarDays } from "lucide-react"
-import { useState, type ComponentProps } from "react"
+import { useRef, useState, type ComponentProps } from "react"
 
 import { Calendar } from "@/components/ui/calendar"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
@@ -26,6 +26,7 @@ export function DateInput({ value, onChange, onFocus, onBlur, locale, calendarLo
   const [draft, setDraft] = useState("")
   const [editing, setEditing] = useState(false)
   const [open, setOpen] = useState(false)
+  const calendar = useRef<HTMLDivElement>(null)
   const valid = isIsoDate(value)
   const shown = valid ? formatDate(value, locale) : value
   const selected = valid ? isoToLocalDate(value) : undefined
@@ -59,15 +60,20 @@ export function DateInput({ value, onChange, onFocus, onBlur, locale, calendarLo
       {!readOnly && (
         <InputGroupAddon align="inline-end">
           <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-              <InputGroupButton data-testid={testId(test, "open")} size="icon-xs" disabled={disabled} aria-label={labels.openCalendar} title={labels.openCalendar}>
-                <CalendarDays aria-hidden />
-              </InputGroupButton>
+            <PopoverTrigger render={<InputGroupButton data-testid={testId(test, "open")} size="icon-xs" disabled={disabled} aria-label={labels.openCalendar} title={labels.openCalendar} />}>
+              <CalendarDays aria-hidden />
             </PopoverTrigger>
-            <PopoverContent data-testid={testId(test, "calendar")} aria-label={labels.openCalendar} align="end" className="w-auto p-0">
+            <PopoverContent
+              ref={calendar}
+              data-testid={testId(test, "calendar")}
+              aria-label={labels.openCalendar}
+              align="end"
+              className="w-auto p-0"
+              // The chosen day or today, not the arrow of the month before it.
+              initialFocus={() => calendar.current?.querySelector<HTMLElement>('button[data-day][tabindex="0"]') ?? true}
+            >
               <Calendar
                 mode="single"
-                autoFocus
                 locale={calendarLocale}
                 formatters={{ formatWeekdayName: (day) => shortWeekday(day, locale), formatCaption: (day) => monthCaption(day, locale) }}
                 selected={selected}

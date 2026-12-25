@@ -1,5 +1,5 @@
 import { Check, ChevronsUpDown } from "lucide-react"
-import { useState, type ComponentProps } from "react"
+import { useRef, useState, type ComponentProps } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
@@ -13,10 +13,12 @@ export interface ComboboxOption {
   label: string
 }
 
-export interface ComboboxInputProps extends Omit<ComponentProps<typeof Button>, "value" | "onChange" | "name">, TestIdProps {
+export interface ComboboxInputProps extends Omit<ComponentProps<typeof Button>, "value" | "onChange" | "onBlur" | "name">, TestIdProps {
   name?: string
   value: string
   onChange: (value: string) => void
+  /** The focus has left the field and its list. */
+  onBlur?: () => void
   options: readonly ComboboxOption[]
   /** Names a chosen value that is not among the options: an archived one, or one not loaded yet. It is shown as it is without this. */
   labelOf?: (value: string) => string
@@ -27,35 +29,45 @@ export interface ComboboxInputProps extends Omit<ComponentProps<typeof Button>, 
 export function ComboboxInput({ value, onChange, onBlur, options, labelOf, labels, className, "data-testid": test = "combobox", ...props }: ComboboxInputProps) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
+  const trigger = useRef<HTMLButtonElement>(null)
   const selected = options.find((option) => option.value === value) ?? (value ? { value, label: labelOf?.(value) ?? value } : undefined)
   const found = options.filter((option) => foldText(option.label).includes(foldText(query.trim())))
 
   return (
     <Popover
-      modal
       open={open}
       onOpenChange={(next) => {
         setOpen(next)
         setQuery("")
       }}
     >
-      <PopoverTrigger asChild>
-        <Button
-          {...props}
-          type="button"
-          data-testid={test}
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          // Focus moving into the open list is not leaving the field.
-          onBlur={(event) => !open && onBlur?.(event)}
-          className={cn("w-full justify-between font-normal", !selected && "text-muted-foreground", className)}
-        >
-          <span className="truncate">{selected?.label ?? labels.placeholder}</span>
-          <ChevronsUpDown aria-hidden data-icon="inline-end" className="opacity-50" />
-        </Button>
+      <PopoverTrigger
+        ref={trigger}
+        render={
+          <Button
+            {...props}
+            type="button"
+            data-testid={test}
+            variant="outline"
+            role="combobox"
+            aria-expanded={open}
+            // Focus moving into the open list is not leaving the field.
+            onBlur={() => !open && onBlur?.()}
+            className={cn("w-full justify-between font-normal", !selected && "text-muted-foreground", className)}
+          />
+        }
+      >
+        <span className="truncate">{selected?.label ?? labels.placeholder}</span>
+        <ChevronsUpDown aria-hidden data-icon="inline-end" className="opacity-50" />
       </PopoverTrigger>
-      <PopoverContent data-testid={testId(test, "menu")} aria-label={labels.search} align="start" className="w-(--radix-popover-trigger-width) min-w-56 p-0">
+      <PopoverContent
+        data-testid={testId(test, "menu")}
+        aria-label={labels.search}
+        align="start"
+        className="w-(--anchor-width) min-w-56 p-0"
+        // By Tab or a click on another field the focus leaves from here, and never passes the button again.
+        onBlur={({ relatedTarget: next, currentTarget: list }) => next && next !== trigger.current && !list.contains(next) && onBlur?.()}
+      >
         <Command shouldFilter={false}>
           <CommandInput data-testid={testId(test, "search")} value={query} onValueChange={setQuery} placeholder={labels.search} aria-label={labels.search} />
           <CommandList>

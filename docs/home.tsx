@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react"
 import { useId, type CSSProperties, type ReactNode } from "react"
 import { Link } from "react-router"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { useAppearance } from "@/hooks/use-appearance"
 import { APPEARANCE_OPTIONS, type Appearance } from "@/lib/appearance"
@@ -17,6 +17,7 @@ import { addCommand, componentPath, INIT, useGroups } from "./pages"
 import { CodeBlock, Command, CopyForAi, GitHubMark, Rich } from "./parts"
 import { Preview } from "./previews"
 import { SAMPLE } from "./sample"
+import { cn } from "@/lib/utils"
 
 /** The three choices that change the most. The rest is in the Theme Customizer, which holds the same values. */
 function LookBar() {
@@ -25,9 +26,9 @@ function LookBar() {
   const labels = themeCustomizerLabels[language]
   const id = useId()
   const toggle = <Key extends "mode" | "style">(name: Key, value: string, options: readonly Appearance[Key][]) => (
-    <ToggleGroup type="single" variant="outline" spacing={0} aria-label={labels.groups[name]} value={value} onValueChange={(next) => next && setOption(name, next as Appearance[Key])}>
+    <ToggleGroup variant="outline" spacing={0} aria-label={labels.groups[name]} value={[value]} onValueChange={([next]) => next && setOption(name, next as Appearance[Key])}>
       {options.map((option) => (
-        <ToggleGroupItem key={option} value={option} className="px-3! data-[state=on]:bg-primary data-[state=on]:text-primary-foreground">
+        <ToggleGroupItem key={option} value={option} className="px-3! data-pressed:bg-primary data-pressed:text-primary-foreground">
           {(labels.options[name] as Record<string, string>)[option]}
         </ToggleGroupItem>
       ))}
@@ -177,21 +178,13 @@ export function Home() {
         <div className="grid gap-4 self-start [&>*]:min-w-0">
           <Command>{addCommand("starter")}</Command>
           <div className="flex flex-wrap gap-2">
-            <Button size="lg" className="px-4" asChild>
-              <Link to="/docs/installation">{t.home.install}</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="px-4" asChild>
-              <Link to="/components">{t.home.components}</Link>
-            </Button>
-            <Button size="lg" variant="outline" className="px-4" asChild>
-              <a href="#ai">{t.home.withAi}</a>
-            </Button>
-            <Button size="lg" variant="outline" className="px-4" asChild>
-              <a href={REPOSITORY} data-testid="github-hero">
-                <GitHubMark />
-                {t.home.star}
-              </a>
-            </Button>
+            <Link to="/docs/installation" className={cn(buttonVariants({ size: "lg" }), "px-4")}>{t.home.install}</Link>
+            <Link to="/components" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-4")}>{t.home.components}</Link>
+            <a href="#ai" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-4")}>{t.home.withAi}</a>
+            <a href={REPOSITORY} data-testid="github-hero" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "px-4")}>
+              <GitHubMark />
+              {t.home.star}
+            </a>
           </div>
         </div>
       </header>
@@ -267,17 +260,13 @@ export function Home() {
           <div className="grid gap-4">
             <p className="max-w-[44rem] leading-relaxed text-muted-foreground">{t.home.sourceText}</p>
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" asChild>
-                <a href={REPOSITORY} data-testid="github-star">
-                  <GitHubMark />
-                  {t.home.star}
-                </a>
-              </Button>
-              <Button variant="ghost" asChild>
-                <a href={`${REPOSITORY}/issues`} data-testid="github-issues">
-                  {t.home.issues}
-                </a>
-              </Button>
+              <a href={REPOSITORY} data-testid="github-star" className={cn(buttonVariants({ variant: "outline" }))}>
+                <GitHubMark />
+                {t.home.star}
+              </a>
+              <a href={`${REPOSITORY}/issues`} data-testid="github-issues" className={cn(buttonVariants({ variant: "ghost" }))}>
+                {t.home.issues}
+              </a>
             </div>
           </div>
         </div>

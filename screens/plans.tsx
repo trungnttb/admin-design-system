@@ -36,7 +36,7 @@ function usePlans() {
     period: yearly ? t.perYear : t.perMonth,
     toggle: (
       <div className="flex flex-wrap items-center gap-3">
-        <ToggleGroup type="single" variant="outline" spacing={0} aria-label={t.billing} value={yearly ? "yearly" : "monthly"} onValueChange={(value) => value && setYearly(value === "yearly")}>
+        <ToggleGroup variant="outline" spacing={0} aria-label={t.billing} value={[yearly ? "yearly" : "monthly"]} onValueChange={([value]) => value && setYearly(value === "yearly")}>
           <ToggleGroupItem value="monthly">{t.monthly}</ToggleGroupItem>
           <ToggleGroupItem value="yearly">{t.yearly}</ToggleGroupItem>
         </ToggleGroup>

@@ -58,6 +58,17 @@ test("no file starts with a comment, because shadcn drops the ones before the fi
 test("a button says that it does not submit the form it may stand in", () => {
   for (const file of readdirSync(new URL("../registry", import.meta.url)).filter((name) => name.endsWith(".tsx"))) {
     // Up to the first handler: an arrow would end the tag for this expression.
-    for (const [tag] of read(`../registry/${file}`).matchAll(/<(?:Button|button)\b(?:(?!on[A-Z]\w+=)[^>])*/g)) assert.match(tag, /\btype=|\basChild\b/, `${file}: ${tag}`)
+    for (const [tag] of read(`../registry/${file}`).matchAll(/<(?:Button|button)\b(?:(?!on[A-Z]\w+=)[^>])*/g)) assert.match(tag, /\btype=/, `${file}: ${tag}`)
+  }
+})
+
+test("shadcn's Button still has the classes that the CSS knows it and its variants by", () => {
+  const button = read("../gallery/components/ui/button.tsx")
+  const variant = (name: string) => new RegExp(`\\b${name}:\\s*"([^"]+)"`).exec(button)?.[1].split(" ") ?? []
+  const marks = { default: "bg-primary", outline: "border-border", ghost: "dark:hover:bg-muted/50", link: "underline-offset-4" }
+  assert.match(button, /"group\/button /)
+  for (const [name, mark] of Object.entries(marks)) {
+    assert.ok(variant(name).includes(mark), `${name} has lost ${mark}`)
+    for (const other of [...Object.keys(marks), "secondary", "destructive"]) if (other !== name) assert.ok(!variant(other).includes(mark), `${other} has ${mark} too`)
   }
 })

@@ -9,7 +9,7 @@ import { ErrorPage } from "@/components/error-page"
 import { PageHeader } from "@/components/page-header"
 import { EmptyState } from "@/components/page-states"
 import { SecretValue } from "@/components/secret-value"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useI18n } from "@/i18n/use-i18n"
 import { PAGE_SIZES } from "@/lib/use-filters"
@@ -24,6 +24,7 @@ import { SupplierBadge } from "./supplier-badge"
 import { SupplierFormDialog } from "./supplier-form-dialog"
 import type { Supplier } from "./types"
 import { useSuppliers } from "./use-suppliers"
+import { cn } from "@/lib/utils"
 
 export function SupplierDetailPage() {
   const { code = "" } = useParams()
@@ -41,11 +42,13 @@ export function SupplierDetailPage() {
       }
       description={(forbidden ? ui.forbidden : ui.notFound).description}
     >
-      <Button asChild variant="outline">
-        <Link data-testid="supplier-not-found-back" to="/suppliers">
-          {t("suppliers.back")}
-        </Link>
-      </Button>
+      <Link
+        data-testid="supplier-not-found-back"
+        to="/suppliers"
+        className={cn(buttonVariants({ variant: "outline" }))}
+      >
+        {t("suppliers.back")}
+      </Link>
     </ErrorPage>
   )
 }

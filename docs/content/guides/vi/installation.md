@@ -1,9 +1,9 @@
 ## Cần có
 
-React 19, Tailwind CSS v4 và shadcn/ui bản dùng Radix. Dự án mới thì chạy:
+React 19, Tailwind CSS v4 và shadcn/ui bản dùng Base UI. Dự án đang dùng shadcn/ui bản Radix thì chuyển sang Base UI trước, xem [Cập nhật bản mới](/docs/updating). Dự án mới thì chạy:
 
 ```bash
-npx shadcn@latest init -t vite -b radix
+npx shadcn@latest init -t vite -b base
 ```
 
 ## Cài phần khởi đầu

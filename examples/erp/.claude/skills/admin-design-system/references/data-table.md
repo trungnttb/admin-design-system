@@ -303,17 +303,15 @@ export default function Example() {
             align: "right",
             cell: (row) => (
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button data-testid={`suppliers-actions-${row.id}`} variant="ghost" size="icon" aria-label={`Thao tác với ${row.name}`}>
-                    <Ellipsis aria-hidden />
-                  </Button>
+                <DropdownMenuTrigger render={<Button data-testid={`suppliers-actions-${row.id}`} variant="ghost" size="icon" aria-label={`Thao tác với ${row.name}`} />}>
+                  <Ellipsis aria-hidden />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem data-testid={`suppliers-edit-${row.id}`} onSelect={() => ask("edit", row)}>
+                  <DropdownMenuItem data-testid={`suppliers-edit-${row.id}`} onClick={() => ask("edit", row)}>
                     <Pencil aria-hidden />
                     Sửa
                   </DropdownMenuItem>
-                  <DropdownMenuItem data-testid={`suppliers-delete-${row.id}`} variant="destructive" onSelect={() => ask("delete", row)}>
+                  <DropdownMenuItem data-testid={`suppliers-delete-${row.id}`} variant="destructive" onClick={() => ask("delete", row)}>
                     <Trash2 aria-hidden />
                     Xóa
                   </DropdownMenuItem>

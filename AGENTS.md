@@ -39,6 +39,8 @@ install the files and own their copy, as `examples/erp` does. To *use* the compo
 - Vietnamese text says what happens, in the words a developer would use. No word-for-word translation.
 - No numbers that count up and no charts that draw themselves. Motion is short and off with reduced motion.
 - Nothing that has the focus becomes `disabled` by being pressed: use `aria-disabled` and ignore the press. A callback that runs after an `await` is read from a ref.
+- `components/ui` is shadcn on Base UI. What differs from Radix is in `docs/content/guides/en/base-ui.md`. In short: `render`, never `asChild`; a link is `<Link className={cn(buttonVariants())}>`, never inside `Button`; a menu item has `onClick`; `DropdownMenuLabel` stands in a `DropdownMenuGroup`; `Select` gets `items`.
+- `registry/design-system.css` knows shadcn's buttons by their classes, because they have no attribute for the variant. A test fails when shadcn renames one.
 - Between two releases the version ends in `-dev`: `npm run set-version 0.2.0-dev` right after the tag `v0.1.0`. `.github/workflows/pages.yml` publishes only a version without `-dev`, because projects install from the site.
 - A new component follows the steps in `docs/content/guides/en/contributing.md`. A release follows its section “Release”.
 
@@ -51,6 +53,7 @@ ask for it. Somebody may edit the live copy. Then compare its files with the fol
 ## Decisions that are settled
 
 - It serves many projects, not one. `examples/erp` is an example and a proof, never the place where shared code lives.
+- Base UI under shadcn, since 0.2.0. It is shadcn's default for new projects. No second version for Radix: 0.1.0 stays there for that.
 - Default style first. The macOS style is an option of the same components, chosen in the Theme Customizer.
 - The sidebar's icons have the grey of its words. Every table has a paginator.
 - `coffee` and `midnight` are whole palettes. The other presets mostly change the main colour.

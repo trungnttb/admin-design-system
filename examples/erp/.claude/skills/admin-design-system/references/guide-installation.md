@@ -2,10 +2,10 @@
 
 ## What you need
 
-React 19, Tailwind CSS v4 and shadcn/ui on Radix. For a new project run:
+React 19, Tailwind CSS v4 and shadcn/ui on Base UI. A project that has shadcn/ui on Radix changes to Base UI first, see [Updating](guide-updating.md). For a new project run:
 
 ```bash
-npx shadcn@latest init -t vite -b radix
+npx shadcn@latest init -t vite -b base
 ```
 
 ## Install the starter

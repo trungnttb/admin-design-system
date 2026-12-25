@@ -46,11 +46,9 @@ export function DateRangePicker({ value, onChange, presets, locale, calendarLoca
         setOpen(next)
       }}
     >
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outline" data-testid={test} aria-label={`${labels.name}: ${text}`} className={cn("font-normal tabular-nums", className)}>
-          <CalendarDays aria-hidden data-icon="inline-start" className="text-muted-foreground" />
-          {text}
-        </Button>
+      <PopoverTrigger render={<Button type="button" variant="outline" data-testid={test} aria-label={`${labels.name}: ${text}`} className={cn("font-normal tabular-nums", className)} />}>
+        <CalendarDays aria-hidden data-icon="inline-start" className="text-muted-foreground" />
+        {text}
       </PopoverTrigger>
       <PopoverContent data-testid={testId(test, "menu")} aria-label={labels.name} align="start" className="flex w-auto flex-col gap-0 p-0 sm:flex-row">
         <div className="flex flex-wrap gap-1 border-b p-2 sm:w-40 sm:flex-col sm:border-r sm:border-b-0">

@@ -16,7 +16,7 @@ const registry = JSON.parse(read("registry.json"))
 const SITE = registry.homepage
 const { version } = JSON.parse(read("package.json"))
 const props = readProps(root)
-const GUIDES = { "list-page": "A complete list page: filters in the URL, bulk action with undo, quick look, all empty states", installation: "Set up a project", theming: "Colours, presets and a brand colour", languages: "Labels, numbers and dates in another language", testing: "Names of data-testid, and what is left to do for accessibility", updating: "Bring in a new version" }
+const GUIDES = { "list-page": "A complete list page: filters in the URL, bulk action with undo, quick look, all empty states", "base-ui": "Base UI, not Radix: links, triggers, menus, selects, focus. Read before using components/ui directly", installation: "Set up a project", theming: "Colours, presets and a brand colour", languages: "Labels, numbers and dates in another language", testing: "Names of data-testid, and what is left to do for accessibility", updating: "Bring in a new version" }
 const SKILL = "skills/admin-design-system"
 
 const comment = (note) => (note ? `  /** ${note} */\n` : "")
@@ -87,7 +87,7 @@ const item = {
 const body = skill.replace(/^---[\s\S]*?---\n+/, "")
 const llms = `# Admin Design System
 
-> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version ${version}. React 19, Tailwind CSS v4, shadcn/ui on Radix.
+> React components, colours and rules for admin apps, installed as source with the shadcn CLI. Version ${version}. React 19, Tailwind CSS v4, shadcn/ui on Base UI.
 
 Read the page of a component before using it: the props are strict. Every page is markdown with imports, rules, an example and all props.
 

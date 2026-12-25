@@ -17,10 +17,10 @@ export interface Segment<Value extends string> {
 }
 
 const TONES: Record<StatusTone, string> = {
-  neutral: "data-[state=on]:bg-neutral-soft data-[state=on]:text-neutral",
-  success: "data-[state=on]:bg-success-soft data-[state=on]:text-success",
-  warning: "data-[state=on]:bg-warning-soft data-[state=on]:text-warning",
-  danger: "data-[state=on]:bg-danger-soft data-[state=on]:text-danger",
+  neutral: "data-pressed:bg-neutral-soft data-pressed:text-neutral",
+  success: "data-pressed:bg-success-soft data-pressed:text-success",
+  warning: "data-pressed:bg-warning-soft data-pressed:text-warning",
+  danger: "data-pressed:bg-danger-soft data-pressed:text-danger",
 }
 
 export interface SegmentedControlProps<Value extends string> extends TestIdProps {
@@ -42,14 +42,14 @@ export function SegmentedControl<Value extends string>({ label, options, value, 
   return (
     // The room around it is for the focus ring, which the scrolling would cut off.
     <div className={cn("-m-1 max-w-[calc(100%+0.5rem)] overflow-x-auto p-1", className)}>
-      <ToggleGroup type="single" variant="outline" size={size} spacing={0} aria-label={label} data-testid={test} disabled={disabled} value={value ?? ""} onValueChange={(next) => next && onChange(next as Value)}>
+      <ToggleGroup variant="outline" size={size} spacing={0} aria-label={label} data-testid={test} disabled={disabled} value={value === null ? [] : [value]} onValueChange={([next]) => next && onChange(next as Value)}>
         {options.map(({ icon: Icon, tone, ...option }) => (
           <ToggleGroupItem
             key={option.value}
             value={option.value}
             data-testid={testId(test, "option", option.value)}
             disabled={option.disabled}
-            className={cn("gap-1.5", tone ? TONES[tone] : "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground")}
+            className={cn("gap-1.5", tone ? TONES[tone] : "data-pressed:bg-primary data-pressed:text-primary-foreground")}
           >
             {Icon && <Icon aria-hidden />}
             {option.label}

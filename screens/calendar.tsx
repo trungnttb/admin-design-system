@@ -70,7 +70,7 @@ export function CalendarPage() {
           {monthCaption(new Date(`${month}-01T00:00:00`), format.intl)}
         </h2>
         <FacetFilter label={t.calendars} options={CALENDARS.map((kind) => ({ value: kind, label: t.calendarNames[kind] }))} value={kinds} onChange={setKinds} labels={ui.facetFilter} />
-        <ToggleGroup type="single" variant="outline" spacing={0} aria-label={t.viewAs} value={view} onValueChange={(value) => value && setView(value as typeof view)}>
+        <ToggleGroup variant="outline" spacing={0} aria-label={t.viewAs} value={[view]} onValueChange={([value]) => value && setView(value as typeof view)}>
           <ToggleGroupItem value="month">{t.month}</ToggleGroupItem>
           <ToggleGroupItem value="list">{t.list}</ToggleGroupItem>
         </ToggleGroup>

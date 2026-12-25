@@ -1,7 +1,7 @@
 import { Link } from "react-router"
 
 import { Item, ItemList } from "@/components/item-list"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import {
   Card,
   CardContent,
@@ -16,6 +16,7 @@ import { useOrders } from "@/orders/use-orders"
 
 import { OrderStats } from "./order-stats"
 import { SpendChart } from "./spend-chart"
+import { cn } from "@/lib/utils"
 
 const SHOWN = 5
 
@@ -41,11 +42,13 @@ export function PurchasingOverview() {
             {t("overview.purchasingHint")}
           </p>
         </div>
-        <Button asChild variant="outline">
-          <Link data-testid="overview-open-purchasing" to="/purchasing">
-            {t("overview.openPurchasing")}
-          </Link>
-        </Button>
+        <Link
+          data-testid="overview-open-purchasing"
+          to="/purchasing"
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          {t("overview.openPurchasing")}
+        </Link>
       </div>
       <OrderStats />
       <div className="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">

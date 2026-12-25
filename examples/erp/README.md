@@ -2,7 +2,7 @@
 
 The example app of the [Admin Design System](../../README.md), [online here](https://trungnttb.github.io/admin-design-system/examples/erp/). It installs the components as any project does.
 
-Admin dashboard for an ERP: React, Vite, Tailwind CSS v4 and shadcn/ui (Radix). It covers dashboards,
+Admin dashboard for an ERP: React, Vite, Tailwind CSS v4 and shadcn/ui (Base UI). It covers dashboards,
 payments, purchasing, mail, messages, tasks, users, a calendar and settings, on sample data held in memory.
 
 ```bash

@@ -194,6 +194,8 @@ export default function Example() {
   name?: string
   value: string
   onChange: (value: string) => void
+  /** The focus has left the field and its list. */
+  onBlur?: () => void
   options: readonly ComboboxOption[]
   /** Names a chosen value that is not among the options: an archived one, or one not loaded yet. It is shown as it is without this. */
   labelOf?: (value: string) => string
@@ -237,6 +239,8 @@ export default function Example() {
   value: readonly string[]
   /** The values in the order of the options, whatever order they were picked in. One that is not among the options comes last. */
   onChange: (value: string[]) => void
+  /** The focus has left the field and its list. */
+  onBlur?: () => void
   options: readonly ComboboxOption[]
   /** Names a chosen value that is not among the options: an archived one, or one not loaded yet. Such a value is kept, and shown as it is without this. */
   labelOf?: (value: string) => string

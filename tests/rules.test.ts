@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readdirSync, readFileSync } from "node:fs"
 import { test } from "node:test"
 
 import { checkFile } from "../registry/file-rules.ts"
@@ -39,4 +40,26 @@ test("files are checked by extension and size", () => {
 
 test("calendar days survive the round trip in the local time zone", () => {
   for (const day of ["2026-01-01", "2026-12-31", "2028-02-29"]) assert.equal(localDateToIso(isoToLocalDate(day)), day)
+})
+
+/** What compiles, or nearly, and then does nothing: Base UI has other names for it. */
+const RADIX: [RegExp, string][] = [
+  [/\basChild\b/, "asChild: use render"],
+  [/<DropdownMenu\w*Item\b(?:(?!<|=>)[\s\S])*?\bonSelect=/, "onSelect on a menu item never runs: use onClick"],
+  [/data-\[state=(?:open|closed|checked|unchecked|active|on|off)\]|\[data-state="?(?:open|closed|checked|active|on)\b/, "data-state: use data-open, data-checked, data-active, data-pressed"],
+  [/--radix-|from "(?:radix-ui|@radix-ui)/, "Radix itself"],
+  [/on(?:Open|Close)AutoFocus|onEscapeKeyDown|onInteractOutside|onPointerDownOutside/, "use initialFocus, finalFocus or the details of onOpenChange"],
+  [/className(?:=\{|: )buttonVariants\(/, "buttonVariants() goes through cn(), which drops the classes that a variant replaces"],
+]
+
+test("nothing is written for Radix", () => {
+  const root = new URL("../", import.meta.url)
+  for (const folder of ["registry", "gallery", "screens", "docs", "examples/erp/src"]) {
+    const files = readdirSync(new URL(folder, root), { recursive: true, encoding: "utf8" })
+    // components/ui is shadcn's own, and guides name the old way to warn about it.
+    for (const file of files.filter((name) => /\.(tsx?|css)$/.test(name) && !/(^|[\\/])(dist|node_modules|ui)[\\/]/.test(name))) {
+      const source = readFileSync(new URL(`${folder}/${file.replaceAll("\\", "/")}`, root), "utf8")
+      for (const [pattern, instead] of RADIX) assert.doesNotMatch(source, pattern, `${folder}/${file}: ${instead}`)
+    }
+  }
 })

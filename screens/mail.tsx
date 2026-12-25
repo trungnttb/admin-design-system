@@ -105,7 +105,7 @@ export function MailPage() {
                 <SelectInput aria-label={t.folder} value={folder} onChange={(value) => choose(value as Folder)} options={FOLDERS.map((name) => ({ value: name, label: t.folders[name] }))} />
               </div>
               <SearchBox className="w-full" label={t.searchMail} value={query} onChange={setQuery} />
-              <ToggleGroup type="single" size="sm" aria-label={t.show} value={only} onValueChange={(value) => value && setOnly(value as typeof only)}>
+              <ToggleGroup size="sm" aria-label={t.show} value={[only]} onValueChange={([value]) => value && setOnly(value as typeof only)}>
                 <ToggleGroupItem value="all">{t.allMail}</ToggleGroupItem>
                 <ToggleGroupItem value="unread">{t.unread}</ToggleGroupItem>
               </ToggleGroup>

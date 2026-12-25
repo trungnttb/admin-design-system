@@ -140,7 +140,7 @@ export async function openApp(app, site) {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     while (walker.nextNode()) {
       const element = walker.currentNode.parentElement, text = walker.currentNode.data.trim()
-      if (!text || element.closest("style, script, [data-active=true] ~ [data-slot=sidebar-menu-badge], :disabled, [disabled], .sr-only, .recharts-wrapper svg") || !element.checkVisibility({ opacityProperty: true })) continue
+      if (!text || element.closest("style, script, [data-active] ~ [data-slot=sidebar-menu-badge], :disabled, [disabled], [data-disabled], .sr-only, .recharts-wrapper svg") || !element.checkVisibility({ opacityProperty: true })) continue
       // Text that runs past the edge of its card. A card that scrolls or cuts off its content does so on purpose.
       const range = document.createRange()
       range.selectNodeContents(walker.currentNode)
@@ -186,7 +186,8 @@ export async function openApp(app, site) {
     return false
   }
   /** Colours fade when the mode changes. An endless animation, such as a skeleton's, never ends. */
-  const settled = () => until(`!document.getAnimations().some((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity)`)
+  /** A dialog that is not drawn yet counts as moving: axe takes the page behind it for one without a dialog. */
+  const settled = () => until(`![...document.querySelectorAll("[role=dialog], [role=alertdialog]")].some((e) => getComputedStyle(e).opacity === "0") && !document.getAnimations().some((a) => a.playState === "running" && a.effect?.getComputedTiming().iterations !== Infinity)`)
   const a11y = async (within) => {
     await settled()
     if (!(await js("!!window.axe"))) await js(`${axe}; 1`)

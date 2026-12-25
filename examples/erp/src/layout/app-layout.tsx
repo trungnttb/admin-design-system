@@ -248,13 +248,13 @@ export function AppLayout() {
         <>
           <DropdownMenuItem
             data-testid="user-menu-profile"
-            onSelect={() => void navigate("/settings/profile")}
+            onClick={() => void navigate("/settings/profile")}
           >
             {t.pages["/settings/profile"]}
           </DropdownMenuItem>
           <DropdownMenuItem
             data-testid="user-menu-sign-out"
-            onSelect={() => void navigate("/sign-in")}
+            onClick={() => void navigate("/sign-in")}
           >
             {t.signOut}
           </DropdownMenuItem>

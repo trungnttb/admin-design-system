@@ -31,6 +31,10 @@ npx shadcn@latest add https://trungnttb.github.io/admin-design-system/r/ai.json 
 
 6. Delete the files that the changelog lists under “Removed files”. The command adds and replaces files, and never deletes one.
 
+## From 0.1 to 0.2
+
+0.2 is built on Base UI. 0.1 was built on Radix. The project has to change `components.json`, the files in `components/ui` and some of its own code. The [Changelog](https://trungnttb.github.io/admin-design-system/docs/changelog) has the steps in order. Do them in a branch of their own.
+
 ## Install an older version
 
 Every release has a tag. Clone the repository beside the project and take the one you want:

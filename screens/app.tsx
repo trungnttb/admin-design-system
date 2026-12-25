@@ -188,8 +188,8 @@ function Shell() {
       user={{ name: ME, initials: initialsOf(ME), caption: t.role }}
       userMenu={
         <>
-          <DropdownMenuItem onSelect={() => void navigate("/settings/profile")}>{t.pages["/settings/profile"]}</DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => void navigate("/sign-in")}>{t.signOut}</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => void navigate("/settings/profile")}>{t.pages["/settings/profile"]}</DropdownMenuItem>
+          <DropdownMenuItem onClick={() => void navigate("/sign-in")}>{t.signOut}</DropdownMenuItem>
         </>
       }
       breadcrumb={[...(parent ? [{ label: t.pages[parent], href: parent }] : []), { label: title }]}

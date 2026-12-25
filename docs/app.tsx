@@ -8,7 +8,7 @@ import { CommandPalette } from "@/components/command-palette"
 import { LanguageMenu } from "@/components/language-menu"
 import { ErrorPage } from "@/components/error-page"
 import { ThemeCustomizer } from "@/components/theme-customizer"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { uiLabels } from "@/lib/labels"
 import { themeCustomizerLabels } from "@/lib/theme-customizer-labels"
@@ -85,10 +85,8 @@ function TopBar({ home }: { home: boolean }) {
     <header className="sticky top-0 z-20 border-b bg-background">
       <div className={cn("mx-auto flex h-14 items-center gap-2 px-4 sm:px-8", home ? "max-w-[84rem]" : "max-w-[90rem]")}>
         <Sheet open={menu} onOpenChange={setMenu}>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="-ml-2 lg:hidden" aria-label={t.menu}>
-              <Menu aria-hidden />
-            </Button>
+          <SheetTrigger render={<Button variant="ghost" size="icon" className="-ml-2 lg:hidden" aria-label={t.menu} />}>
+            <Menu aria-hidden />
           </SheetTrigger>
           <SheetContent side="left" className="docs-chrome gap-0 overflow-y-auto">
             <SheetHeader>
@@ -134,12 +132,10 @@ function TopBar({ home }: { home: boolean }) {
           />
           <LanguageMenu languages={LANGUAGES} value={language} onChange={setLanguage} label={uiLabels[language].languageMenu} />
           <ThemeCustomizer labels={themeCustomizerLabels[language]} hide={["layout", "navbar", "sidebarVariant", "sidebarMode"]} />
-          <Button variant="outline" className="max-xl:size-8 max-xl:px-0!" asChild>
-            <a href={REPOSITORY} title={t.home.source} data-testid="github">
-              <GitHubMark />
-              <span className="max-xl:sr-only">GitHub</span>
-            </a>
-          </Button>
+          <a href={REPOSITORY} title={t.home.source} data-testid="github" className={cn(buttonVariants({ variant: "outline" }), "max-xl:size-8 max-xl:px-0!")}>
+            <GitHubMark />
+            <span className="max-xl:sr-only">GitHub</span>
+          </a>
         </div>
       </div>
     </header>
@@ -263,9 +259,7 @@ function NotFound() {
   const { t } = useLanguage()
   return (
     <ErrorPage kind="notFound" title={t.notFound.title} description={t.notFound.description}>
-      <Button variant="outline" asChild>
-        <Link to="/">{t.notFound.back}</Link>
-      </Button>
+      <Link to="/" className={cn(buttonVariants({ variant: "outline" }))}>{t.notFound.back}</Link>
     </ErrorPage>
   )
 }

@@ -393,7 +393,7 @@ export function DataTable<Row>({
           </span>
           <div className="flex flex-wrap items-center gap-3">
             {pageSizes && (
-              <Select value={String(pageSize)} onValueChange={(size) => pageSizes.onChange(Number(size))}>
+              <Select items={pageSizes.options.map((size) => ({ value: String(size), label: labels.perPage?.(size) ?? size }))} value={String(pageSize)} onValueChange={(size) => pageSizes.onChange(Number(size))}>
                 <SelectTrigger data-testid={testId(test, "page-size")} aria-label={labels.pageSize}>
                   <SelectValue />
                 </SelectTrigger>

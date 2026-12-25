@@ -40,27 +40,21 @@ export function FacetFilter({ label, options, labelOf, value, onChange, labels, 
         setQuery("")
       }}
     >
-      <PopoverTrigger asChild>
-        <Button type="button" variant="outline" data-testid={test} className={cn("font-normal", className)}>
-          <span className={cn(chosen.length > 0 && "text-muted-foreground")}>
-            {label}
-            {chosen.length > 0 && ":"}
-          </span>
-          {chosen.length > 0 && <span className="max-w-48 truncate font-medium">{chosen.map((option) => option.label).join(", ")}</span>}
-          <ChevronDown aria-hidden data-icon="inline-end" className="opacity-50" />
-        </Button>
+      <PopoverTrigger render={<Button type="button" variant="outline" data-testid={test} className={cn("font-normal", className)} />}>
+        <span className={cn(chosen.length > 0 && "text-muted-foreground")}>
+          {label}
+          {chosen.length > 0 && ":"}
+        </span>
+        {chosen.length > 0 && <span className="max-w-48 truncate font-medium">{chosen.map((option) => option.label).join(", ")}</span>}
+        <ChevronDown aria-hidden data-icon="inline-end" className="opacity-50" />
       </PopoverTrigger>
       <PopoverContent
         data-testid={testId(test, "menu")}
         align="start"
         aria-label={label}
         className="w-60 p-0"
-        onOpenAutoFocus={(event) => {
-          if (searchable) return
-          // Without a search box nothing in the list takes the keyboard by itself.
-          event.preventDefault()
-          list.current?.focus()
-        }}
+        // Without a search box nothing in the list takes the keyboard by itself.
+        initialFocus={searchable ? undefined : list}
       >
         <Command shouldFilter={false}>
           {searchable && <CommandInput data-testid={testId(test, "search")} value={query} onValueChange={setQuery} placeholder={labels.search} aria-label={labels.search} />}

@@ -54,11 +54,7 @@ export function ConfirmDialog({ open, title, description, labels, tone = "defaul
             aria-disabled={pending || undefined}
             aria-busy={pending}
             className={cn("aria-disabled:cursor-not-allowed aria-disabled:opacity-50", tone === "danger" && "bg-danger text-background hover:bg-danger/90")}
-            onClick={(event) => {
-              // Radix would close the dialog here, which reports a cancel right after the confirm.
-              event.preventDefault()
-              if (!pending) onConfirm()
-            }}
+            onClick={() => !pending && onConfirm()}
           >
             {labels.confirm}
           </AlertDialogAction>
