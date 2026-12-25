@@ -155,6 +155,7 @@ export function SupplierFormDialog({ open, supplier, onClose }: Props) {
         >
           {({ onChange, onBlur, value, name, ref, disabled, ...props }) => (
             <Select
+              items={{ VND: "VND", USD: "USD" }}
               name={name}
               value={value}
               onValueChange={onChange}

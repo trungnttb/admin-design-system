@@ -12,6 +12,10 @@
 
 `cn()`は必須です。バリアントで置き換えられるクラスを取り除きます。
 
+## フォームを送信するボタン
+
+`type="submit"`を必ず書きます。`type`のない`Button`は普通のボタンになりました。コンパイルは通りますが、押してもフォームは送信されません。
+
 ## 別のコンポーネントをトリガーにする
 
 `asChild`はありません。要素を`render`に渡し、中身はchildrenに書きます。
@@ -59,6 +63,14 @@
     setOpen(next)
   }}
 >
+```
+
+## カレンダー
+
+Base UI版のshadcnの`Calendar`では、矢印キーを押しても日付の間をフォーカスが移動しません。`DateInput`と`DateRangePicker`は対応済みです。`Calendar`を直接使うときは、これらと一緒にインストールされる`CalendarDay`を渡してください。
+
+```tsx
+<Calendar mode="single" components={{ DayButton: CalendarDay }} … />
 ```
 
 ## 状態に応じたスタイル

@@ -49,6 +49,7 @@ const RADIX: [RegExp, string][] = [
   [/data-\[state=(?:open|closed|checked|unchecked|active|on|off)\]|\[data-state="?(?:open|closed|checked|active|on)\b/, "data-state: use data-open, data-checked, data-active, data-pressed"],
   [/--radix-|from "(?:radix-ui|@radix-ui)/, "Radix itself"],
   [/on(?:Open|Close)AutoFocus|onEscapeKeyDown|onInteractOutside|onPointerDownOutside/, "use initialFocus, finalFocus or the details of onOpenChange"],
+  [/<Select(?=[\s>])(?!\s+(?:\w+=(?:"[^"]*"|\{[^{}]*\})\s+)*items=)/, "a Select without items shows the value instead of its label: put items first"],
   [/className(?:=\{|: )buttonVariants\(/, "buttonVariants() goes through cn(), which drops the classes that a variant replaces"],
 ]
 

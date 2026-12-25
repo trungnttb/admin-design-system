@@ -11,6 +11,7 @@ Item: `form`
 - `@/hooks/use-unload-warning`: `useUnloadWarning`
 - `@/components/form-field`: `FieldControlProps`, `FormFieldProps`, `FormField`
 - `@/components/number-input`: `NumberInputProps`, `NumberInput`
+- `@/components/calendar-day`: `CalendarDayProps`, `CalendarDay`
 - `@/components/date-input`: `DateInputProps`, `DateInput`
 - `@/components/combobox-input`: `ComboboxOption`, `ComboboxInputProps`, `ComboboxInput`
 - `@/components/form-layout`: `FormSection`, `FormGrid`, `FormBar`
@@ -170,6 +171,13 @@ export default function Example() {
   /** Names it for automated tests, and its parts after it: "orders" gives "orders-row-PO-1042". Give one when a page has two of the same component. */
   data-testid?: string
   // and every prop of input
+}
+
+/** A day that takes the focus when an arrow key reaches it. shadcn's own day on Base UI does not, so give this one to `Calendar` as `components={{ DayButton: CalendarDay }}`. */
+<CalendarDay> {
+  /** Names it for automated tests, and its parts after it: "orders" gives "orders-row-PO-1042". Give one when a page has two of the same component. */
+  data-testid?: string
+  // and every prop of CalendarDayButton
 }
 
 /** Type the date or pick it. Typing 22122026 or 22-12-26 works too. */

@@ -12,6 +12,10 @@ Give the link the classes of a button. Do not put it inside `Button`: a screen r
 
 `cn()` is needed: it drops the classes that the variant replaces.
 
+## A button that sends a form
+
+Write `type="submit"`. A `Button` without `type` is a plain button now: it compiles, and pressing it does not send the form.
+
 ## A trigger that is another component
 
 There is no `asChild`. Pass the element in `render` and leave the content as children.
@@ -59,6 +63,14 @@ There is no `asChild`. Pass the element in `render` and leave the content as chi
     setOpen(next)
   }}
 >
+```
+
+## Calendar
+
+In shadcn's `Calendar` on Base UI the arrow keys do not move from day to day. `DateInput` and `DateRangePicker` take care of it. For a `Calendar` of your own, pass `CalendarDay`, which is installed with them:
+
+```tsx
+<Calendar mode="single" components={{ DayButton: CalendarDay }} … />
 ```
 
 ## Styling a state

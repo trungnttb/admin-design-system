@@ -23,7 +23,7 @@ Item: `data-table`
 - The table has its own border and ground: do not wrap it in a `Card`. `toolbar` shows at its top, above the column heads.
 - The checkbox in the head selects the rows of this page only.
 - Buttons for the selected rows go in a `SelectionBar`, passed as `toolbar`. With nothing selected it stays and shows `idle`, such as the filter tabs, so the table does not move down at the first selection.
-- After adding or editing, pass the ids of those rows as `changed`: their ground turns green and goes back within 1.6 seconds, and the ids need no clearing. Still call `notify`: the row may be on another page, and whoever asked their computer for less motion does not see the colour.
+- After adding or editing, pass the ids of those rows as `changed`: their ground turns green and goes back within 1.6 seconds, and the ids need no clearing. Green says that it went well, so leave out rows that were rejected or failed. Still call `notify`: the row may be on another page, and whoever asked their computer for less motion does not see the colour.
 - To let people hide columns: `useHiddenColumns("orders.columns")` holds and saves the choice, `ColumnPicker` is the menu, and the table takes `hidden`.
 - With checkboxes pass `rowName`, so that a screen reader says the row and not its id. With `total`, a page that no longer exists makes the table ask for the last one through `onPageChange`.
 
@@ -422,7 +422,7 @@ export default function Example() {
   reorder?: { rowName: (row: Row) => string; onMove: (id: string, to: number) => void }
   /** Marks rows that need attention. The colour only repeats it: a cell of the row says why in words. */
   rowTone?: (row: Row) => "success" | "warning" | "danger" | undefined
-  /** Ids of rows that were just added or changed. They light up once and fade. Keep the Set in state, and set a new one together with the new rows. A message still has to say what happened. */
+  /** Ids of rows that were just added or changed. They light up in green once and fade, so leave out what was rejected or failed. Keep the Set in state, and set a new one together with the new rows. A message still has to say what happened. */
   changed?: ReadonlySet<string>
   /** At the top of the table. For actions on selected rows, a SelectionBar. */
   toolbar?: ReactNode

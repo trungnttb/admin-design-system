@@ -79,7 +79,7 @@ export interface DataTableProps<Row> extends TestIdProps {
   }
   /** Marks rows that need attention. The colour only repeats it: a cell of the row says why in words. */
   rowTone?: (row: Row) => "success" | "warning" | "danger" | undefined
-  /** Ids of rows that were just added or changed. They light up once and fade. Keep the Set in state, and set a new one together with the new rows. A message still has to say what happened. */
+  /** Ids of rows that were just added or changed. They light up in green once and fade, so leave out what was rejected or failed. Keep the Set in state, and set a new one together with the new rows. A message still has to say what happened. */
   changed?: ReadonlySet<string>
   /** At the top of the table. For actions on selected rows, a SelectionBar. */
   toolbar?: ReactNode

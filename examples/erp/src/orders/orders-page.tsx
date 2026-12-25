@@ -311,6 +311,12 @@ export function OrdersPage() {
           />
         </div>
         <Select
+          items={{
+            all: t("orders.allDepartments"),
+            ...Object.fromEntries(
+              DEPARTMENTS.map((name) => [name, t(`dept.${name}`)])
+            ),
+          }}
           value={department}
           onValueChange={(value) =>
             setFilter({ department: value === "all" ? null : value })
@@ -455,10 +461,7 @@ export function OrdersPage() {
         codes={rejecting ?? []}
         open={rejecting !== null}
         onOpenChange={(open) => !open && setRejecting(null)}
-        onDone={() => {
-          setChanged(selection)
-          setSelection(new Set())
-        }}
+        onDone={() => setSelection(new Set())}
       />
     </div>
   )

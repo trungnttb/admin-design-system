@@ -20,6 +20,7 @@ A change that makes a project edit its own code raises the middle number until 1
 | Before | Now |
 | --- | --- |
 | `<Button asChild><Link …>` | `<Link className={cn(buttonVariants({ variant }))} …>`. A link inside `Button` would be announced as a button |
+| `<Button>` in a form sent the form * | `<Button type="submit">`. Without `type` it is now a plain button and pressing it does nothing |
 | `<DialogTrigger asChild><Button>Open</Button>` | `<DialogTrigger render={<Button />}>Open` |
 | `<DropdownMenuItem onSelect>` * | `onClick` |
 | `DropdownMenuLabel` anywhere * | inside a `DropdownMenuGroup`, or the page goes blank when the menu opens |
@@ -29,6 +30,7 @@ A change that makes a project edit its own code raises the middle number until 1
 | `onOpenAutoFocus`, `onCloseAutoFocus` | `initialFocus`, `finalFocus` |
 | `onEscapeKeyDown`, `onInteractOutside` | `onOpenChange(open, details)` with `details.reason` and `details.cancel()`; `disablePointerDismissal` |
 | `data-[state=open]:`, `data-[state=checked]:`, `data-[state=active]:` * | `data-open:`, `data-checked:`, `data-active:` |
+| `<Calendar>` moved between days with the arrow keys * | add `components={{ DayButton: CalendarDay }}`. `DateInput` and `DateRangePicker` do it themselves |
 | `--radix-popover-trigger-width` * | `--anchor-width` |
 | `renderLink={({ href, children }) => …}` * | pass the rest on, `({ href, ...rest }) => <Link to={href} {...rest} />`: the back link of `PageHeader` gets its look through `className` |
 | `onBlur={(event) => …}` on `ComboboxInput`, `MultiComboboxInput` | `onBlur={() => …}`: the focus may leave from the list |
@@ -36,7 +38,8 @@ A change that makes a project edit its own code raises the middle number until 1
 ### What tests may notice
 
 - Every `data-testid` is still there.
-- `SegmentedControl` is a group of buttons: read `aria-pressed`, not `aria-checked` or `role="radio"`.
+- `SegmentedControl` is a group of buttons: read `aria-pressed`, not `aria-checked` or `role="radio"`. A screen reader says which button is pressed, and no longer “1 of 4”.
+- The `id` of a `Checkbox` or `Switch` is on a hidden input beside it. Find the control by its `data-testid` or its role: `#id` finds the hidden one.
 - `data-state` is gone from shadcn's parts, such as switches and tabs. Read the ARIA attributes, or `data-open`, `data-checked`, `data-active`.
 - A closed select keeps its list on the page, hidden: expect it not to be visible, not to be gone.
 - `Button` has no `data-variant` or `data-size` any more.

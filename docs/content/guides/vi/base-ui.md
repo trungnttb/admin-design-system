@@ -12,6 +12,10 @@ Lấy class của nút bằng `buttonVariants()` rồi gắn vào link. Đừng 
 
 Luôn bọc trong `cn()`. Thiếu nó thì class chung của nút và class của variant cùng nằm trên link, và có thể ra sai màu viền.
 
+## Nút gửi form
+
+Phải ghi rõ `type="submit"`. Trước đây `Button` không có `type` vẫn gửi form, còn giờ nó mặc định là `type="button"`: build không báo lỗi nhưng bấm vào thì form không được gửi.
+
 ## Trigger: dùng `render` thay cho `asChild`
 
 Không còn `asChild`. Truyền element vào `render`, còn nội dung để ở children.
@@ -59,6 +63,14 @@ Không còn `asChild`. Truyền element vào `render`, còn nội dung để ở
     setOpen(next)
   }}
 >
+```
+
+## Lịch
+
+`Calendar` của shadcn bản Base UI không chuyển focus sang ngày khác khi bấm phím mũi tên. `DateInput` và `DateRangePicker` đã xử lý sẵn. Nếu dùng thẳng `Calendar`, hãy truyền `CalendarDay` vào prop `components` như dưới đây. Cài `form` hoặc `filters` là có sẵn file này, import từ `@/components/calendar-day`:
+
+```tsx
+<Calendar mode="single" components={{ DayButton: CalendarDay }} … />
 ```
 
 ## Style theo trạng thái

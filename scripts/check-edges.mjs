@@ -105,9 +105,14 @@ try {
   check("a select shows its placeholder, then the label of the choice, and sends the value", empty === "Choose" && (await js(`${part("edit-currency")}.innerText.trim()`)) === "Japanese yen" && (await js(`document.querySelector("input[name=currency]").value`)) === "jpy" && (await until(`document.activeElement === ${part("edit-currency")}`, 20)), [empty, await js(`${part("edit-currency")}.innerText`), await js(`document.querySelector("input[name=currency]")?.value`), await active()])
   await press1("edit-delivery-open")
   await until(`${part("edit-delivery-calendar")}?.contains(document.activeElement)`)
-  const inDay = await js(`!!document.activeElement.closest("[data-day]")`)
+  const dayOf = () => js(`document.activeElement.closest("td[data-day]")?.dataset.day ?? ""`)
+  const firstDay = await dayOf()
+  await press("ArrowRight")
+  await until(`document.activeElement.closest("td[data-day]")?.dataset.day !== "${firstDay}"`, 20)
+  const nextDay = await dayOf()
+  const inDay = firstDay !== "" && Date.parse(nextDay) - Date.parse(firstDay) === 864e5
   await press("Enter")
-  check("the calendar opens on a day, and Enter takes it", inDay && (await gone("edit-delivery-calendar")) && /^\d\d\/\d\d\/\d{4}$/.test(await js(`${part("edit-delivery")}.value`)) && (await dialog()), [inDay, await js(`${part("edit-delivery")}.value`)])
+  check("the calendar opens on a day, an arrow moves to the next one, and Enter takes it", inDay && (await gone("edit-delivery-calendar")) && /^\d\d\/\d\d\/\d{4}$/.test(await js(`${part("edit-delivery")}.value`)) && (await dialog()), [firstDay, nextDay, await js(`${part("edit-delivery")}.value`)])
   await press("Escape")
   await closed()
 

@@ -15,7 +15,7 @@ export interface SelectionBarProps extends TestIdProps {
   idle?: ReactNode
   /** The buttons that act on the selected rows, the main one last. */
   children: ReactNode
-  labels: { selected: (count: number) => string; clear: string; /** Needed without idle. */ none?: string }
+  labels: { selected: (count: number) => string; clear: string; /** Shown while nothing is selected. With `idle` only a screen reader gets it, when the selection is emptied. */ none?: string }
   className?: string
 }
 
@@ -26,7 +26,7 @@ export function SelectionBar({ count, onClear, idle, children, labels, className
     <div data-testid={test} className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-2", className)}>
       {/* One element for every state: a screen reader only reads out changes in an element that was already there. */}
       <p role="status" data-testid={testId(test, "status")} className={active ? cn("mr-auto text-sm font-medium", ENTER) : idle ? "sr-only" : "text-sm text-muted-foreground"}>
-        {active ? labels.selected(count) : idle ? null : labels.none}
+        {active ? labels.selected(count) : labels.none}
       </p>
       {active ? (
         <div className={cn("flex flex-wrap items-center gap-2", ENTER)}>

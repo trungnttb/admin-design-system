@@ -289,6 +289,12 @@ export function SuppliersPage() {
           />
         </div>
         <Select
+          items={{
+            all: t("suppliers.allCategories"),
+            ...Object.fromEntries(
+              CATEGORIES.map((name) => [name, t(`category.${name}`)])
+            ),
+          }}
           value={category}
           onValueChange={(value) =>
             setFilter({ category: value === "all" ? null : value })

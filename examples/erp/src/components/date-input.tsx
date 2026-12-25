@@ -1,6 +1,7 @@
 import { CalendarDays } from "lucide-react"
 import { useRef, useState, type ComponentProps } from "react"
 
+import { CalendarDay } from "@/components/calendar-day"
 import { Calendar } from "@/components/ui/calendar"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -74,6 +75,7 @@ export function DateInput({ value, onChange, onFocus, onBlur, locale, calendarLo
             >
               <Calendar
                 mode="single"
+                components={{ DayButton: CalendarDay }}
                 locale={calendarLocale}
                 formatters={{ formatWeekdayName: (day) => shortWeekday(day, locale), formatCaption: (day) => monthCaption(day, locale) }}
                 selected={selected}

@@ -211,7 +211,8 @@
         "lucide-react",
         "react-hook-form",
         "zod",
-        "@hookform/resolvers"
+        "@hookform/resolvers",
+        "react-day-picker"
       ],
       "registryDependencies": [
         "textarea",
@@ -243,6 +244,10 @@
         },
         {
           "path": "registry/number-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/calendar-day.tsx",
           "type": "registry:component"
         },
         {
@@ -508,6 +513,10 @@
       "files": [
         {
           "path": "registry/filter-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/calendar-day.tsx",
           "type": "registry:component"
         },
         {

@@ -3,7 +3,7 @@ import { spawn } from "node:child_process"
 
 import { fewAtOnce, openApp } from "../../../scripts/browser.mjs"
 
-const PARTS = ["flows", "new-screens", "a11y-first", "a11y-second", "macos-light", "macos-dark", "default-light", "default-dark", "macos-dark-coffee", "macos-dark-midnight"]
+const PARTS = ["flows", "by-hand", "new-screens", "a11y-first", "a11y-second", "macos-light", "macos-dark", "default-light", "default-dark", "macos-dark-coffee", "macos-dark-midnight"]
 const part = process.argv[2]
 if (!part) {
   const codes = await fewAtOnce(
@@ -23,7 +23,7 @@ if (!part) {
   process.exit(codes.some(Boolean) ? 1 : 0)
 }
 
-const { send, js, sleep, size, click, press, type, check, PROBE, a11y, until, offCentre, consoleProblems, finish, url } = await openApp("examples/erp")
+const { send, js, sleep, size, click, press, type, check, PROBE, a11y, until, offCentre, settled, consoleProblems, finish, url } = await openApp("examples/erp")
 const go = async (p) => {
   await send("Page.navigate", { url: url + p })
   for (let i = 0; i < 60; i++) {
@@ -104,6 +104,11 @@ if (part === "flows") {
   check("the overview has the figures of purchasing", onOverview.length > 40 && onOverview === JSON.stringify(await js(figures)), onOverview)
   check("no branch to choose in purchasing", !(await js(`!!document.querySelector("button[aria-label^='Chi nhánh']")`)))
   check("badge of waiting orders", (await js(`document.querySelector("a[href='/purchase-orders']").closest("li").innerText`)).includes("24"))
+  for (const [address, filter] of [["purchase-orders", "orders-department"], ["suppliers", "suppliers-category"]]) {
+    await go(address)
+    const shown = await js(`document.querySelector("[data-testid='${filter}']").innerText.trim()`)
+    check(`${filter} shows a label, not its value`, shown.startsWith("Tất cả"), shown)
+  }
   await go("purchase-orders")
   await js(`document.querySelector("[data-slot=table-body] input[type=checkbox]").click()`)
   await sleep(200)
@@ -172,6 +177,151 @@ if (part === "flows") {
     }
     check(`no Vietnamese left in the interface in ${name}`, left.length === 0, left)
   }
+} else if (part === "by-hand") {
+  // What a person does with a mouse and a keyboard: real presses, because element.click() skips the pointer and the focus.
+  const at = (id) => `document.querySelector('[data-testid="${id}"]')`
+  const says = (id) => js(`${at(id)}?.innerText.trim() ?? ""`)
+  const mouse = (kind, [x, y], buttons = 1) => send("Input.dispatchMouseEvent", { type: kind, x, y, button: kind === "mouseMoved" && !buttons ? "none" : "left", buttons, clickCount: 1 })
+  const middle = (id) => js(`(() => { const e = ${at(id)}; e.scrollIntoView({ block: "nearest", inline: "nearest" }); const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2] })()`)
+  const tap = async (id) => {
+    if (!(await until(`!!${at(id)}`))) throw new Error(`Nothing on the page is ${id}`)
+    await settled()
+    const point = await middle(id)
+    await mouse("mouseMoved", point, 0)
+    await mouse("mousePressed", point)
+    await mouse("mouseReleased", point, 0)
+  }
+  const drawn = (id) => until(`!!${at(id)}?.checkVisibility()`)
+  const gone = (id) => until(`!${at(id)}?.checkVisibility()`)
+  const focused = (id) => until(`document.activeElement === ${at(id)}`)
+  const focus = () => js(`document.activeElement.dataset.testid ?? document.activeElement.outerHTML.slice(0, 160)`)
+
+  await go("purchase-orders?tab=all")
+  const top = () => js(`${at("orders-table")}.getBoundingClientRect().top`)
+  const before = await top()
+  await tap("orders-select-PO-1042")
+  const bar = await drawn("orders-approve-selected")
+  check("choosing a row shows the actions and does not move the table", bar && (await top()) === before, [bar, before, await top()])
+  await tap("orders-approve-selected")
+  check("the approved row lights up", await until(`${at("orders-row-PO-1042")}.getAnimations({ subtree: true }).some((a) => a.animationName === "row-changed")`, 20))
+  check("and stops", await until(`!document.getAnimations().some((a) => a.animationName === "row-changed")`))
+
+  await js(`window.scrollTo(0, 0); 1`)
+  await tap("orders-tab-option-all")
+  await tap("orders-select-PO-1038")
+  await drawn("orders-selection-clear")
+  await tap("orders-selection-clear")
+  check("emptying the selection is said to a screen reader", await until(`${at("orders-selection-status")}.innerText.trim() === "Chưa chọn dòng nào"`, 40), await says("orders-selection-status"))
+  await tap("date-range-picker")
+  await drawn("date-range-picker-menu")
+  const days = await js(`(() => { document.querySelector("[data-testid=date-range-picker-menu] td[data-day] button[tabindex='0']").focus(); return document.activeElement.closest("td").dataset.day })()`)
+  await press("ArrowRight")
+  check("arrows move between the days of a range too", await until(`Date.parse(document.activeElement.closest("td[data-day]")?.dataset.day) - Date.parse("${days}") === 864e5`, 40), [days, await focus()])
+
+  await go("board")
+  const card = await js(`document.querySelector("[data-column] [data-card]").dataset.card`)
+  const columns = await js(`[...document.querySelectorAll("[data-column]")].map((e) => e.dataset.column)`)
+  const cardIn = (column) => until(`!!document.querySelector('[data-column="${column}"] [data-card="${card}"]')`, 40)
+  const kanban = await js(`document.querySelector("[data-card]").dataset.testid.replace(/-card-.*/, "")`)
+  await tap(`${kanban}-actions-${card}`)
+  await tap(`${kanban}-move-${card}-${columns[1]}`)
+  check("the menu of a card moves it, and the focus goes along", (await cardIn(columns[1])) && (await focused(`${kanban}-actions-${card}`)), await focus())
+  await settled()
+  const from = await js(`(() => { const b = ${at(`${kanban}-card-${card}`)}.getBoundingClientRect(); return [b.x + 20, b.bottom - 8] })()`)
+  const to = await js(`(() => { const b = ${at(`${kanban}-column-${columns[2]}`)}.getBoundingClientRect(); return [b.x + 60, b.y + 80] })()`)
+  await mouse("mouseMoved", from, 0)
+  await mouse("mousePressed", from)
+  for (let step = 1; step <= 8; step++) await mouse("mouseMoved", [from[0] + ((to[0] - from[0]) * step) / 8, from[1] + ((to[1] - from[1]) * step) / 8])
+  const ghost = await js(`!!document.querySelector("[data-slot=drag-ghost]")`)
+  await mouse("mouseReleased", to, 0)
+  check("a card can be dragged to another column", ghost && (await cardIn(columns[2])), ghost)
+
+  await go("assistant")
+  await send("Browser.grantPermissions", { permissions: ["clipboardReadWrite", "clipboardSanitizedWrite"], origin: new URL(url).origin })
+  await js(`[...document.querySelectorAll("#content button")].find((e) => e.checkVisibility() && e.innerText.trim() && !e.ariaHasPopup).click(); 1`)
+  await until(`!!${at("assistant-copy-0-action")}`, 400)
+  await tap("assistant-copy-0-action")
+  const ticked = await until(`${at("assistant-copy-0-status")}.innerText !== "" && !!${at("assistant-copy-0-action")}.querySelector(".lucide-check")`, 20)
+  const copied = await js(`navigator.clipboard.readText()`)
+  check("the answer is copied and the button shows a tick", ticked && copied.length > 20, [ticked, copied])
+  check("for two seconds", await until(`${at("assistant-copy-0-status")}.innerText === "" && !!${at("assistant-copy-0-action")}.querySelector(".lucide-copy")`, 80))
+
+  await go("suppliers")
+  const rows = () => js(`document.querySelectorAll("[data-testid^=suppliers-row-]").length`)
+  const all = await rows()
+  await tap("suppliers-category")
+  const category = await until(`!!document.querySelector("[role=option]")`) && (await js(`document.querySelectorAll("[role=option]")[1].dataset.testid`))
+  const label = await says(category)
+  await tap(category)
+  check("a category filters the suppliers, and the filter shows its label", (await until(`${at("suppliers-category")}.innerText.trim() === ${JSON.stringify(label)} && document.querySelectorAll("[data-testid^=suppliers-row-]").length < ${all}`)) && (await rows()) > 0, [label, await says("suppliers-category"), all, await rows()])
+  const heads = `document.querySelectorAll("[data-testid=suppliers-table] thead th").length`
+  const shown = await js(heads)
+  const picker = await js(`[...document.querySelectorAll("#content [data-testid]")].find((e) => /columns?(-picker)?$|column-picker/.test(e.dataset.testid) && e.tagName === "BUTTON").dataset.testid`)
+  await tap(picker)
+  await until(`!!document.querySelector("[role=menuitemcheckbox]")`)
+  await tap(await js(`document.querySelector("[role=menuitemcheckbox]").dataset.testid`))
+  check("a column can be hidden, and the menu stays open for the next one", (await until(`${heads} === ${shown - 1}`)) && (await js(`!!document.querySelector("[role=menuitemcheckbox]")?.checkVisibility()`)), [shown, await js(heads)])
+  await press("Escape")
+  check("Escape gives the focus back to the button of the columns", await focused(picker), await focus())
+
+  await tap("supplier-add")
+  await drawn("supplier-form")
+  await tap("supplier-form-submit")
+  check("a new supplier says what is missing", await until(`${at("supplier-form")}.querySelectorAll("[aria-invalid=true]").length >= 4`), await says("supplier-form"))
+  await tap("field-name")
+  await type("Công ty Thử Nghiệm")
+  await tap("field-categories")
+  await until(`!!document.querySelector("[data-testid=field-categories-menu] [role=option]")`)
+  await press("Enter")
+  await press("Escape")
+  const stays = (await gone("field-categories-menu")) && (await js(`!!${at("supplier-form")}?.checkVisibility()`))
+  for (const [field, text] of [["field-contact", "Trần An"], ["field-phone", "0900000000"], ["field-paymentDays", "30"]]) {
+    await tap(field)
+    await js(`${at(field)}.select(); 1`)
+    await type(text)
+  }
+  await tap("field-currency")
+  await tap("field-currency-option-USD")
+  const currency = await until(`${at("field-currency")}.innerText.trim() === "USD"`, 40)
+  await tap("supplier-form-submit")
+  check("a filled in form adds the supplier, and Escape in its list closes only the list", stays && currency && (await gone("supplier-form")) && (await until(`document.body.innerText.includes("Công ty Thử Nghiệm")`)), [stays, currency, await says("supplier-form")])
+
+  for (const width of [1440, 400]) {
+    await size(width)
+    await go("suppliers")
+    const wrong = []
+    for (const [trigger, popup] of [["command-palette", "command-palette-input"], ["notifications", "notifications-menu"], ["language-menu", "language-menu-menu"], ["theme-customizer", "theme-customizer-panel"]]) {
+      await tap(trigger)
+      const opened = await drawn(popup)
+      await settled()
+      await press("Escape")
+      if (!opened || !(await gone(popup)) || !(await focused(trigger))) wrong.push([trigger, opened, await focus()])
+    }
+    check(`the menus of the top bar open, close on Escape and give the focus back at ${width}px`, wrong.length === 0, wrong)
+  }
+
+  // Last, because leaving a form with something in it makes the browser ask, and wait for an answer.
+  await size(1440)
+  await go("purchase-orders/new")
+  await tap("field-vendor")
+  await drawn("field-vendor-menu")
+  await until(`${at("field-vendor-menu")}.contains(document.activeElement)`)
+  await press("Tab")
+  check("leaving the supplier empty says so below it", (await until(`${at("field-vendor")}.getAttribute("aria-invalid") === "true"`)) && (await body()).includes("Chọn nhà cung cấp."), await focus())
+  await focused("field-dueAt")
+  const day = `document.activeElement.closest("[data-day]")?.dataset.day`
+  await tap("field-dueAt-open")
+  const byMouse = await until(`!!${day}`)
+  await press("Escape")
+  const back = (await gone("field-dueAt-calendar")) && (await focused("field-dueAt-open"))
+  await press("Enter")
+  const byKeyboard = await until(`!!${day}`)
+  const first = await js(day)
+  await press("ArrowRight")
+  const next = await until(`!!${day} && ${day} !== ${JSON.stringify(first)}`)
+  await press("Enter")
+  const taken = await until(`/^\\d\\d\\/\\d\\d\\/\\d{4}$/.test(${at("field-dueAt")}.value)`)
+  check("the calendar opens on a day, arrows move and Enter takes it", byMouse && back && byKeyboard && next && taken, { byMouse, back, byKeyboard, next, taken, focus: await focus() })
 } else if (part.startsWith("a11y")) {
   const half = Math.ceil(PAGES.length / 2)
   const pages = part === "a11y-first" ? PAGES.slice(0, half) : PAGES.slice(half)

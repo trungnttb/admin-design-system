@@ -2,6 +2,7 @@ import { CalendarDays } from "lucide-react"
 import { useState, type ComponentProps } from "react"
 import type { DateRange as DayRange } from "react-day-picker"
 
+import { CalendarDay } from "@/components/calendar-day"
 import { Button } from "@/components/ui/button"
 import { Calendar } from "@/components/ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -63,6 +64,7 @@ export function DateRangePicker({ value, onChange, presets, locale, calendarLoca
         </div>
         <Calendar
           mode="range"
+          components={{ DayButton: CalendarDay }}
           locale={calendarLocale}
           formatters={{ formatWeekdayName: (day) => shortWeekday(day, locale), formatCaption: (day) => monthCaption(day, locale) }}
           defaultMonth={draft?.from}

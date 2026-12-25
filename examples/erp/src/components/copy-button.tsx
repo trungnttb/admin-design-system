@@ -50,7 +50,8 @@ export function CopyButton({ label, value, onError, labels, className, "data-tes
         {copies > 0 ? <Check aria-hidden className="animate-in text-success duration-150 fade-in-0 zoom-in-75" /> : <Copy aria-hidden />}
       </Button>
       <span role="status" data-testid={testId(test, "status")} className="sr-only">
-        {copies > 0 && labels.copied}
+        {/* A new element each time: the same words in the same element are read out only once. */}
+        {copies > 0 && <span key={copies}>{labels.copied}</span>}
       </span>
     </span>
   )
